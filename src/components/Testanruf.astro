@@ -1,7 +1,15 @@
 ---
+import Knopf from './Knopf.astro';
 import Telefon from '@phosphor-icons/core/bold/phone-call-bold.svg';
 /** Besucher gibt seine Nummer ein und wird vom Demo-Assistenten angerufen. Gegenstück: worker/index.js */
 const saetze = ['Ist die Wohnung noch frei?', 'Schicken Sie mir bitte das Exposé.', 'Ich möchte lieber mit einem Menschen sprechen.'];
+/* Status setzt scripts/anruf.ts als data-status an der Karte. Die Wellen hören auf denselben Wert. */
+const meldungen = [
+	['klingelt', 'Ihr Telefon klingelt gleich', 'Gehen Sie ran und stellen Sie Ihre Fragen.'],
+	['laeuft', 'Sie sprechen mit unserer KI', 'Fragen Sie, was Ihre Interessenten fragen. Auflegen können Sie jederzeit.'],
+	['ende', 'Gespräch beendet', 'So könnte auch Ihr Büro ans Telefon gehen. Wie das geht, zeigen wir Ihnen im Erstgespräch.'],
+	['verpasst', 'Wir haben Sie nicht erreicht', 'Der Anruf wurde nicht angenommen. Morgen können Sie es noch einmal versuchen.'],
+];
 ---
 
 <section id="testanruf" class="px-2 pt-24 md:px-3 md:pt-36" aria-labelledby="testanruf-titel">
@@ -19,8 +27,8 @@ const saetze = ['Ist die Wohnung noch frei?', 'Schicken Sie mir bitte das Expos�
 			</div>
 		</div>
 
-		<div class="grid rounded-xl bg-paper p-5 md:p-9 lg:min-h-[32rem]">
-			<form data-anruf novalidate class="flex flex-col justify-center gap-6">
+		<div data-karte-anruf class="flex flex-col overflow-hidden rounded-xl bg-paper">
+			<form data-anruf novalidate class="flex flex-col gap-6 p-5 pt-7 md:p-9">
 				<div class="flex flex-col gap-2">
 					<label for="anruf-nummer" class="text-lg font-bold">Ihre Telefonnummer</label>
 					<input id="anruf-nummer" name="nummer" type="tel" inputmode="tel" autocomplete="tel" maxlength="30" required aria-describedby="anruf-hinweis anruf-fehler" class="feld" />
@@ -34,19 +42,26 @@ const saetze = ['Ist die Wohnung noch frei?', 'Schicken Sie mir bitte das Expos�
 					<Telefon width="22" height="22" fill="currentColor" aria-hidden="true" class="hoerer" />
 					<span class="ruhe">Jetzt anrufen lassen</span><span class="laeuft">Anruf wird gestartet</span>
 				</button>
-				<p id="anruf-fehler" data-fehler role="alert" class="min-h-[1.6em] font-semibold"></p>
+				<p id="anruf-fehler" data-fehler role="alert" class="font-semibold empty:hidden"></p>
 			</form>
-			<div data-fertig hidden tabindex="-1" class="place-content-center place-items-center gap-6 py-10 text-center outline-none">
+			<div data-fertig hidden role="status" tabindex="-1" class="place-content-center place-items-center gap-6 px-5 pb-6 pt-16 text-center outline-none">
 				<span class="signal"><Telefon width="44" height="44" fill="currentColor" aria-hidden="true" class="hoerer" /></span>
-				<p class="text-3xl font-bold leading-tight tracking-[-0.025em] md:text-4xl">Ihr Telefon klingelt gleich</p>
-				<p class="max-w-[32ch] text-lg text-muted">Gehen Sie ran und stellen Sie Ihre Fragen. Auflegen können Sie jederzeit.</p>
+				{meldungen.map(([status, titel, text]) => (
+					<div class="meldung" data-bei={status}>
+						<p class="text-3xl font-bold leading-tight tracking-[-0.025em] md:text-4xl">{titel}</p>
+						<p class="mx-auto mt-4 max-w-[32ch] text-lg text-muted">{text}</p>
+						{status === 'ende' && <div class="mt-6"><Knopf /></div>}
+					</div>
+				))}
 			</div>
+			<div class="relative min-h-52 flex-1 md:min-h-60" aria-hidden="true"><canvas data-wellen class="absolute inset-0 size-full"></canvas></div>
 		</div>
 	</div>
 </section>
 
 <script>
 	import '../scripts/anruf.ts';
+	import '../scripts/wellen.ts';
 </script>
 
 <style>
@@ -61,6 +76,9 @@ const saetze = ['Ist die Wohnung noch frei?', 'Schicken Sie mir bitte das Expos�
 	.signal { position: relative; display: grid; width: 7rem; height: 7rem; place-items: center; border-radius: 50%; background: var(--color-gruen); }
 	.signal::before, .signal::after { content: ''; position: absolute; inset: -2.5rem; border: 2px solid var(--color-gruen); border-radius: 50%; opacity: 0; animation: ringe 2.4s linear infinite; }
 	.signal::after { animation-delay: -1.2s; }
-	.signal .hoerer, [aria-busy='true'] .hoerer { animation: klingeln 1.2s ease-in-out infinite; }
+	.meldung { display: none; }
+	[data-status='klingelt'] [data-bei='klingelt'], [data-status='laeuft'] [data-bei='laeuft'], [data-status='ende'] [data-bei='ende'], [data-status='verpasst'] [data-bei='verpasst'] { display: block; }
+	[data-status='ende'] .signal, [data-status='verpasst'] .signal { display: none; }
+	[data-status='klingelt'] .signal .hoerer, [aria-busy='true'] .hoerer { animation: klingeln 1.2s ease-in-out infinite; }
 	@keyframes klingeln { 0%, 50%, 100% { transform: none; } 10%, 30% { transform: rotate(-14deg); } 20%, 40% { transform: rotate(14deg); } }
 </style>

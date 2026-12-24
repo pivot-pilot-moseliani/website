@@ -14,6 +14,7 @@ export default {
 	async fetch(request, env) {
 		const url = new URL(request.url);
 		if (url.pathname !== '/api/testanruf') return env.ASSETS.fetch(request);
+		if (request.method === 'GET') return status(url.searchParams.get('id') ?? '', env);
 		if (request.method !== 'POST') return antwort(405, 'Nicht erlaubt.');
 		if (request.headers.get('Origin') !== url.origin) return antwort(403, 'Nicht erlaubt.');
 
@@ -53,9 +54,19 @@ export default {
 			await zaehler.freigeben(beleg.id);
 			return antwort(502, 'Das hat gerade nicht geklappt. Bitte versuchen Sie es später noch einmal.');
 		}
-		return antwort(200, 'Ihr Telefon klingelt gleich.');
+		return Response.json({ id: (await res.json()).id });
 	},
 };
+
+/** Status eines Testanrufs. Mehr aus dem Gespräch geht nie an den Browser. */
+async function status(id, env) {
+	if (!/^[\da-f]{8}(-[\da-f]{4}){3}-[\da-f]{12}$/i.test(id) || !env.VAPI_ASSISTANT_ID) return antwort(404, 'Nicht gefunden.');
+	const res = await fetch(`${env.VAPI_URL}/call/${id}`, { headers: { Authorization: `Bearer ${env.VAPI_API_KEY}` }, signal: AbortSignal.timeout(10_000) }).catch(() => null);
+	const anruf = res?.ok ? await res.json() : null;
+	if (anruf?.assistantId !== env.VAPI_ASSISTANT_ID) return antwort(404, 'Nicht gefunden.');
+	const wert = { 'in-progress': 'laeuft', forwarding: 'laeuft', ended: 'ende' }[anruf.status] ?? 'klingelt';
+	return Response.json({ status: wert }, { headers: { 'Cache-Control': 'no-store' } });
+}
 
 /** IPv6-Anschlüsse haben viele Adressen, deshalb zählt dort das Netz (/64). */
 function netz(request) {
