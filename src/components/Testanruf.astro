@@ -2,11 +2,11 @@
 import Knopf from './Knopf.astro';
 import Telefon from '@phosphor-icons/core/bold/phone-call-bold.svg';
 /** Besucher gibt seine Nummer ein und wird vom Demo-Assistenten angerufen. Gegenstück: worker/index.js */
-const saetze = ['Ist die Wohnung noch frei?', 'Schicken Sie mir bitte das Exposé.', 'Ich möchte lieber mit einem Menschen sprechen.'];
+const saetze = ['Ist die Wohnung noch frei?', 'Welche Unterlagen brauchen Sie für ein Gutachten?', 'Ich möchte lieber mit einem Menschen sprechen.'];
 /* Status setzt scripts/anruf.ts als data-status an der Karte. Die Wellen hören auf denselben Wert. */
 const meldungen = [
 	['klingelt', 'Ihr Telefon klingelt gleich', 'Gehen Sie ran und stellen Sie Ihre Fragen.'],
-	['laeuft', 'Sie sprechen mit unserer KI', 'Fragen Sie, was Ihre Interessenten fragen. Auflegen können Sie jederzeit.'],
+	['laeuft', 'Sie sprechen mit unserer KI', 'Fragen Sie, was Ihre Kunden fragen. Auflegen können Sie jederzeit.'],
 	['ende', 'Gespräch beendet', 'So könnte auch Ihr Büro ans Telefon gehen. Wie das geht, zeigen wir Ihnen im Erstgespräch.'],
 	['verpasst', 'Wir haben Sie nicht erreicht', 'Der Anruf wurde nicht angenommen. Morgen können Sie es noch einmal versuchen.'],
 ];
@@ -17,7 +17,7 @@ const meldungen = [
 		<div class="flex flex-col justify-between gap-10 px-3 pt-6 md:px-8 md:pt-8 lg:py-10">
 			<div>
 				<h2 id="testanruf-titel" class="h2">Hören Sie selbst, <b class="block">wie er telefoniert</b></h2>
-				<p class="mt-6 max-w-[42ch] text-lg md:text-xl">Tragen Sie Ihre Nummer ein. Unser KI-Assistent ruft Sie sofort an, und Sie spielen den Interessenten.</p>
+				<p class="mt-6 max-w-[42ch] text-lg md:text-xl">Tragen Sie Ihre Nummer ein. Unser KI-Assistent ruft Sie sofort an. Sprechen Sie mit ihm wie einer Ihrer Kunden.</p>
 			</div>
 			<div>
 				<h3 class="mb-4 text-lg font-bold">Das können Sie ihn fragen</h3>

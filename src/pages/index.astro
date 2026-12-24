@@ -12,8 +12,8 @@ import Fragen from '../components/Fragen.astro';
 import Haken from '@phosphor-icons/core/bold/check-bold.svg';
 import { faqSchema, fragen } from '../daten';
 
-const leitsatz = 'Makler verdienen ihr Geld im Gespräch. Trotzdem gehen jeden Tag Stunden für Rückrufe, Exposé-Mails und immer gleiche Fragen drauf. CoSystems baut KI-Assistenten, die genau das übernehmen. Ihr Team bleibt und hat wieder Zeit für Kunden.';
-const meldungen = ['Anruf angenommen', 'Exposé verschickt', 'Rückruf notiert'];
+const leitsatz = 'Ihre Arbeit passiert vor Ort: bei der Besichtigung, beim Ortstermin, im Gespräch. Trotzdem gehen jeden Tag Stunden für Rückrufe, Mails und immer gleiche Fragen drauf. CoSystems baut KI-Assistenten, die genau das übernehmen. Ihr Team bleibt und hat wieder Zeit für Kunden.';
+const meldungen = ['Anruf angenommen', 'Unterlagen verschickt', 'Rückruf notiert'];
 
 // Hero-Video: Datei als src/assets/video/hero.mp4 ablegen, fertig. Standbild: src/assets/video/hero.jpg
 const videos = import.meta.glob<string>('/src/assets/video/hero.{mp4,webm}', { eager: true, query: '?url', import: 'default' });
@@ -22,8 +22,8 @@ const video = Object.values(videos)[0];
 ---
 
 <Layout
-	titel="KI-Assistenten für Immobilienmakler | CoSystems"
-	text="CoSystems baut KI-Assistenten für Immobilienmakler: Telefon, Rückrufe und E-Mails laufen weiter, während Sie besichtigen. Bezahlt wird erst, wenn alles fertig ist."
+	titel="KI-Assistenten für Immobilienmakler und Sachverständige | CoSystems"
+	text="CoSystems baut KI-Assistenten für Immobilienmakler und Sachverständige. Telefon, Rückrufe und E-Mails laufen weiter, während Sie beim Termin sind."
 	schema={[faqSchema(fragen)]}
 >
 	<HeroVideo video={video} poster={Object.values(poster)[0]} />
@@ -31,16 +31,16 @@ const video = Object.values(videos)[0];
 	<section class="hero-1 overflow-x-clip pt-28 text-center md:pt-36">
 		<div class="wrap">
 			<h1 class="h1 held">
-				<span class="block">Sie zeigen die Wohnung.</span>
+				<span class="block">Sie sind beim Termin.</span>
 				<b class="block">Ihre KI geht ans Telefon.</b>
 			</h1>
-			<p class="lead held-2 mx-auto mt-6 max-w-[36ch] md:max-w-[52ch]">CoSystems baut KI-Assistenten für Immobilienmakler. Sie nehmen Anrufe an, rufen zurück und sortieren Ihr Postfach.</p>
+			<p class="lead held-2 mx-auto mt-6 max-w-[36ch] md:max-w-[52ch]">CoSystems baut KI-Assistenten für Immobilienmakler und Sachverständige. Sie nehmen Anrufe an, rufen zurück und sortieren Ihr Postfach.</p>
 			<div class="held-3 mt-8"><Knopf /></div>
 		</div>
 		<div class="mt-12 px-2 md:mt-16 md:px-3">
 			<div data-buehne class="relative aspect-[4/5] origin-top overflow-hidden rounded-2xl bg-blau-hell text-left md:aspect-video md:max-h-[92svh] md:w-full">
 				{video ? (
-					<video class="absolute inset-0 size-full object-cover" src={video} poster={Object.values(poster)[0]} autoplay muted loop playsinline aria-label="Ein Makler im Alltag mit seinem KI-Assistenten"></video>
+					<video class="absolute inset-0 size-full object-cover" src={video} poster={Object.values(poster)[0]} autoplay muted loop playsinline aria-label="Ein Kunde im Alltag mit seinem KI-Assistenten"></video>
 				) : <Bild id="hero-video" alt="Referenzvideo eines Kunden" mass="Referenzvideo, 16:9, ohne Ton" farbe="var(--color-blau-hell)" class="absolute inset-0" sizes="100vw" />}
 				<div class="meldungen absolute inset-x-4 bottom-4 grid md:inset-x-auto md:bottom-8 md:left-8 md:w-80" aria-hidden="true">
 					{meldungen.map((m) => (
@@ -65,7 +65,7 @@ const video = Object.values(videos)[0];
 		<div class="wrap">
 			<h2 class="h2 max-w-[16ch]" data-auf>KI-Assistenten, <b>gebaut für Ihr Büro</b></h2>
 		</div>
-		<div class="mt-12 md:mt-16"><Stapel /></div>
+		<div class="mt-12 md:mt-16"><Stapel beide /></div>
 		<div class="wrap"><p class="mt-12 md:mt-16" data-auf><a class="link text-lg" href="/loesungen/">Alle Lösungen im Vergleich</a></p></div>
 	</section>
 
@@ -79,11 +79,11 @@ const video = Object.values(videos)[0];
 				<h3 class="h2 zahlen">Sie zahlen erst, <b class="block">wenn er fertig vor Ihnen steht.</b></h3>
 				<p class="max-w-[44ch] text-lg">Der Preis steht vor dem Start fest. Fällig wird er, wenn Ihr Assistent gebaut und getestet ist. <a class="link kachel-link" href="/kosten/">Was es kostet</a></p>
 				</div>
-				<Bild id="zusage-preis" alt="Übergabe des fertigen Assistenten im Maklerbüro" mass="1600 × 1600 px" farbe="var(--color-blau-hell)" class="relative min-h-60 rounded-xl" sizes="(min-width: 1024px) 32vw, 92vw" />
+				<Bild id="zusage-preis" alt="Übergabe des fertigen Assistenten im Büro" mass="1600 × 1600 px" farbe="var(--color-blau-hell)" class="relative min-h-60 rounded-xl" sizes="(min-width: 1024px) 32vw, 92vw" />
 			</div>
 			<div class="kachel bg-surface-alt" data-auf>
 				<h3 class="titel font-bold">Passt an Ihre Software</h3>
-				<Bild id="zusage-software" alt="Arbeitsplatz im Maklerbüro" mass="1600 × 900 px" farbe="var(--color-line)" class="relative min-h-48 flex-1 rounded-xl" sizes="(min-width: 1024px) 30vw, 92vw" />
+				<Bild id="zusage-software" alt="Arbeitsplatz im Büro" mass="1600 × 900 px" farbe="var(--color-line)" class="relative min-h-48 flex-1 rounded-xl" sizes="(min-width: 1024px) 30vw, 92vw" />
 				<p class="text-lg">Zum Beispiel onOffice, Outlook oder Gmail. Umlernen muss niemand. <a class="link kachel-link" href="/integrationen/">Zu den Integrationen</a></p>
 			</div>
 			<div class="kachel bg-gelb-hell" data-auf>
@@ -114,7 +114,7 @@ const video = Object.values(videos)[0];
 
 	<section id="fragen" class="wrap pb-24 md:pb-36">
 		<div class="mx-auto max-w-[54rem]">
-			<h2 class="h2 mb-10 md:mb-14" data-auf>Was Makler <b>uns fragen</b></h2>
+			<h2 class="h2 mb-10 md:mb-14" data-auf>Was wir <b>oft gefragt werden</b></h2>
 			<Fragen liste={fragen} />
 			<p class="mt-12 md:mt-16" data-auf><a class="link text-lg" href="/fragen/">Alle Fragen und Antworten</a></p>
 		</div>

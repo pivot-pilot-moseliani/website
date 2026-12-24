@@ -13,7 +13,7 @@ const { video, poster } = Astro.props;
 <section class="hero-2 kopf" data-hero-2>
 	<div class="buehne relative flex flex-col justify-end overflow-hidden rounded-2xl bg-ink text-paper">
 		{video ? (
-			<video class="absolute inset-0 size-full object-cover" src={video} poster={poster} muted playsinline preload="none" aria-label="Ein Makler im Alltag mit seinem KI-Assistenten"></video>
+			<video class="absolute inset-0 size-full object-cover" src={video} poster={poster} muted playsinline preload="none" aria-label="Ein Kunde im Alltag mit seinem KI-Assistenten"></video>
 		) : <Bild id="hero-video" alt="Referenzvideo eines Kunden" mass="Referenzvideo, 16:9, mit Ton" farbe="var(--color-blau-hell)" class="absolute inset-0" sizes="100vw" />}
 		<div class="dunkel absolute inset-0"></div>
 		<button type="button" data-ton data-stand="stumm" aria-label="Ton einschalten" disabled={!video} class="absolute right-3 top-3 grid size-14 cursor-pointer place-items-center rounded-full bg-paper text-ink transition-transform duration-300 ease-sanft active:scale-[0.94] disabled:cursor-default md:right-6 md:top-6">
@@ -21,8 +21,8 @@ const { video, poster } = Astro.props;
 		</button>
 		<div class="relative flex flex-col gap-8 p-5 pb-7 md:p-10 lg:flex-row lg:items-end lg:justify-between">
 			<div>
-				<p class="ein max-w-[46ch] text-lg leading-normal md:text-xl">CoSystems baut KI-Assistenten für Immobilienmakler. Sie nehmen Anrufe an, rufen zurück und sortieren Ihr Postfach.</p>
-				<h1 class="h1 ein mt-4 md:mt-5"><span class="block">Sie zeigen die Wohnung.</span><b class="block">Ihre KI geht ans Telefon.</b></h1>
+				<p class="ein max-w-[46ch] text-lg leading-normal md:text-xl">CoSystems baut KI-Assistenten für Immobilienmakler und Sachverständige. Sie nehmen Anrufe an, rufen zurück und sortieren Ihr Postfach.</p>
+				<h1 class="h1 ein mt-4 md:mt-5"><span class="block">Sie sind beim Termin.</span><b class="block">Ihre KI geht ans Telefon.</b></h1>
 			</div>
 			<div class="ein shrink-0"><Knopf hell /></div>
 		</div>

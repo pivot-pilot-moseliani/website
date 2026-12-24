@@ -2,7 +2,17 @@
 import Bild from './Bild.astro';
 import Demo from './Demo.astro';
 import { loesungen } from '../daten';
+import { loesungenSv } from '../sachverstaendige';
 /** Die Lösungen als Kartenstapel. Am Desktop wechselt das Bild die Seite: rechts, links, rechts, links. */
+/** `beide` (Startseite): Texte für Makler und Sachverständige, je ein Link pro Zielgruppe, Beispiele abwechselnd. */
+interface Props { beide?: boolean }
+const { beide = false } = Astro.props;
+const teaserBeide = {
+	anruf: 'Nimmt jeden Anruf in zwei bis drei Sekunden an und klärt das Anliegen, ob Wohnung, Besichtigung oder Gutachten. Alles Wichtige steht danach in Ihrem System.',
+	rueckruf: 'Meldet sich sofort bei neuen Anfragen, erinnert an Besichtigungen und Ortstermine und fragt nach, wenn noch etwas fehlt.',
+	post: 'Sortiert neue Mails, ordnet sie richtig zu und legt fertige Antwortentwürfe bereit. Abgeschickt wird erst, wenn Sie es sagen.',
+	eigen: 'Sie schauen zuerst selbst, was sich in Ihrem Unternehmen automatisieren lässt. Dann sprechen wir Ihre Liste durch und bauen daraus Ihren eigenen Assistenten.',
+};
 const farben = { blau: 'var(--color-blau-hell)', gelb: 'var(--color-gelb-hell)', gruen: 'var(--color-gruen-hell)', rot: 'var(--color-rot-hell)' };
 ---
 
@@ -13,13 +23,18 @@ const farben = { blau: 'var(--color-blau-hell)', gelb: 'var(--color-gelb-hell)',
 						<div class="flex flex-col items-start p-6 pb-7 md:p-12 lg:justify-between">
 							<div>
 								<h3 class="titel font-bold">{l.titel}</h3>
-								<p class="mt-4 max-w-[40ch] text-lg leading-normal">{l.teaser}</p>
+								<p class="mt-4 max-w-[40ch] text-lg leading-normal">{beide ? teaserBeide[l.demo] : l.teaser}</p>
 							</div>
-							<a href={`/${l.slug}/`} class="link mt-6 text-lg">Zum {l.zum}</a>
+							{beide ? (
+								<p class="mt-6 flex flex-wrap gap-x-7 gap-y-3 text-lg">
+									<a href={`/${l.slug}/`} class="link" aria-label={`Für Immobilienmakler: ${l.kurz}`}>Für Immobilienmakler</a>
+									<a href={`/${loesungenSv[i].slug}/`} class="link" aria-label={`Für Sachverständige: ${l.kurz}`}>Für Sachverständige</a>
+								</p>
+							) : <a href={`/${l.slug}/`} class="link mt-6 text-lg">Zum {l.zum}</a>}
 						</div>
 						<div class:list={['relative grid min-h-[23rem] place-items-center overflow-hidden rounded-t-2xl p-4 md:p-10 lg:my-3 lg:rounded-xl', i % 2 ? 'lg:order-first lg:ml-3' : 'lg:mr-3']}>
-							<Bild id={l.demo} alt={l.seoTitel} mass="1600 × 1600 px" farbe={`var(--color-${l.farbe})`} class="absolute inset-0" />
-							<div class="relative flex w-full justify-center"><Demo art={l.demo} /></div>
+							<Bild id={beide && i % 2 ? `sv-${l.demo}` : l.demo} alt={beide ? l.ein : l.seoTitel} mass="1600 × 1600 px" farbe={`var(--color-${l.farbe})`} class="absolute inset-0" />
+							<div class="relative flex w-full justify-center"><Demo art={l.demo} sv={beide && i % 2 === 1} /></div>
 						</div>
 					</article>
 				</div>
