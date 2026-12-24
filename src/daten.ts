@@ -164,6 +164,7 @@ export const faqSchema = (liste: readonly Frage[]) => ({
 export const seiten = [
 	['loesungen', 'Alle Lösungen', 'Telefon-, Rückruf-, E-Mail- und individueller Assistent im Vergleich'],
 	['ablauf', 'Ablauf', 'Sechs Phasen von der Bedarfsanalyse bis zur laufenden Betreuung'],
+	['betreuung', 'Betreuung', 'Auswertung, Änderungen, Hilfe bei Störungen und freiwillige Wartung'],
 	['kosten', 'Kosten', 'Woraus sich der Preis zusammensetzt und wann bezahlt wird'],
 	['integrationen', 'Integrationen', 'Anbindung an onOffice, Outlook, Gmail und weitere Software'],
 	['sicherheit', 'KI und Datenschutz', 'Auftragsverarbeitung, Speicherort, KI-Hinweis im Gespräch'],
@@ -222,6 +223,7 @@ export const menue = [
 			['ablauf', 'Ablauf', 'Vom Gespräch zum Livegang'],
 			['integrationen', 'Integrationen', 'onOffice, Outlook, Gmail'],
 			['sicherheit', 'KI und Datenschutz', 'Was mit den Daten passiert'],
+			['betreuung', 'Betreuung', 'Was nach dem Start passiert'],
 		] }],
 		karte: { pfad: 'kosten', farbe: 'gelb', titel: 'Bezahlt wird, wenn er fertig ist.', link: 'Kosten' },
 	},

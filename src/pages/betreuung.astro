@@ -1,0 +1,52 @@
+---
+import Unterseite from '../components/Unterseite.astro';
+import Kapitel from '../components/Kapitel.astro';
+---
+
+{/* Vor dem Livegang: alle <mark>-Stellen durch die echten Zusagen ersetzen. */}
+<Unterseite
+	titel="Betreuung: Wartung für Ihren KI-Assistenten"
+	text="Was nach dem Start Ihres KI-Assistenten passiert: Auswertung im Alltag, Änderungen, Hilfe bei Störungen und freiwillige Wartung durch CoSystems."
+	h1={['Betreuung', 'nach dem Start']}
+	lead="Ihr Büro verändert sich, Ihr Assistent zieht mit. Sie entscheiden, ob Sie ihn selbst pflegen oder die Wartung uns überlassen."
+	farbe="rot"
+	fragen={[
+		{ f: 'Muss ich einen Wartungsvertrag abschließen?', a: 'Nein. Die Wartung ist freiwillig. Sie bekommen in jedem Fall alle Zugänge und eine Anleitung und können den Assistenten selbst pflegen.' },
+		{ f: 'Was passiert, wenn der Assistent ausfällt?', a: 'Beim Telefon schalten Sie die Rufumleitung ab, dann klingelt es wieder direkt bei Ihnen. Das geht jederzeit und ohne uns. Danach suchen wir die Ursache.' },
+		{ f: 'Kann ich später weitere Aufgaben ergänzen?', a: 'Ja. Kleine Anpassungen wie neue Öffnungszeiten gehören zur Pflege. Für neue Funktionen oder weitere Assistenten nennen wir Ihnen vorab einen festen Preis.' },
+		{ f: 'Brauche ich eigenes IT-Personal?', a: 'Nein. Die Anleitung ist für Menschen ohne technisches Vorwissen geschrieben. Wer sich gar nicht darum kümmern möchte, gibt die Wartung an uns ab.' },
+	]}
+	weiter={[['kosten', 'Was ein KI-Assistent kostet'], ['ablauf', 'So läuft ein Projekt ab']]}
+>
+	<Kapitel titel="Die ersten Wochen im Alltag">
+		<p>Erst im echten Betrieb zeigt sich, wie Menschen wirklich fragen. Deshalb setzen wir uns nach dem Livegang noch einmal zusammen und gehen durch, was gut läuft und was nicht.</p>
+		<ul>
+			<li>Welche Anliegen löst der Assistent, und wo gibt er an Ihr Team ab?</li>
+			<li>Welche Fragen kommen oft, auf die er noch keine gute Antwort hat?</li>
+			<li>Was wünschen sich die Menschen, die täglich mit ihm arbeiten?</li>
+		</ul>
+	</Kapitel>
+	<Kapitel titel="Selbst pflegen oder abgeben">
+		<dl>
+			<div><dt>Sie pflegen selbst</dt><dd>Sie ändern Texte, Zeiten und Zuständigkeiten anhand der Anleitung. Dafür fallen bei uns keine laufenden Kosten an.</dd></div>
+			<div><dt>Wir übernehmen die Wartung</dt><dd>Wir überwachen die Abläufe, werten Anfragen aus und setzen Änderungen um. Dafür zahlen Sie eine monatliche Gebühr.</dd></div>
+		</dl>
+		<p>Sie können auch erst selbst anfangen und die Wartung später dazubuchen. Kündigen können Sie sie <mark>Frist eintragen</mark>.</p>
+	</Kapitel>
+	<Kapitel titel="Was sich im Laufe der Zeit ändert">
+		<p>Ein Assistent ist nur so gut wie sein Wissensstand. Typische Anpassungen sind:</p>
+		<ul>
+			<li>Neue Kolleginnen und Kollegen, andere Zuständigkeiten oder Urlaubszeiten</li>
+			<li>Neue Angebote, Regionen oder Standorte</li>
+			<li>Fragen, die plötzlich häufiger gestellt werden</li>
+			<li>Ein Programm, das Sie wechseln oder das seine Schnittstelle ändert</li>
+		</ul>
+	</Kapitel>
+	<Kapitel titel="Wenn etwas nicht funktioniert">
+		<p>Sie melden sich direkt bei uns, per <mark>Telefon oder E-Mail festlegen</mark>. Sie sprechen mit den Menschen, die Ihren Assistenten gebaut haben. Eine Antwort bekommen Sie <mark>Reaktionszeit eintragen</mark>.</p>
+		<p>Arbeitet der Assistent nicht so, wie wir es vereinbart haben, bessern wir nach. Das gilt auch ohne Wartung, denn die gesetzliche Gewährleistung haben Sie immer.</p>
+	</Kapitel>
+	<Kapitel titel="Sie bleiben unabhängig">
+		<p>Die Konten bei Telefon- und KI-Diensten laufen auf Ihren Namen, und Sie haben alle Zugänge. Den fertigen Assistenten dürfen Sie in Ihrem Unternehmen zeitlich unbegrenzt nutzen, auch wenn Sie nicht weiter mit uns arbeiten.</p>
+	</Kapitel>
+</Unterseite>
