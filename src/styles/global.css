@@ -1,0 +1,73 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/saira/wght.css';
+
+/* Farben aus context-cosystems/SOPs/website.md. Grautöne, Radien und Kurve sind dieselben
+   wie in dashboard/src/routes/layout.css, damit Webseite und Dashboard zusammengehören. */
+@theme {
+	--font-sans: 'Saira Variable', system-ui, sans-serif;
+	--color-*: initial;
+	--color-ink: #1e1e1e;
+	--color-paper: #ffffff;
+	--color-surface-alt: #f4f4f5;
+	--color-line: #e6e6e9;
+	--color-muted: #5f5f5f;
+	--color-action: #2f8ee0;
+	--color-rot: #ff8a8a;
+	--color-blau: #4faaf5;
+	--color-gruen: #80d68d;
+	--color-gelb: #f8d35c;
+	--color-blau-hell: color-mix(in srgb, #4faaf5 34%, #ffffff);
+	--color-gelb-hell: color-mix(in srgb, #f8d35c 48%, #ffffff);
+	--color-gruen-hell: color-mix(in srgb, #80d68d 42%, #ffffff);
+	--color-rot-hell: color-mix(in srgb, #ff8a8a 34%, #ffffff);
+	/* Pille = klickbar, 2xl = große Flächen, xl = Karten, lg = Zeilen in Karten */
+	--radius-lg: 0.875rem;
+	--radius-xl: 1.25rem;
+	--radius-2xl: 1.75rem;
+	--ease-sanft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	@view-transition { navigation: auto; }
+}
+
+@layer base {
+	html { scroll-padding-top: 6rem; -webkit-text-size-adjust: 100%; }
+	html.lenis { height: auto; }
+	.lenis.lenis-smooth { scroll-behavior: auto !important; }
+	.lenis.lenis-stopped { overflow: clip; }
+	body { @apply bg-paper font-sans text-ink antialiased; font-size: 1.0625rem; line-height: 1.6; overflow-x: clip; }
+	h1, h2, h3 { text-wrap: balance; hyphens: manual; }
+	p { text-wrap: pretty; }
+	::selection { background: var(--color-blau); color: var(--color-ink); }
+	:focus-visible { outline: 3px solid var(--color-blau); outline-offset: 3px; }
+}
+
+@layer components {
+	.wrap { @apply mx-auto w-full max-w-[1280px] px-5 md:px-10; }
+	.abschnitt { @apply py-24 md:py-36; }
+	.h2 { @apply font-normal tracking-[-0.03em]; font-size: clamp(2.1rem, 1.35rem + 3.3vw, 4rem); line-height: 1.04; }
+	.h2 b, .h1 b { @apply font-bold; }
+	.lead { @apply text-muted; font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.3rem); line-height: 1.5; }
+	.link { @apply font-semibold underline decoration-action decoration-2 underline-offset-[6px] transition-[text-underline-offset] duration-300 hover:underline-offset-[9px]; }
+}
+
+/* Start-Zustände nur, wenn Bewegung aktiv ist (Klasse setzt das Layout vor dem ersten Rendern).
+   Ohne JS oder mit "Bewegung reduzieren" ist alles sofort sichtbar. */
+.motion [data-auf] { opacity: 0; transform: translateY(28px); }
+.motion .wort { opacity: 0.16; }
+
+@keyframes ringe { from { transform: scale(0.35); opacity: 0.9; } to { transform: scale(1); opacity: 0; } }
+@keyframes blinzeln { 0%, 92%, 100% { transform: scaleY(1); } 96% { transform: scaleY(0.05); } }
+@keyframes welle { from { transform: scaleY(0.25); } to { transform: scaleY(1); } }
+@keyframes hoch { from { transform: translateY(110%); } to { transform: none; } }
+@keyframes ein { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+	*, ::before, ::after { animation: none !important; transition-duration: 0.01ms !important; }
+}
+
+/* Impressum und Datenschutz */
+.recht h2 { margin: 2.5rem 0 0.5rem; font-size: 1.35rem; font-weight: 700; }
+.recht p { max-width: 65ch; }
+.recht mark { background: var(--color-gelb); padding: 0 0.25em; }

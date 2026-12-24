@@ -1,0 +1,111 @@
+/** Alle Texte, die an mehreren Stellen gebraucht werden: Seiten, JSON-LD und llms.txt. */
+export const firma = {
+	name: 'CoSystems',
+	mail: 'landgraf@pivot-pilot.com',
+	termin: 'https://cal.com/milo-landgraf-ukae2u/discovery-call-pivot-pilot',
+	strasse: 'Karl-Marx-Platz 9',
+	plz: '06242',
+	ort: 'Braunsbedra OT Roßbach',
+	kurz: 'CoSystems baut KI-Assistenten für Immobilienmakler in Deutschland. Sie nehmen Anrufe an, rufen Interessenten zurück und sortieren das Postfach.',
+};
+
+export type Frage = { f: string; a: string };
+
+export const loesungen = [
+	{
+		slug: 'ki-telefonassistent',
+		demo: 'anruf',
+		farbe: 'blau',
+		kurz: 'Telefonassistent',
+		titel: 'Geht ran, wenn Sie nicht können',
+		teaser: 'Nimmt jeden Anruf in zwei bis drei Sekunden an, beantwortet Fragen zum Objekt und schreibt alles Wichtige in Ihr CRM.',
+		h1: ['KI-Telefonassistent', 'für Immobilienmakler'],
+		seoTitel: 'KI-Telefonassistent für Immobilienmakler',
+		seoText: 'Der KI-Telefonassistent von CoSystems nimmt jeden Anruf in 2 bis 3 Sekunden an, gibt Auskunft zum Objekt und trägt alles in Ihr Makler-CRM ein.',
+		was: 'Ein KI-Telefonassistent für Immobilienmakler nimmt eingehende Anrufe automatisch an, führt ein natürliches Gespräch und gibt das Ergebnis an die Software des Büros weiter. Er arbeitet rund um die Uhr, auch während Besichtigungen und am Wochenende.',
+		kann: [
+			['Objekt erkennen', 'Über Objektnummer, Ort oder Kaufpreis findet er heraus, um welche Immobilie es geht.'],
+			['Exposé verschicken', 'Er nimmt Name und E-Mail-Adresse auf und schickt die Unterlagen direkt zu.'],
+			['Richtig weiterleiten', 'Eigentümer, Bewerber oder Neubau-Interessenten landen bei der zuständigen Person.'],
+			['Rückrufe notieren', 'Außerhalb der Bürozeiten entsteht aus dem Anruf eine Aufgabe in Ihrem CRM.'],
+		],
+		nicht: 'Er hält niemanden hin. Wer einen Menschen sprechen möchte, wird weitergeleitet oder bekommt einen Rückruf. Verhandlungen und verbindliche Zusagen bleiben bei Ihnen.',
+		fragen: [
+			{ f: 'Merken Anrufer, dass sie mit einer KI sprechen?', a: 'Ja, und das ist Absicht. Zu Beginn jedes Anrufs sagt der Assistent, dass eine KI das Gespräch führt und dass es transkribiert wird. Danach spricht er in natürlichem Ton weiter.' },
+			{ f: 'Was passiert, wenn der Assistent eine Frage nicht beantworten kann?', a: 'Dann leitet er an Ihr Büro weiter. Ist dort niemand erreichbar, nimmt er Name, Nummer und Anliegen auf und legt einen Rückrufwunsch an.' },
+			{ f: 'Kann ich meine bestehende Telefonnummer behalten?', a: 'Ja. Der Assistent wird an Ihre vorhandene Nummer angebunden. Wann er rangeht, legen wir gemeinsam fest: immer, nur bei besetzt oder nur außerhalb der Bürozeiten.' },
+		] as Frage[],
+	},
+	{
+		slug: 'ki-rueckruf-assistent',
+		demo: 'rueckruf',
+		farbe: 'gelb',
+		kurz: 'Rückrufassistent',
+		titel: 'Ruft zurück, bevor es andere tun',
+		teaser: 'Meldet sich sofort bei neuen Anfragen, fragt ältere Kontakte, ob sie noch suchen, und erinnert an Termine.',
+		h1: ['KI-Rückrufassistent', 'für Immobilienmakler'],
+		seoTitel: 'KI-Rückrufassistent für Immobilienmakler',
+		seoText: 'Der KI-Rückrufassistent von CoSystems ruft neue Interessenten sofort an, qualifiziert Anfragen und erinnert Kunden an Termine. Für Immobilienmakler gebaut.',
+		was: 'Ein KI-Rückrufassistent für Immobilienmakler ruft Interessenten selbstständig an, sobald eine Anfrage eingeht. Er klärt, was gesucht wird, hält die Antworten fest und übergibt vorbereitete Kontakte an das Büro.',
+		kann: [
+			['Sofort zurückrufen', 'Eine Anfrage auf Ihrer Webseite löst den Anruf automatisch aus.'],
+			['Vorab klären', 'Budget, Lage und Zeitplan stehen fest, bevor Sie selbst sprechen.'],
+			['Alte Kontakte wecken', 'Er fragt bei früheren Interessenten nach, ob sie noch suchen.'],
+			['An Termine erinnern', 'Bestandskunden bekommen vor dem Termin einen kurzen Anruf.'],
+		],
+		nicht: 'Er macht keine Kaltakquise. Angerufen werden Menschen, die bei Ihnen angefragt haben oder dem Anruf zugestimmt haben.',
+		fragen: [
+			{ f: 'Wie schnell ruft der Assistent nach einer Anfrage an?', a: 'Der Anruf startet automatisch, sobald die Anfrage in Ihrem System ankommt. Uhrzeiten, zu denen nicht angerufen werden soll, legen wir vorher fest.' },
+			{ f: 'Ist es erlaubt, Interessenten automatisch anzurufen?', a: 'Entscheidend ist, dass die Person angefragt oder dem Anruf zugestimmt hat. Welche Einwilligung Ihr Fall braucht, sollte Ihre Rechtsberatung prüfen. Wir bauen den Ablauf danach.' },
+			{ f: 'Woher kennt der Assistent die Kontakte?', a: 'Aus Ihrem CRM, Ihrem Webformular oder einer Liste, die Sie freigeben. Die Ergebnisse schreibt er an dieselbe Stelle zurück.' },
+		] as Frage[],
+	},
+	{
+		slug: 'ki-email-assistent',
+		demo: 'post',
+		farbe: 'gruen',
+		kurz: 'E-Mail-Assistent',
+		titel: 'Räumt auf, bevor Sie den Laptop öffnen',
+		teaser: 'Sortiert neue Mails, leitet Irrläufer weiter und legt fertige Antwortentwürfe bereit. Abgeschickt wird erst, wenn Sie es sagen.',
+		h1: ['KI-E-Mail-Assistent', 'für Immobilienmakler'],
+		seoTitel: 'KI-E-Mail-Assistent für Immobilienmakler',
+		seoText: 'Der KI-E-Mail-Assistent von CoSystems sortiert Ihr Postfach, leitet Mails weiter und schreibt Antwortentwürfe. Gebaut für Immobilienmakler.',
+		was: 'Ein KI-E-Mail-Assistent für Immobilienmakler liest eingehende Nachrichten, erkennt das Anliegen und bereitet den nächsten Schritt vor. Er sortiert, leitet weiter, entwirft Antworten und trägt wichtige Angaben ins CRM ein.',
+		kann: [
+			['Postfach sortieren', 'Jede Mail bekommt das passende Label, sobald sie eintrifft.'],
+			['Antworten entwerfen', 'Der Entwurf liegt im Postfach. Sie lesen, ändern und senden.'],
+			['Irrläufer weiterleiten', 'Rechnungen gehen an die Buchhaltung, Mängel an den Dienstleister.'],
+			['Team benachrichtigen', 'Wer zuständig ist, erfährt sofort, dass etwas ansteht.'],
+		],
+		nicht: 'Er verschickt normalerweise keine Antworten von allein. Entwürfe bleiben Entwürfe, bis ein Mensch sie freigibt.',
+		fragen: [
+			{ f: 'Verschickt die KI E-Mails in meinem Namen?', a: 'Nicht ohne Sie. Der Assistent legt Entwürfe in Ihr Postfach. Sie prüfen und senden. Einzelne Standardmails lassen sich auf Wunsch automatisieren.' },
+			{ f: 'Funktioniert das mit Outlook und Gmail?', a: 'Der Assistent arbeitet in Ihrem vorhandenen Postfach, zum Beispiel in Outlook oder Gmail. Sie brauchen kein neues Mailprogramm.' },
+			{ f: 'Was macht der Assistent bei unklaren E-Mails?', a: 'Er rät nicht. Mails, die er nicht sicher zuordnen kann, bleiben sichtbar für Ihr Team liegen.' },
+		] as Frage[],
+	},
+] as const;
+
+export type Loesung = (typeof loesungen)[number];
+
+export const schritte = [
+	['Kennenlernen', 'Sie erzählen, welche Anfragen jeden Tag wiederkommen und wo Zeit verloren geht.'],
+	['Lösung entwerfen', 'Wir zeigen, was sich automatisieren lässt, was nicht und wie der Ablauf aussieht.'],
+	['Projekt starten', 'Umfang, Zugänge und Verträge werden festgelegt, inklusive Auftragsverarbeitung.'],
+	['Bauen und testen', 'Wir bauen den Assistenten und spielen echte Fälle mit Ihnen durch, auch verärgerte Anrufer.'],
+	['Livegang', 'Sie geben frei. Danach schauen wir gemeinsam, was im Alltag noch besser geht.'],
+] as const;
+
+export const fragen: Frage[] = [
+	{ f: 'Was macht CoSystems?', a: 'CoSystems baut KI-Assistenten für Immobilienmakler. Es gibt einen Telefonassistenten für eingehende Anrufe, einen Rückrufassistenten für Interessenten und einen E-Mail-Assistenten für das Postfach. Jeder wird auf das jeweilige Büro zugeschnitten.' },
+	{ f: 'Ersetzt die KI meine Mitarbeiter?', a: 'Nein. Sie übernimmt Routine: immer gleiche Fragen, Weiterleitungen, Notizen. Beratung, Verhandlung und Zusagen bleiben bei Ihrem Team, das dafür mehr Zeit hat.' },
+	{ f: 'Mit welcher Maklersoftware funktioniert das?', a: 'Wir binden die Assistenten an Ihre bestehende Software an, zum Beispiel onOffice, Outlook oder Gmail. Voraussetzung ist eine Schnittstelle. Ob Ihre Software eine hat, klären wir im Erstgespräch.' },
+	{ f: 'Was kostet ein KI-Assistent für Makler?', a: 'Sie zahlen einmalig für Aufbau und Anbindung. Der Preis richtet sich nach dem Umfang und steht vor Projektstart fest. Fällig wird er erst, wenn der fertige Assistent vor Ihnen steht. Laufende Kosten der genutzten Dienste zahlen Sie direkt an die Anbieter, Wartung durch uns ist freiwillig.' },
+	{ f: 'Wie wird der Datenschutz geregelt?', a: 'Vor dem Start schließen wir einen Vertrag zur Auftragsverarbeitung. Gesprächstranskripte werden in Datenbanken in der EU gespeichert. Anrufer erfahren zu Beginn, dass eine KI spricht und das Gespräch transkribiert wird.' },
+	{ f: 'Brauche ich technisches Vorwissen?', a: 'Nein. Aufbau und Anbindung übernehmen wir. Zur Übergabe bekommen Sie alle Zugänge und eine Anleitung, wie Sie den Assistenten bedienen und pflegen.' },
+];
+
+export const faqSchema = (liste: readonly Frage[]) => ({
+	'@type': 'FAQPage',
+	mainEntity: liste.map((x) => ({ '@type': 'Question', name: x.f, acceptedAnswer: { '@type': 'Answer', text: x.a } })),
+});

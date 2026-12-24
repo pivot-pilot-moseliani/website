@@ -1,0 +1,22 @@
+---
+import Pfeil from '@phosphor-icons/core/bold/arrow-up-right-bold.svg';
+import { firma } from '../daten';
+/** Der eine Call-to-Action der Seite. Ziel steht in daten.ts (`firma.termin`). */
+const { hell = false, klein = false } = Astro.props;
+---
+
+<a
+	href={firma.termin}
+	target="_blank"
+	rel="noopener"
+	class:list={[
+		'group inline-flex shrink-0 items-center whitespace-nowrap rounded-full font-semibold transition-transform duration-300 ease-sanft active:scale-[0.97]',
+		klein ? 'h-10 gap-2 px-3.5 text-[0.9375rem] sm:pl-4 sm:pr-1.5' : 'h-14 gap-4 pl-7 pr-2 text-lg',
+		hell ? 'bg-blau text-ink' : 'bg-ink text-paper',
+	]}
+>
+	Erstgespräch buchen
+	<span class:list={['place-items-center rounded-full transition-transform duration-500 ease-sanft group-hover:rotate-45', klein ? 'hidden size-7 sm:grid' : 'grid size-10', hell ? 'bg-ink text-paper' : 'bg-blau text-ink']}>
+		<Pfeil width={klein ? 13 : 17} height={klein ? 13 : 17} fill="currentColor" aria-hidden="true" />
+	</span>
+</a>

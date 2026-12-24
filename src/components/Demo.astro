@@ -1,0 +1,54 @@
+---
+import Telefon from '@phosphor-icons/core/fill/phone-fill.svg';
+import Brief from '@phosphor-icons/core/fill/envelope-simple-fill.svg';
+import Haken from '@phosphor-icons/core/bold/check-bold.svg';
+/** Kleine, animierte Beispiele der drei Assistenten im Look der Dashboard-Karten. Alle Namen sind erfunden. */
+interface Props { art: 'anruf' | 'rueckruf' | 'post' }
+const { art } = Astro.props;
+const titel = { anruf: 'Eingehender Anruf', rueckruf: 'Rückrufe heute', post: 'Posteingang' }[art];
+const gespraech = [
+	['ki', 'Hoffmann Immobilien, guten Tag. Sie sprechen mit dem KI-Assistenten, das Gespräch wird transkribiert. Worum geht es?'],
+	['du', 'Um die Wohnung in der Südvorstadt.'],
+	['ki', 'Gern. An welche E-Mail-Adresse darf ich Ihnen das Exposé schicken?'],
+];
+const liste = art === 'rueckruf' ? [
+	['Familie Brandt', 'Anfrage vor 1 Minute', 'Vorgemerkt', 'bg-gruen'],
+	['Jens Krüger', 'Exposé im September', 'Sucht weiter', 'bg-blau'],
+	['Aylin Demir', 'Termin morgen, 10 Uhr', 'Bestätigt', 'bg-gruen'],
+] : [
+	['Exposé zu Objekt 2041?', 'Lena Vogt', 'Entwurf fertig', 'bg-blau'],
+	['Rechnung Reinigung', 'Glanz & Partner', 'Buchhaltung', 'bg-gelb'],
+	['Heizung kalt, 2. OG', 'Mieter Albers', 'Hausmeister', 'bg-rot'],
+];
+---
+
+<figure data-demo class="w-full max-w-[25rem] rounded-xl border border-line bg-paper p-4 text-[0.9375rem] leading-snug shadow-[0_18px_50px_rgb(30_30_30/0.14)]">
+	<figcaption class="mb-3 flex items-center justify-between gap-3 border-b border-line pb-3 font-semibold">
+		<span class="flex items-center gap-2.5">
+			<span class="grid size-8 place-items-center rounded-full bg-gruen">{art === 'post' ? <Brief width="16" height="16" fill="currentColor" aria-hidden="true" /> : <Telefon width="16" height="16" fill="currentColor" aria-hidden="true" />}</span>
+			{titel}
+		</span>
+		{art === 'anruf' ? <span class="wellen" aria-hidden="true">{[5, 9, 3, 7, 4, 8, 6].map((n) => <i style={`animation-duration:${0.3 + n / 14}s`} />)}</span> : <span class="text-sm font-normal text-muted">Beispiel</span>}
+	</figcaption>
+	{art === 'anruf' ? (
+		<div class="flex flex-col gap-2">
+			{gespraech.map(([wer, t]) => <p data-zeile class:list={['max-w-[88%] rounded-lg px-3.5 py-2.5', wer === 'ki' ? 'rounded-bl-sm bg-surface-alt' : 'self-end rounded-br-sm bg-ink text-paper']}><span class="sr-only">{wer === 'ki' ? 'Assistent: ' : 'Anrufer: '}</span>{t}</p>)}
+			<p data-zeile class="mt-1 flex items-center gap-2.5 rounded-lg bg-gruen-hell px-3.5 py-2.5 font-medium"><Haken width="16" height="16" fill="currentColor" aria-hidden="true" />Exposé verschickt, Notiz im CRM</p>
+		</div>
+	) : (
+		<ul class="space-y-2">
+			{liste.map(([a, b, status, farbe]) => (
+				<li data-zeile class="flex items-center justify-between gap-3 rounded-lg bg-surface-alt px-3.5 py-3">
+					<span class="min-w-0"><b class="block truncate font-semibold">{a}</b><span class="block truncate text-sm text-muted">{b}</span></span>
+					<span data-status class:list={['shrink-0 rounded-full px-3 py-1 text-[0.8125rem] font-semibold', farbe]}>{status}</span>
+				</li>
+			))}
+		</ul>
+	)}
+</figure>
+
+<style>
+	.wellen { display: flex; align-items: center; gap: 3px; height: 22px; }
+	.wellen i { width: 3px; height: 100%; border-radius: 3px; background: var(--color-blau); animation: welle 0.6s ease-in-out infinite alternate; }
+	:global(.motion) [data-zeile], :global(.motion) [data-status] { opacity: 0; }
+</style>

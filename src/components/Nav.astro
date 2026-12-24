@@ -1,0 +1,56 @@
+---
+import Logo from './Logo.astro';
+import Knopf from './Knopf.astro';
+import { loesungen } from '../daten';
+const links = [
+	['/#loesungen', 'Lösungen'],
+	['/#ablauf', 'Ablauf'],
+	['/#team', 'Über uns'],
+	['/#fragen', 'Fragen'],
+];
+---
+
+<header data-nav class="fixed inset-x-0 top-[max(0.75rem,env(safe-area-inset-top))] z-50 mx-auto w-fit max-w-[calc(100vw-1.5rem)]">
+	<nav aria-label="Hauptnavigation" class="overflow-hidden rounded-2xl bg-ink text-paper shadow-[0_10px_34px_rgb(30_30_30/0.22)]">
+		<div class="flex h-14 items-center justify-between gap-1 pl-3 pr-1.5 sm:pl-4 sm:pr-2">
+			<a href="/" class="flex h-11 items-center pr-1" aria-label="CoSystems Startseite">
+				<Logo class="size-7 shrink-0 sm:size-8" auge="var(--color-ink)" />
+				<span class="marke text-base sm:text-lg font-semibold tracking-tight"><span><span class="pl-2 sm:pl-2.5">CoSystems</span></span></span>
+			</a>
+			<ul class="mx-4 hidden items-center lg:flex">
+				{links.map(([h, t]) => <li><a href={h} class="block rounded-full px-4 py-2 text-[0.9375rem] transition-colors hover:bg-paper/12">{t}</a></li>)}
+			</ul>
+			<div class="flex items-center gap-1">
+				<Knopf hell klein />
+				<button type="button" data-menu aria-expanded="false" aria-controls="menu" aria-label="Menü" class="grid size-11 cursor-pointer place-items-center rounded-full lg:hidden">
+					<span class="striche"></span>
+				</button>
+			</div>
+		</div>
+		<div id="menu" class="klappe lg:hidden" inert>
+			<div class="min-h-0 overflow-hidden">
+				<ul class="px-5 pb-4 pt-3 text-2xl">
+					{links.map(([h, t]) => <li><a href={h} class="block py-2">{t}</a></li>)}
+				</ul>
+				<ul class="border-t border-paper/15 px-5 py-4 text-line">
+					{loesungen.map((l) => <li><a href={`/${l.slug}/`} class="block py-2">{l.kurz}</a></li>)}
+				</ul>
+			</div>
+		</div>
+	</nav>
+</header>
+
+<style>
+	.marke { display: grid; grid-template-columns: 1fr; transition: grid-template-columns 0.6s var(--ease-sanft), opacity 0.4s; }
+	.marke > span { min-width: 0; overflow: hidden; }
+	/* Beim Runterscrollen zieht sich die Pille auf das Zeichen zusammen (nur mobil, dort ist Platz knapp). */
+	@media (max-width: 1023px) { [data-nav].schmal:not(.offen) .marke { grid-template-columns: 0fr; opacity: 0; } }
+	@media (max-width: 386px) { .marke { display: none; } }
+	.klappe { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.55s var(--ease-sanft); }
+	[data-nav].offen .klappe { grid-template-rows: 1fr; }
+	.striche, .striche::after { display: block; width: 20px; height: 2px; border-radius: 2px; background: currentColor; transition: transform 0.4s var(--ease-sanft); }
+	.striche { transform: translateY(-3px); }
+	.striche::after { content: ''; transform: translateY(7px); }
+	[data-nav].offen .striche { transform: rotate(45deg); }
+	[data-nav].offen .striche::after { transform: rotate(-90deg); }
+</style>

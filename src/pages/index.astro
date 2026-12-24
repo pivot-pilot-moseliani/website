@@ -1,0 +1,178 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Knopf from '../components/Knopf.astro';
+import Bild from '../components/Bild.astro';
+import Logo from '../components/Logo.astro';
+import Tag from '../components/Tag.astro';
+import Demo from '../components/Demo.astro';
+import Fragen from '../components/Fragen.astro';
+import Haken from '@phosphor-icons/core/bold/check-bold.svg';
+import { faqSchema, fragen, loesungen, schritte } from '../daten';
+
+const leitsatz = 'Makler verdienen ihr Geld im Gespräch. Trotzdem gehen jeden Tag Stunden für Rückrufe, Exposé-Mails und immer gleiche Fragen drauf. CoSystems baut KI-Assistenten, die genau das übernehmen. Ihr Team bleibt und hat wieder Zeit für Kunden.';
+const meldungen = ['Anruf angenommen', 'Exposé verschickt', 'Rückruf notiert'];
+const farben = { blau: 'var(--color-blau-hell)', gelb: 'var(--color-gelb-hell)', gruen: 'var(--color-gruen-hell)' };
+
+// Hero-Video: Datei als src/assets/video/hero.mp4 ablegen, fertig. Standbild: src/assets/video/hero.jpg
+const videos = import.meta.glob<string>('/src/assets/video/hero.{mp4,webm}', { eager: true, query: '?url', import: 'default' });
+const poster = import.meta.glob<string>('/src/assets/video/hero.{jpg,webp}', { eager: true, query: '?url', import: 'default' });
+const video = Object.values(videos)[0];
+---
+
+<Layout
+	titel="KI-Assistenten für Immobilienmakler | CoSystems"
+	text="CoSystems baut KI-Assistenten für Immobilienmakler: Telefon, Rückrufe und E-Mails laufen weiter, während Sie besichtigen. Bezahlt wird erst, wenn alles fertig ist."
+	schema={[faqSchema(fragen)]}
+>
+	<section class="overflow-x-clip pt-28 text-center md:pt-36">
+		<div class="wrap">
+			<h1 class="h1 held">
+				<span class="block">Sie zeigen die Wohnung.</span>
+				<b class="block">Ihre KI geht ans Telefon.</b>
+			</h1>
+			<p class="lead held-2 mx-auto mt-6 max-w-[36ch] md:max-w-[52ch]">CoSystems baut KI-Assistenten für Immobilienmakler. Sie nehmen Anrufe an, rufen zurück und sortieren Ihr Postfach.</p>
+			<div class="held-3 mt-8"><Knopf /></div>
+		</div>
+		<div class="mt-12 px-2 md:mt-16 md:px-3">
+			<div data-buehne class="relative aspect-[4/5] origin-top overflow-hidden rounded-2xl bg-blau-hell text-left md:aspect-video md:max-h-[92svh] md:w-full">
+				{video ? (
+					<video class="absolute inset-0 size-full object-cover" src={video} poster={Object.values(poster)[0]} autoplay muted loop playsinline aria-label="Ein Makler im Alltag mit seinem KI-Assistenten"></video>
+				) : <Bild id="hero-video" alt="Referenzvideo eines Kunden" mass="Referenzvideo, 16:9, ohne Ton" farbe="var(--color-blau-hell)" class="absolute inset-0" sizes="100vw" />}
+				<div class="meldungen absolute inset-x-4 bottom-4 grid md:inset-x-auto md:bottom-8 md:left-8 md:w-80" aria-hidden="true">
+					{meldungen.map((m) => (
+						<p class="flex items-center gap-3 rounded-xl border border-line bg-paper p-3.5 font-semibold shadow-[0_14px_40px_rgb(30_30_30/0.16)]">
+							<span class="grid size-9 shrink-0 place-items-center rounded-full bg-gruen"><Haken width="16" height="16" fill="currentColor" /></span>{m}
+						</p>
+					))}
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<section class="abschnitt wrap">
+		<p class="satz mx-auto max-w-[24ch] font-medium tracking-[-0.02em] md:max-w-[30ch]" data-satz>
+			{leitsatz.split(' ').map((w) => <><span class="wort">{w}</span>{' '}</>)}
+		</p>
+	</section>
+
+	<Tag />
+
+	<section id="loesungen" class="abschnitt">
+		<div class="wrap">
+			<h2 class="h2 max-w-[16ch]" data-auf>Drei Assistenten, <b>gebaut für Ihr Büro</b></h2>
+		</div>
+		<div class="mt-12 space-y-4 px-2 md:mt-16 md:px-3" data-stapel>
+			{loesungen.map((l) => (
+				<div class="stapelkarte">
+					<article class="grid origin-top overflow-hidden rounded-2xl lg:min-h-[74svh] lg:grid-cols-2" style={`background:${farben[l.farbe]}`}>
+						<div class="flex flex-col items-start p-6 pb-7 md:p-12 lg:justify-between">
+							<div>
+								<h3 class="titel font-bold">{l.titel}</h3>
+								<p class="mt-4 max-w-[40ch] text-lg leading-normal">{l.teaser}</p>
+							</div>
+							<a href={`/${l.slug}/`} class="link mt-6 text-lg">Zum {l.kurz}en</a>
+						</div>
+						<div class="relative grid min-h-[23rem] place-items-center overflow-hidden rounded-t-2xl p-4 md:p-10 lg:my-3 lg:mr-3 lg:rounded-xl">
+							<Bild id={l.demo} alt={l.seoTitel} mass="1600 × 1600 px" farbe={`var(--color-${l.farbe})`} class="absolute inset-0" />
+							<div class="relative flex w-full justify-center"><Demo art={l.demo} /></div>
+						</div>
+					</article>
+				</div>
+			))}
+		</div>
+	</section>
+
+	<section id="ablauf" class="wrap pb-24 md:pb-36" data-ablauf>
+		<h2 class="h2 max-w-[18ch]" data-auf>Vom ersten Gespräch <b>bis zum Livegang</b></h2>
+		<div class="mt-12 grid grid-cols-[4.5rem_1fr] gap-x-6 md:mt-20 md:grid-cols-2 md:gap-x-16">
+			<div>
+				<div class="sticky top-28 md:top-[24svh]">
+					<svg viewBox="31 31 1018 1018" class="absolute inset-0 w-full max-w-[26rem] text-line" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="540" cy="540" r="485" stroke-width="48" /><circle cx="540" cy="540" r="232" stroke-width="30" /></svg>
+					<Logo class="relative w-full max-w-[26rem]" />
+				</div>
+			</div>
+			<ol data-schritte>
+				{schritte.map(([t, x]) => (
+					<li data-schritt class="pb-14 last:pb-0 md:pb-28">
+						<h3 class="text-2xl font-bold leading-tight tracking-[-0.02em] md:text-4xl">{t}</h3>
+						<p class="mt-3 max-w-[42ch] text-muted md:text-xl md:leading-normal">{x}</p>
+					</li>
+				))}
+			</ol>
+		</div>
+	</section>
+
+	<section class="px-2 md:px-3" aria-labelledby="zusagen">
+		<h2 id="zusagen" class="sr-only">Unsere Zusagen</h2>
+		<div class="grid gap-2 md:gap-3 lg:grid-cols-3">
+			<div class="kachel bg-blau lg:col-span-2 lg:min-h-[26rem]" data-auf>
+				<h3 class="h2 max-w-[15ch]">Sie zahlen erst, <b>wenn er fertig vor Ihnen steht.</b></h3>
+				<p class="max-w-[44ch] text-lg">Der Preis steht vor dem Start fest. Fällig wird er, wenn Ihr Assistent gebaut und getestet ist.</p>
+			</div>
+			<div class="kachel bg-surface-alt" data-auf>
+				<h3 class="titel font-bold">Passt an Ihre Software</h3>
+				<p class="text-lg">Zum Beispiel onOffice, Outlook oder Gmail. Umlernen muss niemand.</p>
+			</div>
+			<div class="kachel bg-gelb-hell" data-auf>
+				<h3 class="titel font-bold">Niemand muss mit der KI reden</h3>
+				<p class="text-lg">Wer lieber einen Menschen spricht, wird weitergeleitet oder zurückgerufen.</p>
+			</div>
+			<div class="kachel bg-gruen-hell lg:col-span-2" data-auf>
+				<h3 class="titel max-w-[22ch] font-bold">Datenschutz von Anfang an geregelt</h3>
+				<p class="max-w-[52ch] text-lg">Vertrag zur Auftragsverarbeitung vor dem Start, Transkripte in Datenbanken in der EU, klarer KI-Hinweis zu Beginn jedes Anrufs.</p>
+			</div>
+		</div>
+	</section>
+
+	<section id="team" class="abschnitt wrap">
+		<h2 class="h2" data-auf>Zwei Gründer, <b>kein Callcenter</b></h2>
+		<div class="mt-12 grid grid-cols-2 items-start gap-3 md:mt-16 md:gap-6 lg:grid-cols-[1fr_1.15fr_1fr]">
+			<figure data-auf>
+				<Bild id="milo" alt="Milo Landgraf, Founder von CoSystems" mass="4:5" farbe="var(--color-gelb-hell)" class="relative aspect-[4/5] rounded-2xl" />
+				<figcaption class="mt-4"><b class="block text-lg leading-tight md:text-xl">Milo Landgraf</b><span class="text-muted">Founder. Ihr Ansprechpartner von Anfang an.</span></figcaption>
+			</figure>
+			<figure class="mt-12 md:mt-24" data-auf>
+				<Bild id="alexander" alt="Alexander Moseliani, Co-Founder von CoSystems" mass="4:5" farbe="var(--color-blau-hell)" class="relative aspect-[4/5] rounded-2xl" />
+				<figcaption class="mt-4"><b class="block text-lg leading-tight md:text-xl">Alexander Moseliani</b><span class="text-muted">Co-Founder. Baut Ihren Assistenten und bindet ihn an.</span></figcaption>
+			</figure>
+			<div class="col-span-2 mt-6 lg:col-span-1 lg:mt-0 lg:pl-6" data-auf>
+				<p class="lead">Bei uns sprechen Sie mit den Leuten, die Ihren Assistenten auch bauen. Deshalb sagen wir Ihnen im ersten Gespräch auch, was sich nicht lohnt.</p>
+			</div>
+		</div>
+	</section>
+
+	<section id="fragen" class="wrap pb-24 md:pb-36">
+		<div class="mx-auto max-w-[54rem]">
+			<h2 class="h2 mb-10 md:mb-14" data-auf>Was Makler <b>uns fragen</b></h2>
+			<Fragen liste={fragen} />
+		</div>
+	</section>
+</Layout>
+
+<style>
+	.h1 { font-size: clamp(2.3rem, 0.9rem + 6vw, 5.6rem); line-height: 1.02; letter-spacing: -0.035em; font-weight: 400; }
+	.wort { white-space: nowrap; }
+	.satz { font-size: clamp(1.7rem, 1.1rem + 2.6vw, 3.4rem); line-height: 1.18; }
+	.titel { font-size: clamp(1.65rem, 1.3rem + 1.5vw, 2.75rem); line-height: 1.08; letter-spacing: -0.025em; }
+	.kachel { display: flex; flex-direction: column; justify-content: space-between; gap: 2.5rem; border-radius: var(--radius-2xl); padding: 1.5rem; min-height: 17rem; }
+	@media (min-width: 768px) { .kachel { padding: 2.5rem; } }
+
+	:global(.motion) .held > * { animation: ein 1s var(--ease-sanft) both; }
+	:global(.motion) .held > b { animation-delay: 0.12s; }
+	:global(.motion) .held-2 { animation: ein 1s var(--ease-sanft) 0.26s both; }
+	:global(.motion) .held-3 { animation: ein 1s var(--ease-sanft) 0.38s both; }
+
+	.meldungen > * { grid-area: 1 / 1; opacity: 0; }
+	.meldungen > :first-child { opacity: 1; }
+	:global(.motion) .meldungen > * { opacity: 0; animation: meldung 9s var(--ease-sanft) 1s infinite both; }
+	:global(.motion) .meldungen > :nth-child(2) { animation-delay: 4s; }
+	:global(.motion) .meldungen > :nth-child(3) { animation-delay: 7s; }
+	@keyframes meldung {
+		0% { opacity: 0; transform: translateY(26px) scale(0.95); }
+		7%, 28% { opacity: 1; transform: none; }
+		34%, 100% { opacity: 0; transform: translateY(-14px) scale(0.98); }
+	}
+
+	/* Stapeln nur, wenn eine Karte ganz auf den Schirm passt */
+	@media (min-height: 760px) { :global(.motion) .stapelkarte { position: sticky; top: 5rem; } }
+</style>

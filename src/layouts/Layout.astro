@@ -1,0 +1,83 @@
+---
+import '../styles/global.css';
+import saira from '@fontsource-variable/saira/files/saira-latin-wght-normal.woff2?url';
+import Nav from '../components/Nav.astro';
+import Fuss from '../components/Fuss.astro';
+import { firma } from '../daten';
+
+interface Props {
+	titel: string;
+	text: string;
+	/** Weitere JSON-LD-Knoten der Seite (Service, FAQPage, …). */
+	schema?: object[];
+	noindex?: boolean;
+}
+const { titel, text, schema = [], noindex = false } = Astro.props;
+const site = Astro.site!.href;
+const url = new URL(Astro.url.pathname, Astro.site).href;
+const org = `${site}#firma`;
+
+const graph = {
+	'@context': 'https://schema.org',
+	'@graph': [
+		{
+			'@type': 'Organization',
+			'@id': org,
+			name: firma.name,
+			url: site,
+			logo: `${site}logo.png`,
+			email: firma.mail,
+			description: firma.kurz,
+			address: { '@type': 'PostalAddress', streetAddress: firma.strasse, postalCode: firma.plz, addressLocality: firma.ort, addressCountry: 'DE' },
+			areaServed: 'DE',
+			knowsAbout: ['KI-Telefonassistent', 'E-Mail-Automatisierung', 'Immobilienmakler', 'Prozessautomatisierung'],
+			founder: [
+				{ '@type': 'Person', name: 'Milo Landgraf', jobTitle: 'Founder' },
+				{ '@type': 'Person', name: 'Alexander Moseliani', jobTitle: 'Co-Founder' },
+			],
+		},
+		{ '@type': 'WebSite', '@id': `${site}#website`, url: site, name: firma.name, inLanguage: 'de-DE', publisher: { '@id': org } },
+		{ '@type': 'WebPage', '@id': url, url, name: titel, description: text, inLanguage: 'de-DE', isPartOf: { '@id': `${site}#website` } },
+		...schema,
+	],
+};
+---
+
+<!doctype html>
+<html lang="de">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+		<title>{titel}</title>
+		<meta name="description" content={text} />
+		{noindex ? <meta name="robots" content="noindex, follow" /> : <link rel="canonical" href={url} />}
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+		<link rel="preload" href={saira} as="font" type="font/woff2" crossorigin />
+		<link rel="sitemap" href="/sitemap-index.xml" />
+		<meta name="theme-color" content="#ffffff" />
+		<meta property="og:type" content="website" />
+		<meta property="og:locale" content="de_DE" />
+		<meta property="og:site_name" content={firma.name} />
+		<meta property="og:title" content={titel} />
+		<meta property="og:description" content={text} />
+		<meta property="og:url" content={url} />
+		<meta property="og:image" content={`${site}og.png`} />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta name="twitter:card" content="summary_large_image" />
+		<script is:inline>
+			if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');
+		</script>
+		<script is:inline type="application/ld+json" set:html={JSON.stringify(graph).replace(/</g, '\\u003c')} />
+	</head>
+	<body>
+		<a href="#inhalt" class="fixed left-4 top-0 z-[60] -translate-y-full rounded-b-xl bg-ink px-5 py-3 text-paper focus:translate-y-0">Zum Inhalt</a>
+		<Nav />
+		<main id="inhalt"><slot /></main>
+		<Fuss />
+		<script>
+			import '../scripts/motion.ts';
+		</script>
+	</body>
+</html>

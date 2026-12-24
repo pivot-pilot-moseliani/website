@@ -1,0 +1,22 @@
+---
+/** Logo-Zeichen als Vektor (Pfade aus context-cosystems/logo-animation). `auge` = Farbe der Augen. */
+const { class: klasse = '', auge = 'var(--color-paper)' } = Astro.props;
+---
+
+<svg viewBox="31 31 1018 1018" class={klasse} aria-hidden="true">
+	<g fill="none" stroke="currentColor">
+		<circle class="ring-a" cx="540" cy="540" r="485" stroke-width="48" pathLength="1" transform="rotate(-90 540 540)"></circle>
+		<circle class="ring-i" cx="540" cy="540" r="232" stroke-width="30" pathLength="1" transform="rotate(-90 540 540)"></circle>
+	</g>
+	<g class="maske">
+		<path fill="currentColor" d="M420 480Q540 475 660 480C700 481 712 496 711 528Q713 540 711 552C712 584 700 599 660 600Q540 605 420 600C380 599 368 584 369 552Q367 540 369 528C368 496 380 481 420 480Z"></path>
+		<g class="augen" fill={auge}>
+			<path d="M424 550C424 530 440 519 465 519 490 519 506 530 506 550Q465 542 424 550Z"></path>
+			<path d="M574 550C574 530 590 519 615 519 640 519 656 530 656 550Q615 542 574 550Z"></path>
+		</g>
+	</g>
+</svg>
+
+<style>
+	.augen { transform-origin: 540px 536px; animation: blinzeln 5.5s infinite; }
+</style>

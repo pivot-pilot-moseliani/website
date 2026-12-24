@@ -1,0 +1,44 @@
+# Bilder und Video für die Webseite
+
+So geht's: Bild mit dem Prompt erzeugen, unter dem angegebenen Namen in `src/assets/bilder/` ablegen
+(`.png`, `.jpg` oder `.webp`), fertig. Der Platzhalter verschwindet von selbst, Astro verkleinert und
+komprimiert automatisch.
+
+Damit alles zusammenpasst: alle Prompts in **einem** Chat erzeugen und das erste gelungene Bild als
+Stilreferenz mitgeben. Keine Schrift und keine Logos im Bild.
+
+## Lösungen (quadratisch, 1600 × 1600)
+
+Über der Bildmitte liegt eine weiße Karte. Das Motiv gehört deshalb an den Rand, die Mitte bleibt ruhig.
+
+### `anruf`
+> Editorial photograph, square 1:1. A real estate agent in their forties shows a bright, empty old-building apartment in Leipzig to a couple, seen from behind near a tall window at the left edge of the frame. The agent's smartphone lies face up on the wooden windowsill at the right edge, ignored. Calm, softly blurred pale blue wall in the centre with no details. Natural morning light, muted colours with a clear sky-blue accent (#4FAAF5), 35mm lens, shallow depth of field, realistic skin and materials, no text, no logos.
+
+### `rueckruf`
+> Editorial photograph, square 1:1. A small, modern real estate office in Germany in warm late-afternoon light. A desk along the bottom edge with a set of apartment keys, a notebook and a coffee cup, a person's hand reaching for the keys at the right edge. The centre is a plain, softly blurred warm yellow wall (#F8D35C) with no details. 35mm lens, shallow depth of field, realistic, no text, no logos, no screens visible.
+
+### `post`
+> Editorial photograph, square 1:1. Early morning in a real estate office, a person at the left edge opens the blinds, a closed laptop on a tidy light-wood desk at the bottom edge, one green plant at the right edge. The centre is a plain, softly blurred pale green wall (#80D68D) with no details. Fresh, quiet light, 35mm lens, shallow depth of field, realistic, no text, no logos.
+
+## Team (Hochformat 4:5, 1600 × 2000)
+
+`milo` und `alexander` bitte **echt fotografieren**, nicht generieren. Bei zwei Gründern, die mit Vertrauen
+werben, fällt ein KI-Porträt negativ auf.
+
+- Gleicher Ort, gleiches Licht, am besten neben einem großen Fenster ohne direkte Sonne
+- Einfarbiger, heller Hintergrund, Kamera auf Augenhöhe, Ausschnitt ab Hüfte
+- Handy im Porträtmodus mit 2x oder 3x reicht
+
+## Hero-Video
+
+Dateien in `src/assets/video/` ablegen:
+
+- `hero.mp4`: H.264, ohne Tonspur, 10 bis 20 Sekunden als Schleife, 1920 × 1080, möglichst unter 6 MB
+- `hero.jpg`: erstes Bild als Standbild, sorgt für schnelles Laden
+
+Am Handy wird das Video auf 4:5 beschnitten. Das Wichtige gehört also in die Bildmitte. Unten links liegt
+eine kleine Meldung („Anruf angenommen“), dort nichts Wichtiges zeigen.
+
+Bis das Video fertig ist, kann ein Standbild als `hero-video` in `src/assets/bilder/` liegen (16:9, 2400 × 1350):
+
+> Cinematic editorial photograph, 16:9. A real estate agent opens the door of a sunlit, high-ceilinged old-building apartment for a young couple, seen from inside the empty room, main subjects in the centre third. Dust in the light, herringbone parquet, white walls, a hint of blue sky through the window. Anamorphic look, natural colours, soft contrast, realistic, no text, no logos.
