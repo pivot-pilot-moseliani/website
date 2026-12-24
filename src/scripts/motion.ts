@@ -71,6 +71,54 @@ document.addEventListener('keydown', (e) => {
 	zeige(null);
 });
 
+/* ---------- Ablauf: seitliche Kartenreihe (läuft auch ohne Animationen) ---------- */
+alle('[data-ablauf]').forEach((ablauf) => {
+	const reihe = ablauf.querySelector<HTMLElement>('[data-reihe]')!;
+	const knoepfe = alle<HTMLButtonElement>('.knopf', reihe);
+	// Tippen oder Enter öffnet eine Karte und schließt die anderen. Die Maus braucht das nicht, dort reicht Hover.
+	knoepfe.forEach((k) =>
+		k.addEventListener('click', (e) => {
+			if ((e as PointerEvent).pointerType === 'mouse') return;
+			const auf = k.getAttribute('aria-expanded') !== 'true';
+			knoepfe.forEach((x) => x.setAttribute('aria-expanded', String(x === k && auf)));
+		})
+	);
+
+	const sanft = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+	const pfeile = alle<HTMLButtonElement>('[data-weiter]', ablauf);
+	const stand = () => {
+		pfeile[0].disabled = reihe.scrollLeft < 4;
+		pfeile[1].disabled = reihe.scrollLeft > reihe.scrollWidth - reihe.clientWidth - 4;
+	};
+	const karte = () => (reihe.children[1] as HTMLElement).offsetLeft - (reihe.children[0] as HTMLElement).offsetLeft;
+	pfeile.forEach((p) => p.addEventListener('click', () => reihe.scrollBy({ left: Number(p.dataset.weiter) * karte() * 2, behavior: sanft })));
+	reihe.addEventListener('scroll', stand, { passive: true });
+	new ResizeObserver(stand).observe(reihe);
+
+	// Ziehen mit der Maus. Touch und Trackpad scrollen nativ.
+	let startX = 0, startLinks = 0, tempo = 0, zuletzt = 0;
+	const ziehen = (e: PointerEvent) => {
+		if (Math.abs(e.clientX - startX) > 4) reihe.classList.add('zieht');
+		tempo = e.clientX - zuletzt;
+		zuletzt = e.clientX;
+		reihe.scrollLeft = startLinks - (e.clientX - startX);
+	};
+	const loslassen = () => {
+		removeEventListener('pointermove', ziehen);
+		if (reihe.classList.contains('zieht') && Math.abs(tempo) > 3) reihe.scrollBy({ left: -tempo * 14, behavior: sanft });
+		reihe.classList.remove('zieht');
+	};
+	reihe.addEventListener('pointerdown', (e) => {
+		if (e.pointerType !== 'mouse' || e.button !== 0) return;
+		startX = zuletzt = e.clientX;
+		startLinks = reihe.scrollLeft;
+		tempo = 0;
+		addEventListener('pointermove', ziehen);
+		addEventListener('pointerup', loslassen, { once: true });
+		addEventListener('pointercancel', loslassen, { once: true });
+	});
+});
+
 if (document.documentElement.classList.contains('motion')) {
 	gsap.registerPlugin(ScrollTrigger);
 	ScrollTrigger.config({ ignoreMobileResize: true });
@@ -121,45 +169,10 @@ if (document.documentElement.classList.contains('motion')) {
 			gsap.to(k.firstElementChild, { scale: 0.93, ease: 'none', scrollTrigger: { trigger: naechste, start: 'top bottom', end: 'top 20%', scrub: true } });
 	});
 
-	/* Ablauf: Karten fliegen von links ein, dann fährt je Karte der Titel hoch, Farbe und Text kommen dazu.
-	   Nebenbei zeichnet sich das Logo. Die Ringe haben pathLength 1000, weil GSAP Pixelwerte auf ganze Zahlen rundet. */
-	const ablauf = document.querySelector<HTMLElement>('[data-ablauf]');
-	if (ablauf) {
-		const karten = alle('[data-karte]', ablauf);
-		const einflug = (tl: gsap.core.Timeline, k: HTMLElement, wann: number) =>
-			tl.fromTo(k, { x: () => -k.getBoundingClientRect().width - innerWidth * 0.6, rotation: -5 }, { x: 0, rotation: 0, duration: 1, ease: 'power2.out' }, wann);
-		const aufdecken = (tl: gsap.core.Timeline, k: HTMLElement, wann: number) => {
-			const text = k.querySelector<HTMLElement>('[data-text]')!;
-			tl.fromTo(k.querySelector('[data-inhalt]'), { y: () => text.offsetHeight }, { y: 0, duration: 1, ease: 'power2.inOut' }, wann)
-				.fromTo(k.querySelector('[data-farbe]'), { opacity: 0 }, { opacity: 1, duration: 0.7 }, wann)
-				.fromTo(text, { opacity: 0 }, { opacity: 1, duration: 0.6 }, wann + 0.4);
-		};
-		const zeichnen = (tl: gsap.core.Timeline, dauer: number) => {
-			const [aussen] = alle<SVGElement>('.ring-a', ablauf), [innen] = alle<SVGElement>('.ring-i', ablauf);
-			gsap.set([aussen, innen], { strokeDasharray: '1000 1100', strokeDashoffset: 1001 });
-			gsap.set(alle('.maske', ablauf), { scale: 0, transformOrigin: '50% 50%' });
-			tl.to(aussen, { strokeDashoffset: 0, duration: dauer * 0.6 }, 0)
-				.to(innen, { strokeDashoffset: 0, duration: dauer * 0.5 }, dauer * 0.4)
-				.to(alle('.maske', ablauf), { scale: 1, duration: dauer * 0.1, ease: 'back.out(1.7)' }, dauer * 0.9);
-		};
-		const fest = '(min-width: 1200px) and (min-height: 700px)';
-		const mm = gsap.matchMedia();
-		mm.add(fest, () => {
-			const tl = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: ablauf, start: 'top 45%', end: 'bottom bottom', scrub: 0.6, invalidateOnRefresh: true } });
-			karten.forEach((k, i) => einflug(tl, k, i * 0.45));
-			karten.forEach((k, i) => aufdecken(tl, k, 3.5 + i * 0.85));
-			zeichnen(tl, 8.75);
-			tl.to({}, { duration: 0.6 }); // kurz stehen lassen, damit die letzte Karte lesbar ist
-		});
-		mm.add(`not all and ${fest}`, () => {
-			karten.forEach((k) => {
-				const tl = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: k.parentElement, start: 'top 98%', end: 'top 38%', scrub: 0.5, invalidateOnRefresh: true } });
-				einflug(tl, k, 0);
-				aufdecken(tl, k, 1);
-			});
-			zeichnen(gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: ablauf, start: 'top 85%', end: 'top 15%', scrub: 0.6 } }), 1);
-		});
-	}
+	/* Ablauf: Karten gleiten beim Reinscrollen einmal von links ein */
+	alle('[data-reihe]').forEach((r) =>
+		gsap.from(alle('[data-karte]', r), { x: () => -innerWidth * 1.1, duration: 1.2, ease: 'power4.out', stagger: 0.09, clearProps: 'transform', scrollTrigger: { trigger: r, start: 'top 80%', once: true } })
+	);
 
 	/* Kennzahlen zählen beim Reinscrollen hoch (oder runter, je nach data-von) */
 	alle('[data-zahl]').forEach((z) => {

@@ -1,48 +1,65 @@
 ---
-import Logo from './Logo.astro';
+import Links from '@phosphor-icons/core/bold/arrow-left-bold.svg';
+import Rechts from '@phosphor-icons/core/bold/arrow-right-bold.svg';
+import Plus from '@phosphor-icons/core/bold/plus-bold.svg';
 import { schritte } from '../daten';
-/** Der Projektablauf als Karten, inklusive Überschrift.
- *  Mit Animation: Karten fliegen von links ein, danach fährt je Karte der Titel hoch und gibt den Text frei.
- *  Auf großen Schirmen bleibt die Section dafür stehen (CSS sticky), sonst läuft es pro Karte. Siehe motion.ts. */
+/** Der Projektablauf als seitlich scrollbare Kartenreihe, inklusive Überschrift.
+ *  Hover, Tippen oder Enter zeigt den Text einer Karte. Ziehen, Pfeile und Tippen: siehe motion.ts. */
 ---
 
-<div data-ablauf class="ablauf">
-	<div class="buehne">
-		<div class="kopfzeile mb-10 flex flex-col-reverse items-start gap-6 md:flex-row md:items-end md:justify-between lg:mb-8">
-			<h2 id="phasen" class="h2 max-w-[18ch]" data-auf>Vom ersten Gespräch <b>bis zum Livegang</b></h2>
-			<Logo class="w-20 shrink-0 md:w-28" />
+<div data-ablauf>
+	<div class="mb-10 flex items-end justify-between gap-6 md:mb-14">
+		<h2 id="phasen" class="h2 max-w-[18ch]" data-auf>Vom ersten Gespräch <b>bis zum Livegang</b></h2>
+		<div class="hidden shrink-0 gap-2 md:flex">
+			<button type="button" data-weiter="-1" class="pfeil" aria-label="Vorherige Phasen" disabled><Links width="20" height="20" fill="currentColor" aria-hidden="true" /></button>
+			<button type="button" data-weiter="1" class="pfeil" aria-label="Weitere Phasen"><Rechts width="20" height="20" fill="currentColor" aria-hidden="true" /></button>
 		</div>
-		<ol class="karten grid gap-3 md:grid-cols-2 lg:grid-cols-3">
-			{schritte.map(([t, x, farbe], i) => (
-				<li data-schritt class="grid" style={`z-index:${schritte.length - i}`}>
-					<div data-karte class="relative flex min-h-[19rem] flex-col justify-between gap-6 overflow-hidden rounded-2xl bg-surface-alt p-6 lg:min-h-0 xl:p-7">
-						<span data-farbe class="absolute inset-0" style={`background:var(--color-${farbe})`}></span>
-						<span class="relative text-3xl leading-none tabular-nums md:text-4xl" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-						<div data-inhalt class="relative">
-							<h3 class="text-2xl font-bold leading-tight tracking-[-0.02em] xl:text-[1.75rem]">{t}</h3>
-							<p data-text class="pt-3 leading-normal">{x}</p>
-						</div>
-					</div>
-				</li>
-			))}
-		</ol>
 	</div>
+	<ol class="reihe" data-reihe aria-labelledby="phasen">
+		{schritte.map(([t, x, farbe], i) => (
+			<li data-karte class="karte" style={`--farbe:var(--color-${farbe})`}>
+				<div class="flex items-center justify-between">
+					<span class="text-4xl leading-none tabular-nums" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+					<Plus class="plus" width="20" height="20" fill="currentColor" aria-hidden="true" />
+				</div>
+				<div>
+					<h3 class="text-[1.65rem] font-bold leading-tight tracking-[-0.02em]"><button type="button" class="knopf" aria-expanded="false" aria-controls={`phase-${i}`}>{t}</button></h3>
+					<div id={`phase-${i}`} class="text"><div><p class="pt-3 leading-normal">{x}</p></div></div>
+				</div>
+			</li>
+		))}
+	</ol>
 </div>
 
 <style>
-	/* Gleiche Bedingung wie in motion.ts (`fest`) */
-	@media (min-width: 1200px) and (min-height: 700px) {
-		:global(.motion) .ablauf { height: 420svh; }
-		:global(.motion) .buehne { position: sticky; top: 0; display: flex; flex-direction: column; height: 100svh; padding-block: 6rem 1.5rem; }
-		:global(.motion) .karten { flex: 1; min-height: 0; grid-template-rows: 1fr 1fr; }
+	/* Die Reihe läuft bis an den Bildschirmrand, die erste Karte beginnt auf der Höhe der Überschrift (wie .wrap). */
+	.reihe { --rand: 1.25rem; display: flex; gap: 0.75rem; margin-inline: calc(50% - 50vw); padding-inline: var(--rand); scroll-padding-inline: var(--rand); overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; }
+	.reihe::-webkit-scrollbar { display: none; }
+	@media (min-width: 768px) { .reihe { --rand: max(2.5rem, calc(50vw - 640px + 2.5rem)); } }
+	@media (pointer: coarse) { .reihe { scroll-snap-type: x proximity; } }
+	@media (hover: hover) { .reihe { cursor: grab; } }
+	.reihe:global(.zieht) { cursor: grabbing; user-select: none; }
+
+	.karte { position: relative; isolation: isolate; display: flex; flex: 0 0 clamp(17rem, 78vw, 21.5rem); flex-direction: column; justify-content: space-between; height: 25rem; padding: 1.75rem; overflow: hidden; border-radius: var(--radius-2xl); background: var(--color-surface-alt); scroll-snap-align: start; }
+	.karte::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--farbe); opacity: 0; transition: opacity 0.45s; }
+	.knopf { text-align: left; cursor: inherit; }
+	.knopf::after { content: ''; position: absolute; inset: 0; border-radius: inherit; } /* ganze Karte ist tippbar */
+	.knopf:focus-visible { outline: none; }
+	.karte:has(.knopf:focus-visible) { outline: 3px solid var(--color-ink); outline-offset: -5px; }
+	.text { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows 0.6s var(--ease-sanft), opacity 0.35s; }
+	.text > div { min-height: 0; overflow: hidden; }
+	.karte :global(.plus) { transition: transform 0.6s var(--ease-sanft); }
+
+	.karte:has([aria-expanded='true'])::before { opacity: 1; }
+	.karte:has([aria-expanded='true']) .text { grid-template-rows: 1fr; opacity: 1; }
+	.karte:has([aria-expanded='true']) :global(.plus) { transform: rotate(45deg); }
+	@media (hover: hover) {
+		.karte:hover::before { opacity: 1; }
+		.karte:hover .text { grid-template-rows: 1fr; opacity: 1; }
+		.karte:hover :global(.plus) { transform: rotate(45deg); }
 	}
-	/* Flache Laptop-Schirme: Überschrift einzeilig, Karten enger, damit beide Reihen ganz zu sehen sind */
-	@media (min-width: 1200px) and (min-height: 700px) and (max-height: 859px) {
-		:global(.motion) .buehne { padding-block: 5.25rem 1rem; }
-		:global(.motion) .kopfzeile { margin-bottom: 1.25rem; align-items: center; }
-		:global(.motion) .kopfzeile h2 { max-width: none; font-size: 3.25rem; }
-		:global(.motion) .kopfzeile :global(svg) { width: 4rem; }
-		:global(.motion) [data-karte] { gap: 0.5rem; padding: 1.25rem 1.5rem; }
-		:global(.motion) [data-text] { padding-top: 0.5rem; font-size: 1rem; line-height: 1.4; }
-	}
+
+	.pfeil { display: grid; place-items: center; width: 3.25rem; height: 3.25rem; border-radius: 50%; background: var(--color-ink); color: var(--color-paper); cursor: pointer; transition: opacity 0.3s, transform 0.3s var(--ease-sanft); }
+	.pfeil:active { transform: scale(0.94); }
+	.pfeil:disabled { opacity: 0.2; cursor: default; }
 </style>
