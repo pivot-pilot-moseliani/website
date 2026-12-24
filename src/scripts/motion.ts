@@ -171,7 +171,7 @@ if (document.documentElement.classList.contains('motion')) {
 
 	/* Ablauf: Karten gleiten beim Reinscrollen einmal von links ein */
 	alle('[data-reihe]').forEach((r) =>
-		gsap.from(alle('[data-karte]', r), { x: () => -innerWidth * 1.1, duration: 1.2, ease: 'power4.out', stagger: 0.09, clearProps: 'transform', scrollTrigger: { trigger: r, start: 'top 80%', once: true } })
+		gsap.from(alle('[data-karte]', r), { x: (_, k) => -k.offsetLeft - k.offsetWidth - 40, duration: 1.2, ease: 'power4.out', stagger: 0.09, clearProps: 'transform', scrollTrigger: { trigger: r, start: 'top 80%', once: true } })
 	);
 
 	/* Kennzahlen zählen beim Reinscrollen hoch (oder runter, je nach data-von) */
