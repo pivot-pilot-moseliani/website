@@ -1,7 +1,15 @@
 ---
 import Logo from './Logo.astro';
 import Knopf from './Knopf.astro';
-import { firma, loesungen, seiten } from '../daten';
+import { firma, menue } from '../daten';
+/* Gleiche Gruppen wie im Menü. Jeder innere Block ist eine Spalte und kann mehrere Gruppen enthalten. */
+const spalten: { titel: string; links: string[][] }[][] = [
+	...menue.flatMap((m) => ('links' in m ? [[{ titel: m.titel, links: [...m.links, [m.karte.pfad, m.karte.link]].map(([p, t]) => [`/${p}/`, t]) }]] : [])),
+	[
+		{ titel: 'Kontakt', links: [[`mailto:${firma.mail}`, firma.mail]] },
+		{ titel: 'Rechtliches', links: [['/impressum/', 'Impressum'], ['/datenschutz/', 'Datenschutz']] },
+	],
+];
 ---
 
 <footer class="px-2 pb-2 md:px-3 md:pb-3">
@@ -15,20 +23,21 @@ import { firma, loesungen, seiten } from '../daten';
 				<div class="mt-9" data-auf><Knopf hell /></div>
 			</div>
 		</section>
-		<div class="wrap relative grid gap-10 border-t border-paper/15 py-12 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
-			<p class="max-w-[38ch] text-line">{firma.kurz}</p>
-			<ul class="space-y-3">
-				{loesungen.map((l) => <li><a class="hover:text-blau" href={`/${l.slug}/`}>{l.kurz}</a></li>)}
-			</ul>
-			<ul class="space-y-3">
-				{seiten.map(([h, t]) => <li><a class="hover:text-blau" href={`/${h}/`}>{t}</a></li>)}
-			</ul>
-			<ul class="space-y-3">
-				<li><a class="hover:text-blau" href={`mailto:${firma.mail}`}>{firma.mail}</a></li>
-				<li><a class="hover:text-blau" href="/impressum/">Impressum</a></li>
-				<li><a class="hover:text-blau" href="/datenschutz/">Datenschutz</a></li>
-			</ul>
-			<p class="text-sm text-line sm:col-span-2 lg:col-span-4">© {new Date().getFullYear()} {firma.name}</p>
+		<div class="wrap relative grid gap-x-8 gap-y-12 border-t border-paper/15 py-12 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-[1.2fr_1fr_1fr_1fr_1fr]">
+			<p class="max-w-[38ch] text-line sm:col-span-2 lg:col-span-4 xl:col-span-1">{firma.kurz}</p>
+			{spalten.map((gruppen) => (
+				<div class="space-y-10">
+					{gruppen.map((g) => (
+						<div>
+							<h3 class="mb-4 text-line/60">{g.titel}</h3>
+							<ul class="space-y-3">
+								{g.links.map(([h, t]) => <li><a class="hover:text-blau" href={h}>{t}</a></li>)}
+							</ul>
+						</div>
+					))}
+				</div>
+			))}
+			<p class="text-sm text-line sm:col-span-2 lg:col-span-4 xl:col-span-5">© {new Date().getFullYear()} {firma.name}</p>
 		</div>
 	</div>
 </footer>

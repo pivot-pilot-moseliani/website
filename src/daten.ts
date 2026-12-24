@@ -148,7 +148,7 @@ export const faqSchema = (liste: readonly Frage[]) => ({
 	mainEntity: liste.map((x) => ({ '@type': 'Question', name: x.f, acceptedAnswer: { '@type': 'Answer', text: x.a } })),
 });
 
-/** Unterseiten für Fußzeile und llms.txt: Pfad, Linktext, ein Satz zum Inhalt. */
+/** Unterseiten für llms.txt: Pfad, Linktext, ein Satz zum Inhalt. */
 export const seiten = [
 	['loesungen', 'Alle Lösungen', 'Telefon-, Rückruf-, E-Mail- und individueller Assistent im Vergleich'],
 	['ablauf', 'Ablauf', 'Vom Erstgespräch über Bau und Test bis zum Livegang'],
