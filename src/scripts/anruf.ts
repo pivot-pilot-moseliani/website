@@ -52,8 +52,8 @@ document.querySelectorAll<HTMLFormElement>('[data-anruf]').forEach((form) => {
 		e.preventDefault();
 		if (form.ariaBusy === 'true') return;
 		const ziel = nummer(feld.value);
-		if (!ziel) return melde('Bitte geben Sie eine deutsche Festnetz- oder Handynummer ein.', feld);
-		if (!haken.checked) return melde('Bitte bestätigen Sie, dass wir Sie anrufen dürfen.', haken);
+		if (!ziel) return melde('Nummer prüfen', feld);
+		if (!haken.checked) return melde('Häkchen fehlt', haken);
 		melde('');
 		form.ariaBusy = 'true';
 		knopf.disabled = true;
@@ -61,14 +61,14 @@ document.querySelectorAll<HTMLFormElement>('[data-anruf]').forEach((form) => {
 			const anruf = await starte(ziel);
 			if (typeof anruf === 'string') return melde(anruf);
 			// Höhe halten, damit die Seite beim Wechsel der Meldungen nicht springt
-			const karte = form.closest<HTMLElement>('[data-karte-anruf]')!;
-			karte.style.minHeight = `${karte.offsetHeight}px`;
+			const box = form.parentElement!;
+			box.style.minHeight = `${box.offsetHeight}px`;
 			form.hidden = true;
 			fertig.hidden = false;
 			fertig.focus();
 			verfolge(anruf);
 		} catch {
-			melde('Das hat gerade nicht geklappt. Bitte versuchen Sie es später noch einmal.');
+			melde('Bitte später erneut');
 		} finally {
 			form.ariaBusy = 'false';
 			knopf.disabled = false;

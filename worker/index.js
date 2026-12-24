@@ -8,6 +8,7 @@ const TAG = 86_400_000;
 const GRENZE = { nummer: 1, ip: 3, gesamt: 30 };
 const MAX_SEKUNDEN = 240;
 
+/** Texte kurz halten: Sie stehen klein neben der Beschriftung des Eingabefelds. */
 const antwort = (status, text) => Response.json({ text }, { status, headers: { 'Cache-Control': 'no-store' } });
 
 export default {
@@ -20,15 +21,15 @@ export default {
 
 		const daten = await request.json().catch(() => null);
 		const ziel = nummer(String(daten?.nummer ?? ''));
-		if (!ziel) return antwort(400, 'Bitte geben Sie eine deutsche Festnetz- oder Handynummer ein.');
-		if (daten.zustimmung !== true) return antwort(400, 'Bitte bestätigen Sie, dass wir Sie anrufen dürfen.');
-		if (!env.VAPI_API_KEY || !env.VAPI_ASSISTANT_ID) return antwort(503, 'Der Testanruf ist gerade nicht verfügbar.');
+		if (!ziel) return antwort(400, 'Nummer prüfen');
+		if (daten.zustimmung !== true) return antwort(400, 'Häkchen fehlt');
+		if (!env.VAPI_API_KEY || !env.VAPI_ASSISTANT_ID) return antwort(503, 'Gerade nicht verfügbar');
 
 		// ponytail: Grenzen je Nummer, IP und Tag. Bei Missbrauch mit wechselnden IPs Turnstile ergänzen.
 		const zaehler = env.ZAEHLER.getByName('testanruf');
 		const beleg = await zaehler.belegen(await kuerzel(ziel, env), await kuerzel(netz(request), env));
-		if (beleg.voll === 'nummer') return antwort(429, 'Diese Nummer haben wir heute schon angerufen. Morgen geht es wieder.');
-		if (beleg.voll) return antwort(429, 'Für heute sind alle Testanrufe vergeben. Bitte versuchen Sie es morgen noch einmal.');
+		if (beleg.voll === 'nummer') return antwort(429, 'Heute schon angerufen');
+		if (beleg.voll) return antwort(429, 'Für heute ausgebucht');
 
 		let res;
 		try {
@@ -47,12 +48,12 @@ export default {
 		} catch (e) {
 			// Der Anruf kann trotzdem gestartet sein: Beleg bleibt bestehen, damit niemand doppelt angerufen wird.
 			console.error('VAPI nicht erreichbar', e.name);
-			return antwort(502, 'Das hat gerade nicht geklappt. Bitte versuchen Sie es später noch einmal.');
+			return antwort(502, 'Bitte später erneut');
 		}
 		if (!res.ok) {
 			console.error('VAPI lehnt ab', res.status);
 			await zaehler.freigeben(beleg.id);
-			return antwort(502, 'Das hat gerade nicht geklappt. Bitte versuchen Sie es später noch einmal.');
+			return antwort(502, 'Bitte später erneut');
 		}
 		return Response.json({ id: (await res.json()).id });
 	},

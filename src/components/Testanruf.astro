@@ -27,10 +27,14 @@ const meldungen = [
 			</div>
 		</div>
 
-		<div data-karte-anruf class="flex flex-col overflow-hidden rounded-xl bg-paper">
-			<form data-anruf novalidate class="flex flex-col gap-6 p-5 pt-7 md:p-9">
+		<div data-karte-anruf class="flex flex-col gap-3 md:gap-4">
+			<div class="grid rounded-xl bg-paper">
+			<form data-anruf novalidate class="flex flex-col gap-5 p-5 pt-7 md:p-8">
 				<div class="flex flex-col gap-2">
-					<label for="anruf-nummer" class="text-lg font-bold">Ihre Telefonnummer</label>
+					<div class="relative">
+						<label for="anruf-nummer" class="text-base font-bold sm:text-lg">Ihre Telefonnummer</label>
+						<p id="anruf-fehler" data-fehler role="alert"></p>
+					</div>
 					<input id="anruf-nummer" name="nummer" type="tel" inputmode="tel" autocomplete="tel" maxlength="30" required aria-describedby="anruf-hinweis anruf-fehler" class="feld" />
 					<p id="anruf-hinweis" class="text-muted">Festnetz oder Handy in Deutschland, zum Beispiel 0151 23456789</p>
 				</div>
@@ -42,10 +46,9 @@ const meldungen = [
 					<Telefon width="22" height="22" fill="currentColor" aria-hidden="true" class="hoerer" />
 					<span class="ruhe">Jetzt anrufen lassen</span><span class="laeuft">Anruf wird gestartet</span>
 				</button>
-				<p id="anruf-fehler" data-fehler role="alert" class="font-semibold empty:hidden"></p>
 			</form>
-			<div data-fertig hidden role="status" tabindex="-1" class="place-content-center place-items-center gap-6 px-5 pb-6 pt-16 text-center outline-none">
-				<span class="signal"><Telefon width="44" height="44" fill="currentColor" aria-hidden="true" class="hoerer" /></span>
+			<div data-fertig hidden role="status" tabindex="-1" class="place-content-center place-items-center gap-5 px-5 py-8 text-center outline-none">
+				<span class="signal"><Telefon width="36" height="36" fill="currentColor" aria-hidden="true" class="hoerer" /></span>
 				{meldungen.map(([status, titel, text]) => (
 					<div class="meldung" data-bei={status}>
 						<p class="text-3xl font-bold leading-tight tracking-[-0.025em] md:text-4xl">{titel}</p>
@@ -54,7 +57,8 @@ const meldungen = [
 					</div>
 				))}
 			</div>
-			<div class="relative min-h-52 flex-1 md:min-h-60" aria-hidden="true"><canvas data-wellen class="absolute inset-0 size-full"></canvas></div>
+			</div>
+			<div class="relative min-h-36 flex-1 overflow-hidden rounded-xl bg-paper md:min-h-44" aria-hidden="true"><canvas data-wellen class="absolute inset-0 size-full"></canvas></div>
 		</div>
 	</div>
 </section>
@@ -68,13 +72,15 @@ const meldungen = [
 	.feld { width: 100%; height: 4.25rem; border: 2px solid var(--color-muted); border-radius: var(--radius-lg); padding: 0 1.1rem; font-size: clamp(1.35rem, 1.1rem + 1vw, 1.75rem); font-weight: 500; font-variant-numeric: tabular-nums; }
 	.feld:focus { border-color: var(--color-ink); }
 	.feld[aria-invalid='true'] { border-color: var(--color-ink); background: var(--color-rot-hell); }
-	[data-fehler]:not(:empty) { border-radius: var(--radius-lg); background: var(--color-rot-hell); padding: 0.75rem 1rem; }
+	/* Steht rechts neben der Beschriftung und wächst nach oben, damit die Karte nicht größer wird */
+	[data-fehler]:not(:empty) { position: absolute; right: 0; bottom: 0.1rem; max-width: calc(100% - 10.5rem); border-radius: 0.6rem; background: var(--color-rot-hell); padding: 0.2rem 0.5rem; font-size: 0.8125rem; font-weight: 600; line-height: 1.25; }
+	[name='zustimmung'][aria-invalid='true'] { outline: 3px solid var(--color-rot); outline-offset: 2px; }
 	.laeuft, [aria-busy='true'] .ruhe { display: none; }
 	[aria-busy='true'] .laeuft { display: inline; }
 	[data-fertig]:not([hidden]) { display: grid; }
 	form[hidden] { display: none; }
-	.signal { position: relative; display: grid; width: 7rem; height: 7rem; place-items: center; border-radius: 50%; background: var(--color-gruen); }
-	.signal::before, .signal::after { content: ''; position: absolute; inset: -2.5rem; border: 2px solid var(--color-gruen); border-radius: 50%; opacity: 0; animation: ringe 2.4s linear infinite; }
+	.signal { position: relative; display: grid; width: 5.5rem; height: 5.5rem; place-items: center; border-radius: 50%; background: var(--color-gruen); }
+	.signal::before, .signal::after { content: ''; position: absolute; inset: -1.75rem; border: 2px solid var(--color-gruen); border-radius: 50%; opacity: 0; animation: ringe 2.4s linear infinite; }
 	.signal::after { animation-delay: -1.2s; }
 	.meldung { display: none; }
 	[data-status='klingelt'] [data-bei='klingelt'], [data-status='laeuft'] [data-bei='laeuft'], [data-status='ende'] [data-bei='ende'], [data-status='verpasst'] [data-bei='verpasst'] { display: block; }
