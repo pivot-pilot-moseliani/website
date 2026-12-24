@@ -10,7 +10,7 @@ import { firma } from '../daten';
 		<h2>Angaben gemäß § 5 DDG</h2>
 		<p>{firma.name}<br />Milo Landgraf und Alexander Moseliani<br />{firma.strasse}<br />{firma.plz} {firma.ort}</p>
 		<h2>Kontakt</h2>
-		<p>E-Mail: <a class="link" href={`mailto:${firma.mail}`}>{firma.mail}</a><br />Telefon: <mark>[Nummer ergänzen]</mark></p>
+		<p>E-Mail: <a class="link" href={`mailto:${firma.mail}`}>{firma.mail}</a><br />Telefon: {firma.telefon || <mark>[Nummer ergänzen]</mark>}</p>
 		<h2>Umsatzsteuer</h2>
 		<p><mark>[USt-IdNr. ergänzen, falls vorhanden, sonst Abschnitt löschen]</mark></p>
 		<h2>Verantwortlich für den Inhalt</h2>

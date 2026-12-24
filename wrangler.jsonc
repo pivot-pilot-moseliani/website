@@ -1,0 +1,22 @@
+{
+	"name": "cosystems-website",
+	"compatibility_date": "2026-09-01",
+	"main": "worker/index.js",
+	"assets": {
+		"directory": "dist",
+		"binding": "ASSETS",
+		"html_handling": "force-trailing-slash",
+		"not_found_handling": "404-page",
+		"run_worker_first": ["/api/*"]
+	},
+	"durable_objects": { "bindings": [{ "name": "ZAEHLER", "class_name": "Zaehler" }] },
+	"migrations": [{ "tag": "v1", "new_sqlite_classes": ["Zaehler"] }],
+	"vars": {
+		"VAPI_URL": "https://api.vapi.ai",
+		// Nummer "Webseiten Nummer" (Vonage). Sie ruft an.
+		"VAPI_PHONE_NUMBER_ID": "740569c9-44b6-477a-9b92-11c0c6bc80f8",
+		// ID des eigenen Demo-Assistenten eintragen. Solange leer, startet kein Anruf.
+		"VAPI_ASSISTANT_ID": ""
+	}
+	// Secret: bunx wrangler secret put VAPI_API_KEY (privater Schlüssel aus VAPI)
+}

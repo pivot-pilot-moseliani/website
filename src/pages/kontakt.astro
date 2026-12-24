@@ -1,0 +1,47 @@
+---
+import Unterseite from '../components/Unterseite.astro';
+import Mail from '@phosphor-icons/core/bold/envelope-simple-bold.svg';
+import Telefon from '@phosphor-icons/core/bold/phone-bold.svg';
+import Ort from '@phosphor-icons/core/bold/map-pin-bold.svg';
+import Anruf from '@phosphor-icons/core/bold/phone-call-bold.svg';
+import { firma } from '../daten';
+---
+
+<Unterseite
+	titel="Kontakt"
+	text="So erreichen Sie CoSystems: per E-Mail, per Telefon oder im Erstgespräch. Sie sprechen direkt mit den Gründern Milo Landgraf und Alexander Moseliani."
+	h1={['Schreiben, anrufen', 'oder Termin buchen.']}
+	lead="Ihre Nachricht landet direkt bei uns Gründern. Am schnellsten klären wir alles im Erstgespräch, 30 Minuten am Bildschirm."
+	farbe="gelb"
+	weiter={[['fragen', 'Antworten auf häufige Fragen'], ['ueber-uns', 'Mit wem Sie sprechen']]}
+>
+	<section class="px-2 md:px-3" aria-label="Kontaktwege">
+		<div class="grid gap-2 md:gap-3 lg:grid-cols-3">
+			<a href={`mailto:${firma.mail}`} class="karte group bg-blau lg:col-span-2" data-auf>
+				<Mail width="40" height="40" fill="currentColor" aria-hidden="true" />
+				<div><h2 class="text-lg">E-Mail</h2><p class="gross mail">{firma.mail}</p></div>
+			</a>
+			<div class="karte bg-surface-alt" data-auf>
+				<Telefon width="40" height="40" fill="currentColor" aria-hidden="true" />
+				<div><h2 class="text-lg">Telefon</h2><p class="gross">{firma.telefon ? <a href={`tel:${firma.telefon.replace(/[^+\d]/g, '')}`}>{firma.telefon}</a> : 'Nummer folgt'}</p></div>
+			</div>
+			<div class="karte bg-gruen-hell" data-auf>
+				<Ort width="40" height="40" fill="currentColor" aria-hidden="true" />
+				<div><h2 class="text-lg">Anschrift</h2><address class="gross not-italic">{firma.strasse}<br />{firma.plz} {firma.ort}</address></div>
+			</div>
+			<a href="/#testanruf" class="karte bg-blau-hell lg:col-span-2" data-auf>
+				<Anruf width="40" height="40" fill="currentColor" aria-hidden="true" />
+				<div><h2 class="text-lg">Testanruf</h2><p class="gross">Lassen Sie sich von unserem KI-Assistenten anrufen</p></div>
+			</a>
+		</div>
+	</section>
+</Unterseite>
+
+<style>
+	.karte { display: flex; min-height: 17rem; flex-direction: column; justify-content: space-between; gap: 2.5rem; border-radius: var(--radius-2xl); padding: 1.5rem; }
+	.gross { margin-top: 0.35rem; max-width: 24ch; font-size: clamp(1.4rem, 1.15rem + 1vw, 2rem); font-weight: 700; line-height: 1.15; letter-spacing: -0.025em; }
+	.mail { max-width: none; font-size: clamp(1.3rem, 0.5rem + 3.3vw, 3.25rem); }
+	a.karte .gross { text-decoration: underline transparent 3px; text-underline-offset: 0.2em; transition: text-decoration-color 0.3s; }
+	a.karte:hover .gross, .gross a:hover { text-decoration-color: var(--color-ink); }
+	@media (min-width: 768px) { .karte { padding: 2.5rem; } }
+</style>

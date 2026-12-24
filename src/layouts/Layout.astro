@@ -27,6 +27,7 @@ const graph = {
 			url: site,
 			logo: `${site}logo.png`,
 			email: firma.mail,
+			...(firma.telefon && { telephone: firma.telefon }),
 			description: firma.kurz,
 			address: { '@type': 'PostalAddress', streetAddress: firma.strasse, postalCode: firma.plz, addressLocality: firma.ort, addressCountry: 'DE' },
 			areaServed: 'DE',

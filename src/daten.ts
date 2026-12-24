@@ -2,6 +2,8 @@
 export const firma = {
 	name: 'CoSystems',
 	mail: 'landgraf@pivot-pilot.com',
+	/** Öffentliche Nummer, z. B. '+49 34633 000000'. Leer: Kontakt-Seite zeigt „Nummer folgt“. */
+	telefon: '',
 	termin: 'https://cal.com/milo-landgraf-ukae2u/discovery-call-pivot-pilot',
 	strasse: 'Karl-Marx-Platz 9',
 	plz: '06242',
@@ -159,6 +161,7 @@ export const seiten = [
 	['sicherheit', 'KI und Datenschutz', 'Auftragsverarbeitung, Speicherort, KI-Hinweis im Gespräch'],
 	['ueber-uns', 'Über uns', 'Wer hinter CoSystems steht'],
 	['referenzen', 'Referenzen', 'Projekte mit Maklern'],
+	['kontakt', 'Kontakt', 'E-Mail, Telefon und Anschrift'],
 	['fragen', 'Fragen', 'Antworten auf alle häufigen Fragen'],
 ] as const;
 
@@ -206,6 +209,7 @@ export const menue = [
 		links: [
 			['ueber-uns', 'Über uns', 'Wer Ihren Assistenten baut'],
 			['referenzen', 'Referenzen', 'Projekte mit Maklern'],
+			['kontakt', 'Kontakt', 'E-Mail, Telefon, Anschrift'],
 		],
 		karte: { pfad: 'fragen', farbe: 'gruen', titel: 'Was Makler vor dem Start wissen wollen', link: 'Fragen' },
 	},
