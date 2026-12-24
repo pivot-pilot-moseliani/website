@@ -3,10 +3,11 @@ import Logo from './Logo.astro';
 import Knopf from './Knopf.astro';
 import { loesungen } from '../daten';
 const links = [
-	['/#loesungen', 'Lösungen'],
-	['/#ablauf', 'Ablauf'],
-	['/#team', 'Über uns'],
-	['/#fragen', 'Fragen'],
+	['/loesungen/', 'Lösungen'],
+	['/ablauf/', 'Ablauf'],
+	['/kosten/', 'Kosten'],
+	['/ueber-uns/', 'Über uns'],
+	['/fragen/', 'Fragen'],
 ];
 ---
 
@@ -18,7 +19,7 @@ const links = [
 				<span class="marke text-base sm:text-lg font-semibold tracking-tight"><span><span class="pl-2 sm:pl-2.5">CoSystems</span></span></span>
 			</a>
 			<ul class="mx-4 hidden items-center lg:flex">
-				{links.map(([h, t]) => <li><a href={h} class="block rounded-full px-4 py-2 text-[0.9375rem] transition-colors hover:bg-paper/12">{t}</a></li>)}
+				{links.map(([h, t]) => <li><a href={h} aria-current={Astro.url.pathname === h ? 'page' : undefined} class="block rounded-full aria-[current]:bg-paper/12 px-4 py-2 text-[0.9375rem] transition-colors hover:bg-paper/12">{t}</a></li>)}
 			</ul>
 			<div class="flex items-center gap-1">
 				<Knopf hell klein />

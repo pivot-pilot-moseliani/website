@@ -1,0 +1,31 @@
+---
+import Unterseite from '../components/Unterseite.astro';
+import Kapitel from '../components/Kapitel.astro';
+import Team from '../components/Team.astro';
+---
+
+<Unterseite
+	titel="Über uns: Milo Landgraf und Alexander Moseliani"
+	text="CoSystems sind Milo Landgraf und Alexander Moseliani. Wir bauen KI-Assistenten, die Maklern Routinearbeit abnehmen, ohne Mitarbeiter zu ersetzen."
+	h1={['Routine abgeben.', 'Zeit für Kunden haben.']}
+	lead="CoSystems baut KI-Assistenten für Immobilienmakler. Dahinter stehen zwei Gründer, mit denen Sie direkt sprechen."
+	farbe="gelb"
+	weiter={[['ablauf', 'So läuft ein Projekt ab'], ['loesungen', 'Was wir bauen']]}
+>
+	<section class="wrap mb-20 md:mb-32" aria-labelledby="team">
+		<h2 id="team" class="h2 mb-12 md:mb-16" data-auf>Zwei Gründer, <b>kein Callcenter</b></h2>
+		<Team />
+	</section>
+	<Kapitel titel="Warum es uns gibt">
+		<p>In vielen Büros beantworten gute Leute jeden Tag dieselben Fragen. Ist die Wohnung noch frei? Können Sie mir das Exposé schicken? Wann ist jemand erreichbar? Das kostet Stunden, die an anderer Stelle fehlen.</p>
+		<p>Wir finden, dass diese Arbeit eine Maschine machen kann. Damit Menschen das tun, wofür man sie braucht: zuhören, beraten, verhandeln, neue Kunden gewinnen.</p>
+	</Kapitel>
+	<Kapitel titel="Woran wir uns halten">
+		<dl>
+			<div><dt>Entlasten statt ersetzen</dt><dd>Unsere Assistenten nehmen Aufgaben ab, keine Arbeitsplätze.</dd></div>
+			<div><dt>Offen sagen, was nicht geht</dt><dd>Nicht jede Aufgabe gehört in die Hände einer KI. Das hören Sie von uns, bevor Sie Geld ausgeben.</dd></div>
+			<div><dt>Ergebnis vor Rechnung</dt><dd>Bezahlt wird, wenn der Assistent fertig ist.</dd></div>
+			<div><dt>Kurze Wege</dt><dd>Milo betreut Sie, Alexander baut. Dazwischen sitzt niemand.</dd></div>
+		</dl>
+	</Kapitel>
+</Unterseite>

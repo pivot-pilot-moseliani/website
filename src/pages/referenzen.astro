@@ -1,0 +1,35 @@
+---
+import Unterseite from '../components/Unterseite.astro';
+import Bild from '../components/Bild.astro';
+/* PLATZHALTER-SEITE: `noindex` und der Sitemap-Filter in astro.config.mjs bleiben,
+   bis echte, vom Kunden freigegebene Inhalte drinstehen. */
+const projekte = [
+	{ name: 'Kunde Eins', farbe: 'var(--color-blau-hell)' },
+	{ name: 'Kunde Zwei', farbe: 'var(--color-gelb-hell)' },
+	{ name: 'Kunde Drei', farbe: 'var(--color-gruen-hell)' },
+];
+---
+
+<Unterseite
+	titel="Referenzen"
+	text="Projekte von CoSystems mit Immobilienmaklern."
+	h1={['Referenzen', 'aus Maklerbüros']}
+	lead="Welche Aufgaben unsere Assistenten bei Maklern übernehmen und was sich dadurch geändert hat."
+	farbe="rot"
+	weiter={[['loesungen', 'Alle Lösungen im Vergleich'], ['ablauf', 'So läuft ein Projekt ab']]}
+	noindex
+>
+	<div class="wrap space-y-20 md:space-y-32">
+		{projekte.map((p, i) => (
+			<article class="grid items-center gap-8 lg:grid-cols-2 lg:gap-16">
+				<Bild id={`referenz-${i + 1}`} alt={`Projekt mit ${p.name}`} mass="4:3, Foto beim Kunden" farbe={p.farbe} class={`relative aspect-[4/3] rounded-2xl ${i % 2 ? "lg:order-last" : ""}`} />
+				<div data-auf>
+					<h2 class="text-3xl font-bold leading-tight tracking-[-0.025em] md:text-5xl">{p.name}</h2>
+					<dl class="mt-6 space-y-4 text-lg">
+						{['Ausgangslage', 'Lösung', 'Ergebnis'].map((t) => <div><dt class="font-bold">{t}</dt><dd class="text-muted">Text folgt nach Freigabe durch den Kunden.</dd></div>)}
+					</dl>
+				</div>
+			</article>
+		))}
+	</div>
+</Unterseite>

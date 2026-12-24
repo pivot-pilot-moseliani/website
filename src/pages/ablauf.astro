@@ -1,0 +1,46 @@
+---
+import Unterseite from '../components/Unterseite.astro';
+import Kapitel from '../components/Kapitel.astro';
+import Schritte from '../components/Schritte.astro';
+---
+
+<Unterseite
+	titel="Ablauf: So entsteht Ihr KI-Assistent"
+	text="So führt CoSystems KI-Assistenten in Maklerbüros ein: Kennenlernen, Entwurf, Projektstart, Bau mit Testphase und Livegang. Schritt für Schritt erklärt."
+	h1={['In fünf Schritten', 'zum KI-Assistenten']}
+	lead="Sie bringen Ihr Wissen über das Büro mit, wir bauen den Assistenten. Live geht er erst, wenn Sie ihn getestet und freigegeben haben."
+	farbe="gelb"
+	fragen={[
+		{ f: 'Wie viel Zeit muss ich selbst einplanen?', a: 'Vor allem für die gemeinsamen Gespräche, die Bereitstellung der Zugänge und das Testen. Den Bau und die Anbindung übernehmen wir.' },
+		{ f: 'Wie lange dauert es bis zum Livegang?', a: 'Das hängt vom Umfang und von den Schnittstellen Ihrer Software ab. Den Zeitplan legen wir beim Projektstart gemeinsam fest, mit Terminen für Fertigstellung, Testphase und Livegang.' },
+		{ f: 'Was passiert, wenn in der Testphase etwas nicht passt?', a: 'Dann bessern wir nach und testen erneut. Der Assistent geht erst live, wenn Sie ihn freigeben.' },
+	]}
+	weiter={[['kosten', 'Was ein KI-Assistent kostet'], ['ueber-uns', 'Mit wem Sie arbeiten']]}
+>
+	<section class="wrap mb-20 md:mb-32" aria-labelledby="schritte">
+		<h2 id="schritte" class="h2 mb-12 max-w-[18ch] md:mb-20" data-auf>Vom ersten Gespräch <b>bis zum Livegang</b></h2>
+		<Schritte />
+	</section>
+	<Kapitel titel="Was wir von Ihnen brauchen">
+		<ul>
+			<li>Beispiele für typische Anrufe oder Mails und wie Sie darauf reagieren</li>
+			<li>Wer im Büro wofür zuständig ist und wann erreichbar</li>
+			<li>Zugänge zu den Programmen, an die der Assistent angebunden wird</li>
+			<li>Eine Person, die testet und am Ende freigibt</li>
+		</ul>
+	</Kapitel>
+	<Kapitel titel="Wie wir testen">
+		<p>Ein Telefonassistent, der nur den einfachen Fall beherrscht, hilft niemandem. Deshalb spielen wir vor dem Start die schwierigen Situationen durch:</p>
+		<ul>
+			<li>Anrufer, die verärgert sind oder ausdrücklich keine KI möchten</li>
+			<li>Unklare Anliegen und Objekte, die sich nicht eindeutig zuordnen lassen</li>
+			<li>Schlechte Verbindungen und Unterbrechungen mitten im Satz</li>
+			<li>Werbe- und Spamanrufe</li>
+			<li>Rückrufwünsche innerhalb und außerhalb der Bürozeiten</li>
+		</ul>
+	</Kapitel>
+	<Kapitel titel="Nach dem Livegang">
+		<p>Sie bekommen alle Zugänge und eine Anleitung, wie Sie den Assistenten bedienen und pflegen. In einem gemeinsamen Termin sehen wir uns an, wie er sich im Alltag schlägt.</p>
+		<p>Wer sich nicht selbst um die Pflege kümmern möchte, kann die Wartung an uns abgeben. Pflicht ist das nicht.</p>
+	</Kapitel>
+</Unterseite>

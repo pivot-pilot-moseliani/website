@@ -1,0 +1,37 @@
+---
+import { kunden, zahlen } from '../daten';
+/** Kundenband und Kennzahlen. Inhalte stehen in daten.ts. */
+const reihe = [...kunden, ...kunden];
+---
+
+<section class="pb-12 md:pb-20" aria-label="Kunden und Kennzahlen">
+	<div class="band">
+		{[false, true].map((kopie) => (
+			<ul aria-hidden={kopie ? 'true' : undefined}>
+				{reihe.map((k, i) => (
+					<li aria-hidden={i >= kunden.length ? 'true' : undefined}>
+						{k.logo ? <img src={k.logo} alt={k.name} height="40" class="h-10 w-auto" loading="lazy" /> : k.name}
+					</li>
+				))}
+			</ul>
+		))}
+	</div>
+	<dl class="wrap mt-20 grid gap-14 text-center md:mt-28 md:grid-cols-3 md:gap-8">
+		{zahlen.map((z) => (
+			<div class="flex flex-col-reverse">
+				<dt class="mx-auto mt-3 max-w-[24ch] text-lg leading-snug text-muted">{z.text}</dt>
+				<dd class="zahl"><span data-zahl={z.zahl} data-von={z.von}>{z.zahl}</span>{z.nach}</dd>
+			</div>
+		))}
+	</dl>
+</section>
+
+<style>
+	.band { display: flex; overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
+	.band ul { display: flex; flex: none; align-items: center; animation: band 45s linear infinite; }
+	.band:hover ul { animation-play-state: paused; }
+	.band li { padding-inline: clamp(1.5rem, 3.5vw, 3.5rem); white-space: nowrap; font-size: clamp(1.4rem, 1.1rem + 1vw, 2rem); font-weight: 600; letter-spacing: -0.02em; color: var(--color-muted); }
+	@keyframes band { to { transform: translateX(-100%); } }
+	.zahl { white-space: nowrap; font-size: clamp(3.4rem, 1.6rem + 4.4vw, 6rem); font-weight: 400; line-height: 1; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+	@media (prefers-reduced-motion: reduce) { .band { overflow-x: auto; } }
+</style>

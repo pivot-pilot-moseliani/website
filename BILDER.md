@@ -29,6 +29,11 @@ werben, fällt ein KI-Porträt negativ auf.
 - Einfarbiger, heller Hintergrund, Kamera auf Augenhöhe, Ausschnitt ab Hüfte
 - Handy im Porträtmodus mit 2x oder 3x reicht
 
+## Referenzen (Querformat 4:3, 1600 × 1200)
+
+`referenz-1`, `referenz-2`, `referenz-3`: echte Fotos aus den Büros der Kunden, mit deren Freigabe. Bitte nicht
+generieren, die Seite soll ja etwas belegen.
+
 ## Hero-Video
 
 Dateien in `src/assets/video/` ablegen:

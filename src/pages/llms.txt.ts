@@ -1,5 +1,5 @@
 import type { APIRoute } from 'astro';
-import { firma, fragen, loesungen } from '../daten';
+import { firma, fragen, loesungen, seiten } from '../daten';
 
 export const GET: APIRoute = ({ site }) => {
 	const text = [
@@ -7,6 +7,8 @@ export const GET: APIRoute = ({ site }) => {
 		`> ${firma.kurz}`,
 		'## Lösungen',
 		...loesungen.map((l) => `- [${l.seoTitel}](${new URL(`${l.slug}/`, site)}): ${l.was}`),
+		'## Seiten',
+		...seiten.filter(([h]) => h !== 'referenzen').map(([h, t, x]) => `- [${t}](${new URL(`${h}/`, site)}): ${x}`),
 		'## Häufige Fragen',
 		...fragen.map((x) => `### ${x.f}\n${x.a}`),
 		'## Kontakt',

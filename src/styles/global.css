@@ -3,7 +3,8 @@
 
 /* Farben aus context-cosystems/SOPs/website.md. Grautöne, Radien und Kurve sind dieselben
    wie in dashboard/src/routes/layout.css, damit Webseite und Dashboard zusammengehören. */
-@theme {
+/* static: Farben werden auch aus Inline-Styles benutzt, die Tailwind nicht sieht. */
+@theme static {
 	--font-sans: 'Saira Variable', system-ui, sans-serif;
 	--color-*: initial;
 	--color-ink: #1e1e1e;

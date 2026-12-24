@@ -109,3 +109,32 @@ export const faqSchema = (liste: readonly Frage[]) => ({
 	'@type': 'FAQPage',
 	mainEntity: liste.map((x) => ({ '@type': 'Question', name: x.f, acceptedAnswer: { '@type': 'Answer', text: x.a } })),
 });
+
+/** Unterseiten für Fußzeile und llms.txt: Pfad, Linktext, ein Satz zum Inhalt. */
+export const seiten = [
+	['loesungen', 'Alle Lösungen', 'Telefon-, Rückruf- und E-Mail-Assistent für Makler im Vergleich'],
+	['ablauf', 'Ablauf', 'Vom Erstgespräch über Bau und Test bis zum Livegang'],
+	['kosten', 'Kosten', 'Woraus sich der Preis zusammensetzt und wann bezahlt wird'],
+	['integrationen', 'Integrationen', 'Anbindung an onOffice, Outlook, Gmail und weitere Software'],
+	['sicherheit', 'KI und Datenschutz', 'Auftragsverarbeitung, Speicherort, KI-Hinweis im Gespräch'],
+	['ueber-uns', 'Über uns', 'Wer hinter CoSystems steht'],
+	['referenzen', 'Referenzen', 'Projekte mit Maklern'],
+	['fragen', 'Fragen', 'Antworten auf alle häufigen Fragen'],
+] as const;
+
+/* PLATZHALTER: durch echte Kundennamen ersetzen, sobald die Freigaben da sind.
+   Optional mit Logo: Datei in public/kunden/ ablegen und als `logo` eintragen. */
+export const kunden: { name: string; logo?: string }[] = [
+	{ name: 'Kunde Eins' },
+	{ name: 'Kunde Zwei' },
+	{ name: 'Kunde Drei' },
+	{ name: 'Kunde Vier' },
+	{ name: 'Kunde Fünf' },
+];
+
+/** Kennzahlen auf der Startseite. `von` ist der Startwert der Zählanimation. */
+export const zahlen = [
+	{ zahl: 3, von: 60, nach: ' Sek.', text: 'höchstens, bis ein Anruf angenommen ist' },
+	{ zahl: 365, von: 0, nach: ' Tage', text: 'im Jahr erreichbar, auch am Wochenende' },
+	{ zahl: 0, von: 500, nach: ' €', text: 'fällig, bevor Ihr Assistent fertig ist' },
+];

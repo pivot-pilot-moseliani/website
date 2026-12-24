@@ -1,0 +1,34 @@
+---
+import Unterseite from '../components/Unterseite.astro';
+import Kapitel from '../components/Kapitel.astro';
+---
+
+<Unterseite
+	titel="KI und Datenschutz im Maklerbüro"
+	text="Wie CoSystems Datenschutz bei KI-Assistenten für Makler regelt: Auftragsverarbeitung, Speicherung in der EU und klarer KI-Hinweis im Gespräch."
+	h1={['KI und Datenschutz', 'im Maklerbüro']}
+	lead="Interessenten vertrauen Ihnen Name, Nummer und oft auch ihre Finanzen an. Deshalb klären wir den Umgang mit Daten vor dem ersten Anruf."
+	farbe="gruen"
+	fragen={[
+		{ f: 'Wo werden die Gespräche gespeichert?', a: 'Die Transkripte werden in Datenbanken in der EU gespeichert. Welche Dienste an Ihrem Assistenten beteiligt sind, steht in der Anlage zum Vertrag über die Auftragsverarbeitung.' },
+		{ f: 'Müssen Anrufer wissen, dass eine KI spricht?', a: 'Unsere Assistenten sagen es zu Beginn jedes Anrufs, ebenso, dass das Gespräch transkribiert wird. Das ist fester Bestandteil und lässt sich nicht abwählen.' },
+		{ f: 'Wer ist für die Daten verantwortlich?', a: 'Verantwortlicher bleibt Ihr Unternehmen. CoSystems verarbeitet Daten in Ihrem Auftrag und nach Ihrer Weisung. Das regelt der Vertrag zur Auftragsverarbeitung.' },
+	]}
+	weiter={[['integrationen', 'Mit welcher Software das läuft'], ['fragen', 'Alle Fragen und Antworten']]}
+>
+	<Kapitel titel="Was vor dem Start geregelt wird">
+		<p>Personenbezogene Daten fließen erst, wenn der Vertrag zur Auftragsverarbeitung unterschrieben ist. Darin steht, welche Daten verarbeitet werden, zu welchem Zweck, mit welchen Schutzmaßnahmen und wer bei Ihnen Weisungen geben darf.</p>
+	</Kapitel>
+	<Kapitel titel="Wie ein Gespräch abläuft">
+		<ul>
+			<li>Der Assistent stellt sich als KI vor und weist auf die Transkription hin.</li>
+			<li>Wer keine KI möchte, wird an einen Menschen weitergeleitet oder bekommt einen Rückruf.</li>
+			<li>Abgefragt wird nur, was für das Anliegen nötig ist.</li>
+			<li>Das Ergebnis landet in Ihrem System, bei den zuständigen Personen.</li>
+		</ul>
+	</Kapitel>
+	<Kapitel titel="Was bei Ihnen bleibt">
+		<p>Die Konten bei den genutzten Diensten laufen auf Ihren Namen. Sie sehen, was gespeichert ist, und können den Zugriff jederzeit entziehen.</p>
+		<p>Ihre Datenschutzhinweise sollten den Assistenten erwähnen. Den Text dafür stimmen Sie am besten mit Ihrer Datenschutzberatung ab. Eine Rechtsberatung können und dürfen wir nicht ersetzen.</p>
+	</Kapitel>
+</Unterseite>

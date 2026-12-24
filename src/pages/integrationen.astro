@@ -1,0 +1,39 @@
+---
+import Unterseite from '../components/Unterseite.astro';
+import Kapitel from '../components/Kapitel.astro';
+---
+
+<Unterseite
+	titel="Integrationen: KI für Ihre Maklersoftware"
+	text="CoSystems bindet KI-Assistenten an bestehende Maklersoftware an, zum Beispiel onOffice, Outlook oder Gmail. So funktioniert die Anbindung."
+	h1={['Ihre Software bleibt.', 'Die KI kommt dazu.']}
+	lead="Unsere Assistenten arbeiten in den Programmen, die Sie schon nutzen. Ein zusätzliches Portal zum Einloggen brauchen Sie nicht."
+	farbe="blau"
+	fragen={[
+		{ f: 'Funktioniert der KI-Assistent mit onOffice?', a: 'Ja, wenn der Zugriff auf die Schnittstelle in Ihrem Vertrag verfügbar ist. Der Assistent kann dann zum Beispiel Aufgaben für Rückrufe anlegen und Kontakte zuordnen.' },
+		{ f: 'Was ist, wenn meine Software keine Schnittstelle hat?', a: 'Dann prüfen wir Umwege, etwa über E-Mail oder einen Datenexport. Gibt es keinen sauberen Weg, sagen wir das vor Projektstart.' },
+		{ f: 'Muss ich meine Telefonanlage austauschen?', a: 'In der Regel nicht. Meist genügt eine Rufumleitung auf den Assistenten. Welche Lösung bei Ihnen passt, klären wir vorab.' },
+	]}
+	weiter={[['sicherheit', 'KI und Datenschutz'], ['ablauf', 'So läuft ein Projekt ab']]}
+>
+	<Kapitel titel="Was sich anbinden lässt">
+		<dl>
+			<div><dt>Makler-CRM</dt><dd>Zum Beispiel onOffice. Der Assistent legt Aufgaben an und hält Gesprächsnotizen am richtigen Kontakt fest.</dd></div>
+			<div><dt>Postfach</dt><dd>Zum Beispiel Outlook oder Gmail. Entwürfe und Labels erscheinen dort, wo Ihr Team ohnehin arbeitet.</dd></div>
+			<div><dt>Telefon</dt><dd>Ihre bestehende Nummer bleibt. Anrufe gehen immer, bei besetzt oder nur außerhalb der Bürozeiten an den Assistenten.</dd></div>
+			<div><dt>Webformular</dt><dd>Eine neue Anfrage auf Ihrer Webseite kann direkt einen Rückruf oder eine Antwort auslösen.</dd></div>
+		</dl>
+	</Kapitel>
+	<Kapitel titel="Wie die Verbindung funktioniert">
+		<p>Zwischen Assistent und Ihrer Software sitzt eine Automatisierungsplattform, meist n8n. Sie nimmt das Ergebnis eines Gesprächs entgegen und trägt es an der richtigen Stelle ein.</p>
+		<p>Das hat einen praktischen Vorteil: Wechseln Sie später ein Programm, wird diese eine Verbindung angepasst. Der Assistent selbst muss nicht neu gebaut werden.</p>
+	</Kapitel>
+	<Kapitel titel="Was Sie vorab prüfen können">
+		<ul>
+			<li>Bietet Ihr CRM eine Schnittstelle (API), und ist sie in Ihrem Tarif enthalten?</li>
+			<li>Wer verwaltet bei Ihnen die Zugänge zu Telefonanlage und Postfach?</li>
+			<li>Welche Daten sollen nach einem Gespräch wo stehen?</li>
+		</ul>
+		<p>Wissen Sie es nicht, ist das kein Problem. Wir finden es gemeinsam heraus.</p>
+	</Kapitel>
+</Unterseite>

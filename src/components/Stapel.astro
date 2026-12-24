@@ -1,0 +1,33 @@
+---
+import Bild from './Bild.astro';
+import Demo from './Demo.astro';
+import { loesungen } from '../daten';
+/** Die drei Lösungen als Kartenstapel. Am Desktop wechselt das Bild die Seite: rechts, links, rechts. */
+const farben = { blau: 'var(--color-blau-hell)', gelb: 'var(--color-gelb-hell)', gruen: 'var(--color-gruen-hell)' };
+---
+
+<div class="space-y-4 px-2 md:px-3" data-stapel>
+			{loesungen.map((l, i) => (
+				<div class="stapelkarte">
+					<article class="grid origin-top overflow-hidden rounded-2xl lg:min-h-[74svh] lg:grid-cols-2" style={`background:${farben[l.farbe]}`}>
+						<div class="flex flex-col items-start p-6 pb-7 md:p-12 lg:justify-between">
+							<div>
+								<h3 class="titel font-bold">{l.titel}</h3>
+								<p class="mt-4 max-w-[40ch] text-lg leading-normal">{l.teaser}</p>
+							</div>
+							<a href={`/${l.slug}/`} class="link mt-6 text-lg">Zum {l.kurz}en</a>
+						</div>
+						<div class:list={['relative grid min-h-[23rem] place-items-center overflow-hidden rounded-t-2xl p-4 md:p-10 lg:my-3 lg:rounded-xl', i % 2 ? 'lg:order-first lg:ml-3' : 'lg:mr-3']}>
+							<Bild id={l.demo} alt={l.seoTitel} mass="1600 × 1600 px" farbe={`var(--color-${l.farbe})`} class="absolute inset-0" />
+							<div class="relative flex w-full justify-center"><Demo art={l.demo} /></div>
+						</div>
+					</article>
+				</div>
+			))}
+		</div>
+
+<style>
+	.titel { font-size: clamp(1.65rem, 1.3rem + 1.5vw, 2.75rem); line-height: 1.08; letter-spacing: -0.025em; }
+	/* Stapeln nur, wenn eine Karte ganz auf den Schirm passt */
+	@media (min-height: 760px) { :global(.motion) .stapelkarte { position: sticky; top: 5rem; } }
+</style>

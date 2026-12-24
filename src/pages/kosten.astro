@@ -1,0 +1,39 @@
+---
+import Unterseite from '../components/Unterseite.astro';
+import Kapitel from '../components/Kapitel.astro';
+---
+
+<Unterseite
+	titel="Was kostet ein KI-Assistent für Makler?"
+	text="Woraus sich die Kosten eines KI-Assistenten für Immobilienmakler zusammensetzen: einmaliger Aufbau, laufende Dienste und freiwillige Wartung."
+	h1={['Was kostet ein', 'KI-Assistent für Makler?']}
+	lead="Sie zahlen einmalig für den Aufbau. Der Preis steht vor dem Start fest und wird erst fällig, wenn der fertige Assistent vor Ihnen steht."
+	farbe="gruen"
+	fragen={[
+		{ f: 'Wann muss ich bezahlen?', a: 'Erst wenn der Assistent fertig gebaut ist und Sie ihn vor sich haben. Eine Anzahlung verlangen wir nicht.' },
+		{ f: 'Gibt es ein Abo?', a: 'Für unsere Arbeit nicht. Wartung können Sie monatlich dazubuchen, sie ist aber freiwillig. Die genutzten Dienste rechnen eigene laufende Gebühren ab.' },
+		{ f: 'Kostet die Anbindung an meine Software extra?', a: 'Nein. Die Anbindung an Ihre bestehende Software gehört zum Aufbau, sofern diese eine passende Schnittstelle bietet.' },
+	]}
+	weiter={[['ablauf', 'So läuft ein Projekt ab'], ['loesungen', 'Alle Lösungen im Vergleich']]}
+>
+	<Kapitel titel="Was einmalig und was laufend anfällt">
+		<dl>
+			<div><dt>Aufbau, einmalig</dt><dd>Konzept, Bau, Anbindung an Ihre Software und Testphase. Dafür bekommen Sie vorab einen festen Preis.</dd></div>
+			<div><dt>Dienste, laufend</dt><dd>Zum Beispiel Telefonminuten der Sprachplattform. Sie zahlen direkt beim Anbieter, ohne Aufschlag von uns.</dd></div>
+			<div><dt>Wartung, freiwillig</dt><dd>Wir überwachen und pflegen den Assistenten gegen eine monatliche Gebühr. Oder Sie übernehmen das selbst.</dd></div>
+			<div><dt>Übergabe, inklusive</dt><dd>Alle Zugänge und eine Anleitung zur Bedienung gehören immer dazu.</dd></div>
+		</dl>
+	</Kapitel>
+	<Kapitel titel="Wovon der Preis abhängt">
+		<ul>
+			<li>Welcher Assistent es wird und wie viele Anliegen er bearbeiten soll</li>
+			<li>Wie viele Programme angebunden werden und wie gut deren Schnittstellen sind</li>
+			<li>Wie viele Zuständigkeiten, Standorte und Sonderfälle es gibt</li>
+		</ul>
+		<p>Deshalb nennen wir hier keine Pauschale. Nach dem Erstgespräch können wir den Umfang einschätzen und Ihnen einen Preis nennen.</p>
+	</Kapitel>
+	<Kapitel titel="Wann es sich lohnt und wann nicht">
+		<p>Rechnen Sie mit Ihren eigenen Zahlen: Wie viele Anrufe verpassen Sie pro Woche? Wie viele Stunden gehen für Rückrufe und Standardmails drauf? Und was ist Ihnen ein zusätzlicher Verkaufsauftrag wert?</p>
+		<p>Bekommen Sie nur wenige Anfragen und beantworten alle am selben Tag, brauchen Sie vermutlich keinen Assistenten. Das sagen wir Ihnen dann auch.</p>
+	</Kapitel>
+</Unterseite>

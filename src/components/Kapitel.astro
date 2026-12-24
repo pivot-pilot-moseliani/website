@@ -1,0 +1,25 @@
+---
+/** Textabschnitt einer Inhaltsseite: Überschrift, darunter der Text in Lesebreite. */
+interface Props { titel: string }
+---
+
+<section class="wrap mb-16 last:mb-0 md:mb-24">
+	<div class="mx-auto max-w-[54rem]">
+		<h2 class="text-3xl font-bold leading-[1.08] tracking-[-0.025em] md:text-5xl" data-auf>{Astro.props.titel}</h2>
+		<div class="kapitel mt-6 md:mt-8" data-auf><slot /></div>
+	</div>
+</section>
+
+<style>
+	.kapitel { font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem); }
+	.kapitel :global(p) { max-width: 62ch; }
+	.kapitel :global(* + p), .kapitel :global(ul), .kapitel :global(dl) { margin-top: 1.25rem; }
+	.kapitel :global(ul) { max-width: 62ch; list-style: none; }
+	.kapitel :global(li) { position: relative; padding: 0.4rem 0 0.4rem 1.75rem; }
+	.kapitel :global(li)::before { content: ''; position: absolute; left: 0; top: 0.95rem; width: 0.75rem; height: 0.75rem; border: 3px solid var(--color-blau); border-radius: 50%; }
+	.kapitel :global(dl) { display: grid; gap: 0.75rem; }
+	.kapitel :global(dl > div) { background: var(--color-surface-alt); border-radius: var(--radius-xl); padding: 1.5rem; }
+	.kapitel :global(dt) { font-size: 1.25rem; font-weight: 700; line-height: 1.2; }
+	.kapitel :global(dd) { margin-top: 0.5rem; color: var(--color-muted); }
+	@media (min-width: 768px) { .kapitel :global(dl) { grid-template-columns: 1fr 1fr; } }
+</style>

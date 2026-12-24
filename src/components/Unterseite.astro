@@ -1,0 +1,67 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Knopf from './Knopf.astro';
+import Fragen from './Fragen.astro';
+import { faqSchema, type Frage } from '../daten';
+/** Gerüst der Inhaltsseiten: farbiger Kopf, Inhalt, optionale Fragen, Links zu verwandten Seiten. */
+interface Props {
+	titel: string;
+	text: string;
+	/** Leichte und fette Hälfte der Überschrift. */
+	h1: [string, string];
+	lead: string;
+	farbe: 'blau' | 'gelb' | 'gruen' | 'rot';
+	fragen?: readonly Frage[];
+	weiter: readonly (readonly [pfad: string, titel: string])[];
+	noindex?: boolean;
+}
+const { titel, text, h1, lead, farbe, fragen, weiter, noindex } = Astro.props;
+const url = new URL(Astro.url.pathname, Astro.site).href;
+---
+
+<Layout
+	titel={`${titel} | CoSystems`}
+	text={text}
+	noindex={noindex}
+	schema={[
+		{ '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Startseite', item: Astro.site!.href }, { '@type': 'ListItem', position: 2, name: titel, item: url }] },
+		...(fragen ? [faqSchema(fragen)] : []),
+	]}
+>
+	<section class="px-2 pt-2 md:px-3 md:pt-3">
+		<div class="relative overflow-hidden rounded-2xl" style={`background:var(--color-${farbe}-hell)`}>
+			<svg class="kopfringe" viewBox="0 0 100 100" fill="none" aria-hidden="true"><circle cx="50" cy="50" r="47" pathLength="1000" /><circle cx="50" cy="50" r="22" pathLength="1000" /></svg>
+			<div class="wrap relative flex min-h-[62svh] flex-col items-start justify-end pb-10 pt-32 md:min-h-[68svh] md:pb-16">
+				<h1 class="h1"><span class="block">{h1[0]}</span><b class="block">{h1[1]}</b></h1>
+				<p class="mt-6 max-w-[48ch] text-lg leading-normal md:text-xl">{lead}</p>
+				<div class="mt-8"><Knopf /></div>
+			</div>
+		</div>
+	</section>
+	<div class="py-20 md:py-32"><slot /></div>
+	{fragen && (
+		<section class="wrap pb-20 md:pb-32">
+			<div class="mx-auto max-w-[54rem]">
+				<h2 class="h2 mb-10 md:mb-14" data-auf>Häufige <b>Fragen</b></h2>
+				<Fragen liste={fragen} />
+			</div>
+		</section>
+	)}
+	<nav class="wrap pb-20 md:pb-28" aria-label="Weiterlesen">
+		<ul class="grid gap-3 md:grid-cols-2">
+			{weiter.map(([p, t]) => (
+				<li><a href={`/${p}/`} class="group flex h-full items-center justify-between gap-6 rounded-2xl bg-surface-alt p-6 text-xl font-bold leading-tight tracking-[-0.02em] md:p-9 md:text-2xl">{t}<span class="text-action transition-transform duration-500 ease-sanft group-hover:translate-x-2" aria-hidden="true">→</span></a></li>
+			))}
+		</ul>
+	</nav>
+</Layout>
+
+<style>
+	.h1 { font-size: clamp(2.3rem, 1.2rem + 4.4vw, 5rem); line-height: 1.03; letter-spacing: -0.035em; font-weight: 400; text-wrap: balance; }
+	.kopfringe { position: absolute; right: -14rem; top: -9rem; width: 34rem; stroke: var(--color-ink); stroke-width: 4.6; opacity: 0.1; }
+	.kopfringe circle { transform: rotate(-90deg); transform-origin: center; }
+	:global(.motion) .kopfringe circle { stroke-dasharray: 1010; animation: zeichnen 1.8s var(--ease-sanft) both; }
+	:global(.motion) .kopfringe circle + circle { animation-delay: 0.35s; }
+	@keyframes zeichnen { from { stroke-dashoffset: 1010; } to { stroke-dashoffset: 0; } }
+	@media (min-width: 768px) { .kopfringe { right: -8rem; top: -4rem; width: 52rem; } }
+</style>

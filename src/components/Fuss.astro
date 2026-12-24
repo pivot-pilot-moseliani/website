@@ -1,7 +1,7 @@
 ---
 import Logo from './Logo.astro';
 import Knopf from './Knopf.astro';
-import { firma, loesungen } from '../daten';
+import { firma, loesungen, seiten } from '../daten';
 ---
 
 <footer class="px-2 pb-2 md:px-3 md:pb-3">
@@ -15,17 +15,20 @@ import { firma, loesungen } from '../daten';
 				<div class="mt-9" data-auf><Knopf hell /></div>
 			</div>
 		</section>
-		<div class="wrap relative grid gap-10 border-t border-paper/15 py-12 md:grid-cols-[1.4fr_1fr_1fr]">
+		<div class="wrap relative grid gap-10 border-t border-paper/15 py-12 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
 			<p class="max-w-[38ch] text-line">{firma.kurz}</p>
 			<ul class="space-y-3">
 				{loesungen.map((l) => <li><a class="hover:text-blau" href={`/${l.slug}/`}>{l.kurz}</a></li>)}
+			</ul>
+			<ul class="space-y-3">
+				{seiten.map(([h, t]) => <li><a class="hover:text-blau" href={`/${h}/`}>{t}</a></li>)}
 			</ul>
 			<ul class="space-y-3">
 				<li><a class="hover:text-blau" href={`mailto:${firma.mail}`}>{firma.mail}</a></li>
 				<li><a class="hover:text-blau" href="/impressum/">Impressum</a></li>
 				<li><a class="hover:text-blau" href="/datenschutz/">Datenschutz</a></li>
 			</ul>
-			<p class="text-sm text-line md:col-span-3">© {new Date().getFullYear()} {firma.name}</p>
+			<p class="text-sm text-line sm:col-span-2 lg:col-span-4">© {new Date().getFullYear()} {firma.name}</p>
 		</div>
 	</div>
 </footer>
