@@ -73,21 +73,29 @@ const video = Object.values(videos)[0];
 	<section class="px-2 md:px-3" aria-labelledby="zusagen">
 		<div class="wrap mb-12 md:mb-16"><h2 id="zusagen" class="h2" data-auf>Warum <b>CoSystems?</b></h2></div>
 		<div class="grid gap-2 md:gap-3 lg:grid-cols-3">
-			<div class="kachel bg-blau lg:col-span-2 lg:min-h-[26rem]" data-auf>
-				<h3 class="h2 max-w-[15ch]">Sie zahlen erst, <b>wenn er fertig vor Ihnen steht.</b></h3>
+			<div class="kachel seite bg-blau lg:col-span-2 lg:min-h-[28rem]" data-auf>
+				<div>
+				<h3 class="h2 zahlen">Sie zahlen erst, <b class="block">wenn er fertig vor Ihnen steht.</b></h3>
 				<p class="max-w-[44ch] text-lg">Der Preis steht vor dem Start fest. Fällig wird er, wenn Ihr Assistent gebaut und getestet ist. <a class="link kachel-link" href="/kosten/">Was es kostet</a></p>
+				</div>
+				<Bild id="zusage-preis" alt="Übergabe des fertigen Assistenten im Maklerbüro" mass="1600 × 1600 px" farbe="var(--color-blau-hell)" class="relative min-h-60 rounded-xl" sizes="(min-width: 1024px) 32vw, 92vw" />
 			</div>
 			<div class="kachel bg-surface-alt" data-auf>
 				<h3 class="titel font-bold">Passt an Ihre Software</h3>
+				<Bild id="zusage-software" alt="Arbeitsplatz im Maklerbüro" mass="1600 × 900 px" farbe="var(--color-line)" class="relative min-h-48 flex-1 rounded-xl" sizes="(min-width: 1024px) 30vw, 92vw" />
 				<p class="text-lg">Zum Beispiel onOffice, Outlook oder Gmail. Umlernen muss niemand. <a class="link kachel-link" href="/integrationen/">Zu den Integrationen</a></p>
 			</div>
 			<div class="kachel bg-gelb-hell" data-auf>
 				<h3 class="titel font-bold">Niemand muss mit der KI reden</h3>
+				<Bild id="zusage-mensch" alt="Mitarbeiter im persönlichen Telefonat" mass="1600 × 900 px" farbe="var(--color-gelb)" class="relative min-h-48 flex-1 rounded-xl" sizes="(min-width: 1024px) 30vw, 92vw" />
 				<p class="text-lg">Wer lieber einen Menschen spricht, wird weitergeleitet oder zurückgerufen.</p>
 			</div>
-			<div class="kachel bg-gruen-hell lg:col-span-2" data-auf>
+			<div class="kachel seite bg-gruen-hell lg:col-span-2" data-auf>
+				<div>
 				<h3 class="titel max-w-[22ch] font-bold">Datenschutz von Anfang an geregelt</h3>
 				<p class="max-w-[52ch] text-lg">Vertrag zur Auftragsverarbeitung vor dem Start, Transkripte in Datenbanken in der EU, klarer KI-Hinweis zu Beginn jedes Anrufs. <a class="link kachel-link" href="/sicherheit/">So schützen wir Daten</a></p>
+				</div>
+				<Bild id="zusage-datenschutz" alt="Verschlossener Aktenschrank im Büro" mass="1600 × 1600 px" farbe="var(--color-gruen)" class="relative min-h-60 rounded-xl" sizes="(min-width: 1024px) 32vw, 92vw" />
 			</div>
 		</div>
 	</section>
@@ -113,7 +121,13 @@ const video = Object.values(videos)[0];
 	.satz { font-size: clamp(1.7rem, 1.1rem + 2.6vw, 3.4rem); line-height: 1.18; }
 	.titel { font-size: clamp(1.65rem, 1.3rem + 1.5vw, 2.75rem); line-height: 1.08; letter-spacing: -0.025em; }
 	.kachel { display: flex; flex-direction: column; justify-content: space-between; gap: 2.5rem; border-radius: var(--radius-2xl); padding: 1.5rem; min-height: 17rem; }
-	@media (min-width: 768px) { .kachel { padding: 2.5rem; } }
+	.seite > div:first-child { display: flex; flex: 1; flex-direction: column; justify-content: space-between; gap: 2.5rem; }
+	@media (min-width: 768px) {
+		.kachel { padding: 2.5rem; }
+		/* Bild rechts, mit schmalem Rand zur Karte wie bei den Lösungskarten */
+		.seite { display: grid; grid-template-columns: 1.1fr 1fr; padding: 0.75rem; }
+		.seite > div:first-child { padding: 1.75rem 0 1.75rem 1.75rem; }
+	}
 
 	:global(.motion) .held > * { animation: ein 1s var(--ease-sanft) both; }
 	:global(.motion) .held > b { animation-delay: 0.12s; }
@@ -131,5 +145,6 @@ const video = Object.values(videos)[0];
 		34%, 100% { opacity: 0; transform: translateY(-14px) scale(0.98); }
 	}
 
+	.zahlen { font-size: clamp(2.1rem, 0.6rem + 3.4vw, 4rem); }
 	.kachel-link { display: table; margin-top: 1.25rem; text-decoration-color: var(--color-ink); }
 </style>

@@ -23,6 +23,22 @@ Stilreferenz mitgeben. Keine Schrift und keine Logos im Bild.
 ### `eigen`
 > Editorial photograph, square 1:1. Two colleagues in a small German real estate office collect ideas together, seen from the side at the left edge of the frame, one of them writing by hand in a notebook at the bottom edge. A few blank paper notes lie on the table at the right edge. The centre is a plain, softly blurred soft coral wall (#FF8A8A) with no details. Friendly daylight, 35mm lens, shallow depth of field, realistic skin and materials, no text, no logos, no screens visible.
 
+## „Warum CoSystems?“ (Startseite)
+
+Hier liegt nichts über dem Bild. Je nach Bildschirm wird etwas vom Rand abgeschnitten, das Motiv gehört in die Mitte.
+
+### `zusage-preis` (blaue Karte rechts, quadratisch, 1600 × 1600)
+> Editorial photograph, square 1:1. Two people in a bright, modern German real estate office shake hands across a light-wood table after a finished project, one closed laptop between them, faces only partly visible, hands in the centre of the frame. Calm pale blue wall behind them (#4FAAF5, softened). Natural morning light, 35mm lens, shallow depth of field, realistic skin and materials, no text, no logos, no money, no paperwork with writing.
+
+### `zusage-software` (graue Karte, 16:9, 1600 × 900)
+> Editorial photograph, 16:9 landscape. A tidy desk in a small German real estate office, seen slightly from above: an open laptop turned away from the camera so its screen is not visible, a desk phone, a set of apartment keys and a coffee cup, all in the centre. Neutral light grey surroundings (#F4F4F5) with one small sky-blue object (#4FAAF5). Soft daylight, 35mm lens, realistic, no text, no logos, no visible screen content.
+
+### `zusage-mensch` (gelbe Karte, 16:9, 1600 × 900)
+> Editorial photograph, 16:9 landscape. A friendly real estate agent in their thirties on a phone call in a sunlit office, smiling and looking out of the window, head and shoulders in the centre of the frame. Softly blurred warm yellow wall (#F8D35C) behind. Natural afternoon light, 50mm lens, shallow depth of field, realistic skin, no headset, no text, no logos.
+
+### `zusage-datenschutz` (grüne Karte rechts, quadratisch, 1600 × 1600)
+> Editorial photograph, square 1:1. Close view of a person's hand turning a small key in the lock of a clean, pale green office cabinet (#80D68D, softened), key and hand in the centre of the frame. Quiet, tidy office softly blurred behind. Soft daylight, 50mm lens, shallow depth of field, realistic materials, no text, no logos, no digital padlock symbols.
+
 ## Team (Hochformat 4:5, 1600 × 2000)
 
 `milo` und `alexander` bitte **echt fotografieren**, nicht generieren. Bei zwei Gründern, die mit Vertrauen
