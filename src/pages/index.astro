@@ -68,12 +68,7 @@ const video = Object.values(videos)[0];
 
 	<Testanruf />
 
-	<section id="ablauf" class="wrap pb-24 md:pb-36" aria-labelledby="phasen">
-		<Schritte />
-		<p class="mt-12 md:mt-16" data-auf><a class="link text-lg" href="/ablauf/">So läuft ein Projekt im Detail</a></p>
-	</section>
-
-	<section class="px-2 md:px-3" aria-labelledby="zusagen">
+	<section class="px-2 pb-24 md:px-3 md:pb-36" aria-labelledby="zusagen">
 		<div class="wrap mb-12 md:mb-16"><h2 id="zusagen" class="h2" data-auf>Warum <b>CoSystems?</b></h2></div>
 		<div class="grid gap-2 md:gap-3 lg:grid-cols-3">
 			<div class="kachel seite bg-blau lg:col-span-2 lg:min-h-[28rem]" data-auf>
@@ -101,6 +96,11 @@ const video = Object.values(videos)[0];
 				<Bild id="zusage-datenschutz" alt="Verschlossener Aktenschrank im Büro" mass="1600 × 1600 px" farbe="var(--color-gruen)" class="relative min-h-60 rounded-xl" sizes="(min-width: 1024px) 32vw, 92vw" />
 			</div>
 		</div>
+	</section>
+
+	<section id="ablauf" class="wrap" aria-labelledby="phasen">
+		<Schritte />
+		<p class="mt-12 md:mt-16" data-auf><a class="link text-lg" href="/ablauf/">So läuft ein Projekt im Detail</a></p>
 	</section>
 
 	<section id="team" class="abschnitt wrap">

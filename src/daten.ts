@@ -208,7 +208,8 @@ export const menue = [
 		titel: 'Unternehmen',
 		links: [
 			['ueber-uns', 'Über uns', 'Wer Ihren Assistenten baut'],
-			['referenzen', 'Referenzen', 'Projekte mit Maklern'],
+			// Wieder aufnehmen, sobald die erste echte Fallstudie steht:
+			// ['referenzen', 'Referenzen', 'Projekte mit Maklern'],
 			['kontakt', 'Kontakt', 'E-Mail, Telefon, Anschrift'],
 		],
 		karte: { pfad: 'fragen', farbe: 'gruen', titel: 'Was Makler vor dem Start wissen wollen', link: 'Fragen' },
