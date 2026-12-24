@@ -126,12 +126,14 @@ export const loesungen = [
 
 export type Loesung = (typeof loesungen)[number];
 
+/** Projektphasen: Titel, Text, Kartenfarbe. */
 export const schritte = [
-	['Kennenlernen', 'Sie erzählen, welche Anfragen jeden Tag wiederkommen und wo Zeit verloren geht.'],
-	['Lösung entwerfen', 'Wir zeigen, was sich automatisieren lässt, was nicht und wie der Ablauf aussieht.'],
-	['Projekt starten', 'Umfang, Zugänge und Verträge werden festgelegt, inklusive Auftragsverarbeitung.'],
-	['Bauen und testen', 'Wir bauen den Assistenten und spielen echte Fälle mit Ihnen durch, auch verärgerte Anrufer.'],
-	['Livegang', 'Sie geben frei. Danach schauen wir gemeinsam, was im Alltag noch besser geht.'],
+	['Bedarfsanalyse', 'Im gemeinsamen Gespräch schauen wir auf wiederkehrende Aufgaben, Anliegen und Systeme. Wir finden heraus, wo Automatisierung am meisten bringt und wann Ihr Team übernimmt.', 'blau'],
+	['Workflow-Design', 'Wir planen den ganzen Ablauf, nicht nur den Assistenten. Regeln, Zuständigkeiten und Eskalationen werden so festgelegt, wie Ihr Büro wirklich arbeitet.', 'gelb'],
+	['Prototyp und Feedback', 'Sie bekommen früh eine lauffähige Version und testen sie mit echten Anfragen. Wir passen sie an, bis sie sich für Ihr Team natürlich und zuverlässig anfühlt.', 'gruen'],
+	['Integration', 'Wir verbinden den Assistenten mit Ihren Systemen: Telefonanlage, E-Mail, CRM, ERP oder Ticketsystem. Per API, Webhook oder vorhandener Schnittstelle.', 'rot'],
+	['Tests und Inbetriebnahme', 'Gemeinsam spielen wir realistische Fälle durch: Sonderfälle, Übergaben an Ihr Team, viele Anfragen zugleich. Live geht es erst, wenn alles stabil läuft.', 'blau'],
+	['Laufende Betreuung', 'Auf Wunsch überwachen wir die Abläufe, werten Anfragen aus und setzen neue Ideen um. Eigenes IT-Personal brauchen Sie dafür nicht.', 'gelb'],
 ] as const;
 
 export const fragen: Frage[] = [
@@ -151,7 +153,7 @@ export const faqSchema = (liste: readonly Frage[]) => ({
 /** Unterseiten für llms.txt: Pfad, Linktext, ein Satz zum Inhalt. */
 export const seiten = [
 	['loesungen', 'Alle Lösungen', 'Telefon-, Rückruf-, E-Mail- und individueller Assistent im Vergleich'],
-	['ablauf', 'Ablauf', 'Vom Erstgespräch über Bau und Test bis zum Livegang'],
+	['ablauf', 'Ablauf', 'Sechs Phasen von der Bedarfsanalyse bis zur laufenden Betreuung'],
 	['kosten', 'Kosten', 'Woraus sich der Preis zusammensetzt und wann bezahlt wird'],
 	['integrationen', 'Integrationen', 'Anbindung an onOffice, Outlook, Gmail und weitere Software'],
 	['sicherheit', 'KI und Datenschutz', 'Auftragsverarbeitung, Speicherort, KI-Hinweis im Gespräch'],

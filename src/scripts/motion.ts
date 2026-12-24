@@ -121,20 +121,44 @@ if (document.documentElement.classList.contains('motion')) {
 			gsap.to(k.firstElementChild, { scale: 0.93, ease: 'none', scrollTrigger: { trigger: naechste, start: 'top bottom', end: 'top 20%', scrub: true } });
 	});
 
-	/* Ablauf: Mit jedem Schritt zeichnet sich das Logo weiter, zum Livegang kommt die Maske.
-	   Die Ringe haben pathLength 1000, weil GSAP Pixelwerte auf ganze Zahlen rundet. */
+	/* Ablauf: Karten fliegen von links ein, dann fährt je Karte der Titel hoch, Farbe und Text kommen dazu.
+	   Nebenbei zeichnet sich das Logo. Die Ringe haben pathLength 1000, weil GSAP Pixelwerte auf ganze Zahlen rundet. */
 	const ablauf = document.querySelector<HTMLElement>('[data-ablauf]');
 	if (ablauf) {
-		const [aussen] = alle<SVGElement>('.ring-a', ablauf), [innen] = alle<SVGElement>('.ring-i', ablauf);
-		gsap.set([aussen, innen], { strokeDasharray: '1000 1100', strokeDashoffset: 1001 });
-		gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: '[data-schritte]', start: 'top 88%', end: 'bottom 68%', scrub: 0.6 } })
-			.to(aussen, { strokeDashoffset: 0, duration: 3.4 })
-			.to(innen, { strokeDashoffset: 0, duration: 2.6 }, 1.8)
-			.fromTo(alle('.maske', ablauf), { scale: 0, transformOrigin: '50% 50%' }, { scale: 1, duration: 0.6, ease: 'back.out(1.7)' }, 4.4);
-		/* Texte gleiten von rechts neben den Ring, erst die Überschrift, dann der Satz */
-		alle('[data-schritt]', ablauf).forEach((s) =>
-			gsap.fromTo(s.children, { x: () => Math.min(innerWidth * 0.5, 560), opacity: 0 }, { x: 0, opacity: 1, duration: 1.1, ease: 'power4.out', stagger: 0.12, scrollTrigger: { trigger: s, start: 'top 80%', toggleActions: 'play none none reverse' } })
-		);
+		const karten = alle('[data-karte]', ablauf);
+		const einflug = (tl: gsap.core.Timeline, k: HTMLElement, wann: number) =>
+			tl.fromTo(k, { x: () => -k.getBoundingClientRect().width - innerWidth * 0.6, rotation: -5 }, { x: 0, rotation: 0, duration: 1, ease: 'power2.out' }, wann);
+		const aufdecken = (tl: gsap.core.Timeline, k: HTMLElement, wann: number) => {
+			const text = k.querySelector<HTMLElement>('[data-text]')!;
+			tl.fromTo(k.querySelector('[data-inhalt]'), { y: () => text.offsetHeight }, { y: 0, duration: 1, ease: 'power2.inOut' }, wann)
+				.fromTo(k.querySelector('[data-farbe]'), { opacity: 0 }, { opacity: 1, duration: 0.7 }, wann)
+				.fromTo(text, { opacity: 0 }, { opacity: 1, duration: 0.6 }, wann + 0.4);
+		};
+		const zeichnen = (tl: gsap.core.Timeline, dauer: number) => {
+			const [aussen] = alle<SVGElement>('.ring-a', ablauf), [innen] = alle<SVGElement>('.ring-i', ablauf);
+			gsap.set([aussen, innen], { strokeDasharray: '1000 1100', strokeDashoffset: 1001 });
+			gsap.set(alle('.maske', ablauf), { scale: 0, transformOrigin: '50% 50%' });
+			tl.to(aussen, { strokeDashoffset: 0, duration: dauer * 0.6 }, 0)
+				.to(innen, { strokeDashoffset: 0, duration: dauer * 0.5 }, dauer * 0.4)
+				.to(alle('.maske', ablauf), { scale: 1, duration: dauer * 0.1, ease: 'back.out(1.7)' }, dauer * 0.9);
+		};
+		const fest = '(min-width: 1200px) and (min-height: 700px)';
+		const mm = gsap.matchMedia();
+		mm.add(fest, () => {
+			const tl = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: ablauf, start: 'top 45%', end: 'bottom bottom', scrub: 0.6, invalidateOnRefresh: true } });
+			karten.forEach((k, i) => einflug(tl, k, i * 0.45));
+			karten.forEach((k, i) => aufdecken(tl, k, 3.5 + i * 0.85));
+			zeichnen(tl, 8.75);
+			tl.to({}, { duration: 0.6 }); // kurz stehen lassen, damit die letzte Karte lesbar ist
+		});
+		mm.add(`not all and ${fest}`, () => {
+			karten.forEach((k) => {
+				const tl = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: k.parentElement, start: 'top 98%', end: 'top 38%', scrub: 0.5, invalidateOnRefresh: true } });
+				einflug(tl, k, 0);
+				aufdecken(tl, k, 1);
+			});
+			zeichnen(gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: ablauf, start: 'top 85%', end: 'top 15%', scrub: 0.6 } }), 1);
+		});
 	}
 
 	/* Kennzahlen zählen beim Reinscrollen hoch (oder runter, je nach data-von) */

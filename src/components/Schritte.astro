@@ -1,21 +1,48 @@
 ---
 import Logo from './Logo.astro';
 import { schritte } from '../daten';
-/** Der Projektablauf. Das Logo zeichnet sich beim Scrollen fertig. */
+/** Der Projektablauf als Karten, inklusive Überschrift.
+ *  Mit Animation: Karten fliegen von links ein, danach fährt je Karte der Titel hoch und gibt den Text frei.
+ *  Auf großen Schirmen bleibt die Section dafür stehen (CSS sticky), sonst läuft es pro Karte. Siehe motion.ts. */
 ---
 
-		<div data-ablauf class="grid grid-cols-[4.5rem_1fr] gap-x-6 md:grid-cols-2 md:gap-x-16">
-			<div>
-				<div class="sticky top-28 md:top-[24svh]">
-					<Logo class="relative w-full max-w-[26rem]" />
-				</div>
-			</div>
-			<ol data-schritte>
-				{schritte.map(([t, x]) => (
-					<li data-schritt class="pb-14 last:pb-0 md:pb-28">
-						<h3 class="text-2xl font-bold leading-tight tracking-[-0.02em] md:text-4xl">{t}</h3>
-						<p class="mt-3 max-w-[42ch] text-muted md:text-xl md:leading-normal">{x}</p>
-					</li>
-				))}
-			</ol>
+<div data-ablauf class="ablauf">
+	<div class="buehne">
+		<div class="kopfzeile mb-10 flex flex-col-reverse items-start gap-6 md:flex-row md:items-end md:justify-between lg:mb-8">
+			<h2 id="phasen" class="h2 max-w-[18ch]" data-auf>Vom ersten Gespräch <b>bis zum Livegang</b></h2>
+			<Logo class="w-20 shrink-0 md:w-28" />
 		</div>
+		<ol class="karten grid gap-3 md:grid-cols-2 lg:grid-cols-3">
+			{schritte.map(([t, x, farbe], i) => (
+				<li data-schritt class="grid" style={`z-index:${schritte.length - i}`}>
+					<div data-karte class="relative flex min-h-[19rem] flex-col justify-between gap-6 overflow-hidden rounded-2xl bg-surface-alt p-6 lg:min-h-0 xl:p-7">
+						<span data-farbe class="absolute inset-0" style={`background:var(--color-${farbe})`}></span>
+						<span class="relative text-3xl leading-none tabular-nums md:text-4xl" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+						<div data-inhalt class="relative">
+							<h3 class="text-2xl font-bold leading-tight tracking-[-0.02em] xl:text-[1.75rem]">{t}</h3>
+							<p data-text class="pt-3 leading-normal">{x}</p>
+						</div>
+					</div>
+				</li>
+			))}
+		</ol>
+	</div>
+</div>
+
+<style>
+	/* Gleiche Bedingung wie in motion.ts (`fest`) */
+	@media (min-width: 1200px) and (min-height: 700px) {
+		:global(.motion) .ablauf { height: 420svh; }
+		:global(.motion) .buehne { position: sticky; top: 0; display: flex; flex-direction: column; height: 100svh; padding-block: 6rem 1.5rem; }
+		:global(.motion) .karten { flex: 1; min-height: 0; grid-template-rows: 1fr 1fr; }
+	}
+	/* Flache Laptop-Schirme: Überschrift einzeilig, Karten enger, damit beide Reihen ganz zu sehen sind */
+	@media (min-width: 1200px) and (min-height: 700px) and (max-height: 859px) {
+		:global(.motion) .buehne { padding-block: 5.25rem 1rem; }
+		:global(.motion) .kopfzeile { margin-bottom: 1.25rem; align-items: center; }
+		:global(.motion) .kopfzeile h2 { max-width: none; font-size: 3.25rem; }
+		:global(.motion) .kopfzeile :global(svg) { width: 4rem; }
+		:global(.motion) [data-karte] { gap: 0.5rem; padding: 1.25rem 1.5rem; }
+		:global(.motion) [data-text] { padding-top: 0.5rem; font-size: 1rem; line-height: 1.4; }
+	}
+</style>
