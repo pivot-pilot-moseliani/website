@@ -33,8 +33,11 @@ import { schritte } from '../daten';
 
 <style>
 	/* Die Reihe läuft bis an den Bildschirmrand, die erste Karte beginnt auf der Höhe der Überschrift (wie .wrap). */
-	.reihe { --rand: 1.25rem; display: flex; gap: 0.75rem; margin-inline: calc(50% - 50vw); padding-inline: var(--rand); scroll-padding-inline: var(--rand); overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; }
-	.reihe::-webkit-scrollbar { display: none; }
+	.reihe { --rand: 1.25rem; display: flex; gap: 0.75rem; margin-inline: calc(50% - 50vw); padding-inline: var(--rand); scroll-padding-inline: var(--rand); overflow-x: auto; overscroll-behavior-x: contain; padding-bottom: 1.5rem; }
+	.reihe::-webkit-scrollbar { height: 0.5rem; }
+	.reihe::-webkit-scrollbar-track { margin-inline: var(--rand); border-radius: 1rem; background: var(--color-surface-alt); }
+	.reihe::-webkit-scrollbar-thumb { border-radius: 1rem; background: var(--color-ink); }
+	@supports not selector(::-webkit-scrollbar) { .reihe { scrollbar-width: thin; scrollbar-color: var(--color-ink) var(--color-surface-alt); } }
 	@media (min-width: 768px) { .reihe { --rand: max(2.5rem, calc(50vw - 640px + 2.5rem)); } }
 	@media (pointer: coarse) { .reihe { scroll-snap-type: x proximity; } }
 	@media (hover: hover) { .reihe { cursor: grab; } }

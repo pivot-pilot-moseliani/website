@@ -110,6 +110,7 @@ alle('[data-ablauf]').forEach((ablauf) => {
 	};
 	reihe.addEventListener('pointerdown', (e) => {
 		if (e.pointerType !== 'mouse' || e.button !== 0) return;
+		if (e.target === reihe && e.offsetY >= reihe.clientHeight) return; // Griff an der Scroll-Leiste
 		startX = zuletzt = e.clientX;
 		startLinks = reihe.scrollLeft;
 		tempo = 0;
