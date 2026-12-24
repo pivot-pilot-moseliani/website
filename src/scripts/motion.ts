@@ -123,6 +123,8 @@ alle('[data-ablauf]').forEach((ablauf) => {
 if (document.documentElement.classList.contains('motion')) {
 	gsap.registerPlugin(ScrollTrigger);
 	ScrollTrigger.config({ ignoreMobileResize: true });
+	/* Kein `once: true` bei ScrollTriggern: Lädt die Seite mitten drin neu, löschen sie sich, während GSAP die
+	   nächsten anlegt. Das wirft einen Fehler, und alles Weitere bliebe unsichtbar. Einmalig laufen sie auch so. */
 
 	/* Weiches Scrollen nur am Rechner. Auf Touch bleibt das native Scrollen des Handys. */
 	const lenis = new Lenis({ anchors: { offset: -80 }, lerp: 0.11 });
@@ -140,7 +142,6 @@ if (document.documentElement.classList.contains('motion')) {
 	/* Auftauchen beim Reinscrollen */
 	ScrollTrigger.batch('[data-auf]', {
 		start: 'top 88%',
-		once: true,
 		onEnter: (els) => gsap.to(els, { opacity: 1, y: 0, duration: 0.9, ease: 'power3.out', stagger: 0.09 }),
 	});
 
@@ -157,7 +158,7 @@ if (document.documentElement.classList.contains('motion')) {
 	/* Beispiele spielen einmal ab, sobald man sie sieht */
 	alle('[data-demo]').forEach((d) => {
 		const status = alle('[data-status]', d);
-		const tl = gsap.timeline({ scrollTrigger: { trigger: d, start: 'top 72%', once: true } });
+		const tl = gsap.timeline({ scrollTrigger: { trigger: d, start: 'top 72%' } });
 		tl.fromTo(alle('[data-zeile]', d), { opacity: 0, y: 18, scale: 0.97 }, { opacity: 1, y: 0, scale: 1, duration: 0.55, ease: 'back.out(1.5)', stagger: status.length ? 0.14 : 0.85 });
 		if (status.length) tl.fromTo(status, { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.5, ease: 'back.out(2)', stagger: 0.5 }, '+=0.25');
 	});
@@ -172,7 +173,7 @@ if (document.documentElement.classList.contains('motion')) {
 
 	/* Ablauf: Karten blenden beim Reinscrollen einmal ein */
 	alle('[data-reihe]').forEach((r) =>
-		gsap.from(alle('[data-karte]', r), { opacity: 0, duration: 0.9, ease: 'power1.out', stagger: 0.1, clearProps: 'opacity', scrollTrigger: { trigger: r, start: 'top 80%', once: true } })
+		gsap.from(alle('[data-karte]', r), { opacity: 0, duration: 0.9, ease: 'power1.out', stagger: 0.1, clearProps: 'opacity', scrollTrigger: { trigger: r, start: 'top 80%' } })
 	);
 
 	/* Kennzahlen zählen beim Reinscrollen hoch (oder runter, je nach data-von) */
@@ -180,7 +181,7 @@ if (document.documentElement.classList.contains('motion')) {
 		const ziel = Number(z.dataset.zahl), stand = { n: Number(z.dataset.von) };
 		const zeige = () => (z.textContent = Math.round(stand.n).toLocaleString('de-DE'));
 		zeige();
-		gsap.to(stand, { n: ziel, duration: 2, ease: 'power3.out', onUpdate: zeige, scrollTrigger: { trigger: z, start: 'top 85%', once: true } });
+		gsap.to(stand, { n: ziel, duration: 2, ease: 'power3.out', onUpdate: zeige, scrollTrigger: { trigger: z, start: 'top 85%' } });
 	});
 
 	document.fonts?.ready.then(() => ScrollTrigger.refresh());
