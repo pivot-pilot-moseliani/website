@@ -3,8 +3,15 @@ import Logo from './Logo.astro';
 import Knopf from './Knopf.astro';
 import { firma, menue } from '../daten';
 /* Gleiche Gruppen wie im Menü. Jeder innere Block ist eine Spalte und kann mehrere Gruppen enthalten. */
-const spalten: { titel: string; links: string[][] }[][] = [
-	...menue.flatMap((m) => ('links' in m ? [[{ titel: m.titel, links: [...m.links, [m.karte.pfad, m.karte.link]].map(([p, t]) => [`/${p}/`, t]) }]] : [])),
+type Gruppe = { titel: string; links: string[][] };
+const [makler, sachverstaendige, ...rest]: Gruppe[] = menue.flatMap((m) => ('spalten' in m ? m.spalten.map((s, i) => ({
+	titel: s.titel || m.titel,
+	links: [...s.links, ...(i === m.spalten.length - 1 ? [[m.karte.pfad, m.karte.link]] : [])].map(([p, t]) => [`/${p}/`, t]),
+})) : []));
+const spalten: Gruppe[][] = [
+	[makler],
+	[sachverstaendige],
+	rest,
 	[
 		{ titel: 'Kontakt', links: [[`mailto:${firma.mail}`, firma.mail]] },
 		{ titel: 'Rechtliches', links: [['/impressum/', 'Impressum'], ['/datenschutz/', 'Datenschutz']] },

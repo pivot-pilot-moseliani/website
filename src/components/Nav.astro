@@ -19,8 +19,8 @@ const punkt = 'flex items-center gap-1.5 rounded-full px-4 py-2 text-[0.9375rem]
 			<ul class="mx-4 hidden items-center lg:flex">
 				{menue.map((m, i) => (
 					<li>
-						{'links' in m ? (
-							<button type="button" data-gruppe aria-expanded="false" aria-controls={`tafel-${i}`} class:list={[punkt, 'cursor-pointer aria-expanded:bg-paper/12', [...m.links.map(([p]) => p), m.karte.pfad].some(aktuell) && !aktuell('kosten') && 'bg-paper/12']}>
+						{'spalten' in m ? (
+							<button type="button" data-gruppe aria-expanded="false" aria-controls={`tafel-${i}`} class:list={[punkt, 'cursor-pointer aria-expanded:bg-paper/12', [...m.spalten.flatMap((s) => s.links.map(([p]) => p)), m.karte.pfad].some(aktuell) && !aktuell('kosten') && 'bg-paper/12']}>
 								{m.titel}<Winkel width="11" height="11" fill="currentColor" aria-hidden="true" class="winkel" />
 							</button>
 						) : <a data-direkt href={`/${m.pfad}/`} aria-current={aktuell(m.pfad)} class:list={[punkt, 'aria-[current]:bg-paper/12']}>{m.titel}</a>}
@@ -34,15 +34,22 @@ const punkt = 'flex items-center gap-1.5 rounded-full px-4 py-2 text-[0.9375rem]
 				</button>
 			</div>
 		</div>
-		<div class="klappe tafeln max-lg:hidden">
-			<div class="grid min-h-0 overflow-hidden">
-				{menue.map((m, i) => 'links' in m && (
+		<div data-tafeln class="tafeln max-lg:hidden">
+			<div class="grid items-start">
+				{menue.map((m, i) => 'spalten' in m && (
 					<div id={`tafel-${i}`} class="tafel grid grid-cols-[1fr_16rem] gap-3 p-3 pt-1" inert>
-						<ul class="grid grid-cols-2 content-start gap-1">
-							{m.links.map(([p, t, x]) => (
-								<li><a href={`/${p}/`} aria-current={aktuell(p)} class="block rounded-xl p-4 transition-colors hover:bg-paper/12 aria-[current]:bg-paper/12"><b class="block text-xl font-semibold leading-tight tracking-[-0.01em]">{t}</b><span class="mt-1 block text-[0.9375rem] leading-snug text-line">{x}</span></a></li>
+						<div class:list={[m.spalten.length > 1 && 'grid grid-cols-2 gap-1']}>
+							{m.spalten.map((s) => (
+								<div>
+									{s.titel && <p class="px-4 pb-1 pt-3 text-[0.9375rem] text-line/70">{s.titel}</p>}
+									<ul class:list={['grid gap-1', !s.titel && 'grid-cols-2']}>
+										{s.links.map(([p, t, x]) => (
+											<li><a href={`/${p}/`} aria-current={aktuell(p)} class:list={['block rounded-xl px-4 transition-colors hover:bg-paper/12 aria-[current]:bg-paper/12', s.titel ? 'py-2.5' : 'py-4']}><b class="block text-xl font-semibold leading-tight tracking-[-0.01em]">{t}</b><span class="mt-1 block text-[0.9375rem] leading-snug text-line">{x}</span></a></li>
+										))}
+									</ul>
+								</div>
 							))}
-						</ul>
+						</div>
 						<a href={`/${m.karte.pfad}/`} class="group flex min-h-44 flex-col justify-between rounded-xl p-5 text-ink" style={`background:var(--color-${m.karte.farbe})`}>
 							<b class="text-xl font-bold leading-tight tracking-[-0.02em]">{m.karte.titel}</b>
 							<span class="flex items-center justify-between font-semibold">{m.karte.link}<Pfeil width="18" height="18" fill="currentColor" aria-hidden="true" class="transition-transform duration-500 ease-sanft group-hover:translate-x-1" /></span>
@@ -54,11 +61,11 @@ const punkt = 'flex items-center gap-1.5 rounded-full px-4 py-2 text-[0.9375rem]
 		<div id="menu" class="klappe lg:hidden" inert>
 			<div class="min-h-0 overflow-hidden">
 				<div class="max-h-[calc(100svh-6rem)] space-y-4 overflow-y-auto overscroll-contain px-5 pb-6 pt-3" data-lenis-prevent>
-					{menue.map((m) => 'links' in m && (
+					{menue.flatMap((m) => ('spalten' in m ? m.spalten.map((s, i) => ({ titel: s.titel ? `${m.titel} ${s.titel.replace('Für', 'für')}` : m.titel, links: [...s.links.map(([p, t]) => [p, t]), ...(i === m.spalten.length - 1 ? [[m.karte.pfad, m.karte.link]] : [])] })) : [])).map((g) => (
 						<div>
-							<p class="text-[0.9375rem] text-line/70">{m.titel}</p>
+							<p class="text-[0.9375rem] text-line/70">{g.titel}</p>
 							<ul class="text-xl font-medium">
-								{[...m.links.map(([p, t]) => [p, t]), [m.karte.pfad, m.karte.link]].map(([p, t]) => <li><a href={`/${p}/`} aria-current={aktuell(p)} class="block py-2 aria-[current]:text-blau">{t}</a></li>)}
+								{g.links.map(([p, t]) => <li><a href={`/${p}/`} aria-current={aktuell(p)} class="block py-2 aria-[current]:text-blau">{t}</a></li>)}
 							</ul>
 						</div>
 					))}
@@ -75,9 +82,10 @@ const punkt = 'flex items-center gap-1.5 rounded-full px-4 py-2 text-[0.9375rem]
 	@media (max-width: 1023px) { [data-nav].schmal:not(.offen) .marke { grid-template-columns: 0fr; opacity: 0; } }
 	@media (max-width: 386px) { .marke { display: none; } }
 	.klappe { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.55s var(--ease-sanft); }
-	[data-nav].offen #menu, [data-nav].tafel-offen .tafeln { grid-template-rows: 1fr; }
+	[data-nav].offen #menu { grid-template-rows: 1fr; }
 	/* Breite 0 + min 100%: Das Panel übernimmt die Breite der Leiste, statt sie aufzuziehen. */
-	.tafeln { width: 0; min-width: 100%; }
+	/* Höhe setzt motion.ts, damit jede Tafel nur so hoch ist wie ihr Inhalt. */
+	.tafeln { width: 0; min-width: 100%; height: 0; overflow: hidden; transition: height 0.55s var(--ease-sanft); }
 	.tafel { grid-area: 1 / 1; opacity: 0; transform: translateX(1rem); transition: opacity 0.2s, transform 0.5s var(--ease-sanft); }
 	.tafel:not([inert]) { opacity: 1; transform: none; transition-delay: 0.08s; }
 	.winkel { transition: transform 0.4s var(--ease-sanft); }

@@ -30,10 +30,11 @@ document.addEventListener('pointerdown', (e) => {
 /* Desktop: Gruppen klappen bei Hover, Klick oder Tastatur im Header auf */
 const gruppen = [...nav.querySelectorAll<HTMLButtonElement>('[data-gruppe]')];
 const tafeln = gruppen.map((g) => document.getElementById(g.getAttribute('aria-controls')!)!);
+const tafelRahmen = nav.querySelector<HTMLElement>('[data-tafeln]')!;
 let perMaus = false, uhr = 0;
 function zeige(g: HTMLButtonElement | null) {
 	clearTimeout(uhr);
-	nav.classList.toggle('tafel-offen', !!g);
+	tafelRahmen.style.height = g ? `${tafeln[gruppen.indexOf(g)].offsetHeight}px` : '';
 	gruppen.forEach((x, i) => {
 		x.setAttribute('aria-expanded', String(x === g));
 		tafeln[i].inert = x !== g;

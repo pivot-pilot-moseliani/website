@@ -2,12 +2,13 @@
 import Unterseite from '../components/Unterseite.astro';
 import Kapitel from '../components/Kapitel.astro';
 import Stapel from '../components/Stapel.astro';
+import { loesungenSv } from '../sachverstaendige';
 ---
 
 <Unterseite
-	titel="KI-Lösungen für Immobilienmakler"
-	text="KI-Assistenten für Immobilienmakler im Vergleich: Telefon, Rückrufe, E-Mail oder individuell gebaut. Welcher passt zu Ihrem Büro?"
-	h1={['KI-Lösungen', 'für Immobilienmakler']}
+	titel="KI-Lösungen für Makler und Sachverständige"
+	text="KI-Assistenten für Immobilienmakler und Sachverständige im Vergleich: Telefon, Rückrufe, E-Mail oder individuell. Welcher passt zu Ihrem Büro?"
+	h1={['KI-Lösungen', 'für Makler und Sachverständige']}
 	lead="Assistenten für Telefon, Rückrufe und Postfach. Und einer, den wir nur für Ihre Abläufe bauen. Einzeln oder zusammen."
 	farbe="blau"
 	fragen={[
@@ -17,7 +18,20 @@ import Stapel from '../components/Stapel.astro';
 	]}
 	weiter={[['integrationen', 'Mit welcher Software das läuft'], ['kosten', 'Was ein KI-Assistent kostet']]}
 >
+	<h2 class="h2 wrap mb-10 md:mb-14" data-auf>Für <b>Immobilienmakler</b></h2>
 	<Stapel />
+	<section class="wrap mt-20 md:mt-32" aria-labelledby="sv">
+		<h2 id="sv" class="h2" data-auf>Für <b>Sachverständige</b></h2>
+		<p class="lead mt-6 max-w-[52ch]" data-auf>Gleiche Technik, andere Aufgaben: Gutachtenanfragen, Ortstermine und Unterlagen. Die Bewertung bleibt immer bei Ihnen.</p>
+		<ul class="mt-10 grid gap-3 md:mt-14 md:grid-cols-2">
+			{loesungenSv.map((l) => (
+				<li data-auf><a href={`/${l.slug}/`} class="group flex h-full flex-col justify-between gap-8 rounded-2xl p-6 md:min-h-64 md:p-9" style={`background:var(--color-${l.farbe}-hell)`}>
+					<span class="text-lg leading-normal"><b class="mb-3 block text-2xl leading-tight tracking-[-0.02em] md:text-3xl">{l.kurz}</b>{l.teaser}</span>
+					<span class="text-2xl transition-transform duration-500 ease-sanft group-hover:translate-x-2" aria-hidden="true">→</span>
+				</a></li>
+			))}
+		</ul>
+	</section>
 	<div class="mt-20 md:mt-32">
 		<Kapitel titel="Welcher Assistent passt zu Ihrem Büro?">
 			<dl>

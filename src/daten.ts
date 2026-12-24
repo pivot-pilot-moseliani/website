@@ -1,3 +1,5 @@
+import { loesungenSv } from './sachverstaendige';
+
 /** Alle Texte, die an mehreren Stellen gebraucht werden: Seiten, JSON-LD und llms.txt. */
 export const firma = {
 	name: 'CoSystems',
@@ -8,7 +10,7 @@ export const firma = {
 	strasse: 'Karl-Marx-Platz 9',
 	plz: '06242',
 	ort: 'Braunsbedra OT Roßbach',
-	kurz: 'CoSystems baut KI-Assistenten für Immobilienmakler in Deutschland. Sie nehmen Anrufe an, rufen Interessenten zurück und sortieren das Postfach.',
+	kurz: 'CoSystems baut KI-Assistenten für Immobilienmakler und Sachverständige in Deutschland. Sie nehmen Anrufe an, rufen zurück und sortieren das Postfach.',
 };
 
 export type Frage = { f: string; a: string };
@@ -126,7 +128,13 @@ export const loesungen = [
 	},
 ] as const;
 
-export type Loesung = (typeof loesungen)[number];
+export type Loesung = (typeof loesungen)[number] | (typeof loesungenSv)[number];
+
+/** Zielgruppen mit ihren Lösungsseiten: Menü, Footer, Übersicht und llms.txt. */
+export const nischen = [
+	{ name: 'Immobilienmakler', kosten: 'Was kostet ein KI-Assistent für Makler?', liste: loesungen },
+	{ name: 'Sachverständige', kosten: 'Was kostet ein KI-Assistent für Sachverständige?', liste: loesungenSv },
+] as const;
 
 /** Projektphasen: Titel, Text, Kartenfarbe. */
 export const schritte = [
@@ -139,7 +147,7 @@ export const schritte = [
 ] as const;
 
 export const fragen: Frage[] = [
-	{ f: 'Was macht CoSystems?', a: 'CoSystems baut KI-Assistenten für Immobilienmakler. Es gibt einen Telefonassistenten für eingehende Anrufe, einen Rückrufassistenten für Interessenten und einen E-Mail-Assistenten für das Postfach. Dazu kommen individuelle Assistenten für Aufgaben, die nur in Ihrem Unternehmen anfallen.' },
+	{ f: 'Was macht CoSystems?', a: 'CoSystems baut KI-Assistenten für Immobilienmakler und Sachverständige. Es gibt einen Telefonassistenten für eingehende Anrufe, einen Rückrufassistenten für neue Anfragen und einen E-Mail-Assistenten für das Postfach. Dazu kommen individuelle Assistenten für Aufgaben, die nur in Ihrem Unternehmen anfallen.' },
 	{ f: 'Ersetzt die KI meine Mitarbeiter?', a: 'Nein. Sie übernimmt Routine: immer gleiche Fragen, Weiterleitungen, Notizen. Beratung, Verhandlung und Zusagen bleiben bei Ihrem Team, das dafür mehr Zeit hat.' },
 	{ f: 'Mit welcher Maklersoftware funktioniert das?', a: 'Wir binden die Assistenten an Ihre bestehende Software an, zum Beispiel onOffice, Outlook oder Gmail. Voraussetzung ist eine Schnittstelle. Ob Ihre Software eine hat, klären wir im Erstgespräch.' },
 	{ f: 'Was kostet ein KI-Assistent für Makler?', a: 'Sie zahlen einmalig für Aufbau und Anbindung. Der Preis richtet sich nach dem Umfang und steht vor Projektstart fest. Fällig wird er erst, wenn der fertige Assistent vor Ihnen steht. Laufende Kosten der genutzten Dienste zahlen Sie direkt an die Anbieter, Wartung durch uns ist freiwillig.' },
@@ -182,36 +190,50 @@ export const zahlen = [
 	{ zahl: 0, von: 500, nach: ' €', text: 'fällig, bevor Ihr Assistent fertig ist' },
 ];
 
-/** Menü: Gruppen klappen am Desktop auf, Einträge ohne `links` sind direkte Links. */
+/** Menü: Gruppen klappen am Desktop auf (Links in Spalten je Zielgruppe oder einfach als Liste), Einträge mit `pfad` sind direkte Links. */
 export const menue = [
 	{
 		titel: 'Lösungen',
-		links: [
-			['ki-telefonassistent', 'Telefonassistent', 'Nimmt Anrufe an'],
-			['ki-rueckruf-assistent', 'Rückrufassistent', 'Meldet sich bei Interessenten'],
-			['ki-email-assistent', 'E-Mail-Assistent', 'Sortiert Ihr Postfach'],
-			['individueller-ki-assistent', 'Individueller Assistent', 'Gebaut für Ihre Abläufe'],
+		spalten: [
+			{
+				titel: 'Für Immobilienmakler',
+				links: [
+					['ki-telefonassistent', 'Telefonassistent', 'Nimmt Anrufe an'],
+					['ki-rueckruf-assistent', 'Rückrufassistent', 'Meldet sich bei Interessenten'],
+					['ki-email-assistent', 'E-Mail-Assistent', 'Sortiert Ihr Postfach'],
+					['individueller-ki-assistent', 'Individueller Assistent', 'Gebaut für Ihre Abläufe'],
+				],
+			},
+			{
+				titel: 'Für Sachverständige',
+				links: [
+					['ki-telefonassistent-sachverstaendige', 'Telefonassistent', 'Nimmt Gutachtenanfragen auf'],
+					['ki-rueckruf-assistent-sachverstaendige', 'Rückrufassistent', 'Bestätigt Ortstermine'],
+					['ki-email-assistent-sachverstaendige', 'E-Mail-Assistent', 'Ordnet Mails und Unterlagen'],
+					['individueller-ki-assistent-sachverstaendige', 'Individueller Assistent', 'Für alles rund ums Gutachten'],
+				],
+			},
 		],
 		karte: { pfad: 'loesungen', farbe: 'blau', titel: 'Welcher Assistent passt zu Ihnen?', link: 'Alle Lösungen' },
 	},
 	{
 		titel: 'So arbeiten wir',
-		links: [
+		spalten: [{ titel: '', links: [
 			['ablauf', 'Ablauf', 'Vom Gespräch zum Livegang'],
 			['integrationen', 'Integrationen', 'onOffice, Outlook, Gmail'],
 			['sicherheit', 'KI und Datenschutz', 'Was mit den Daten passiert'],
-		],
+		] }],
 		karte: { pfad: 'kosten', farbe: 'gelb', titel: 'Bezahlt wird, wenn er fertig ist.', link: 'Kosten' },
 	},
 	{ titel: 'Kosten', pfad: 'kosten' },
 	{
 		titel: 'Unternehmen',
-		links: [
+		spalten: [{ titel: '', links: [
 			['ueber-uns', 'Über uns', 'Wer Ihren Assistenten baut'],
 			// Wieder aufnehmen, sobald die erste echte Fallstudie steht:
 			// ['referenzen', 'Referenzen', 'Projekte mit Maklern'],
 			['kontakt', 'Kontakt', 'E-Mail, Telefon, Anschrift'],
-		],
-		karte: { pfad: 'fragen', farbe: 'gruen', titel: 'Was Makler vor dem Start wissen wollen', link: 'Fragen' },
+		] }],
+		karte: { pfad: 'fragen', farbe: 'gruen', titel: 'Was Sie vor dem Start wissen sollten', link: 'Fragen' },
 	},
 ] as const;
