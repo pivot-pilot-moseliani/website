@@ -1,11 +1,13 @@
 ---
 import Telefon from '@phosphor-icons/core/fill/phone-fill.svg';
 import Brief from '@phosphor-icons/core/fill/envelope-simple-fill.svg';
+import Liste from '@phosphor-icons/core/fill/list-checks-fill.svg';
 import Haken from '@phosphor-icons/core/bold/check-bold.svg';
-/** Kleine, animierte Beispiele der drei Assistenten im Look der Dashboard-Karten. Alle Namen sind erfunden. */
-interface Props { art: 'anruf' | 'rueckruf' | 'post' }
+/** Kleine, animierte Beispiele der Assistenten im Look der Dashboard-Karten. Alle Namen sind erfunden. */
+interface Props { art: 'anruf' | 'rueckruf' | 'post' | 'eigen' }
 const { art } = Astro.props;
-const titel = { anruf: 'Eingehender Anruf', rueckruf: 'Rückrufe heute', post: 'Posteingang' }[art];
+const titel = { anruf: 'Eingehender Anruf', rueckruf: 'Rückrufe heute', post: 'Posteingang', eigen: 'Ihre Ideenliste' }[art];
+const Zeichen = { anruf: Telefon, rueckruf: Telefon, post: Brief, eigen: Liste }[art];
 const gespraech = [
 	['ki', 'Hoffmann Immobilien, guten Tag. Sie sprechen mit dem KI-Assistenten, das Gespräch wird transkribiert. Worum geht es?'],
 	['du', 'Um die Wohnung in der Südvorstadt.'],
@@ -15,6 +17,10 @@ const liste = art === 'rueckruf' ? [
 	['Familie Brandt', 'Anfrage vor 1 Minute', 'Vorgemerkt', 'bg-gruen'],
 	['Jens Krüger', 'Exposé im September', 'Sucht weiter', 'bg-blau'],
 	['Aylin Demir', 'Termin morgen, 10 Uhr', 'Bestätigt', 'bg-gruen'],
+] : art === 'eigen' ? [
+	['Exposétexte schreiben', 'Aus Ihren Objektdaten', 'Machbar', 'bg-gruen'],
+	['Unterlagen anfordern', 'Beim Eigentümer', 'Machbar', 'bg-gruen'],
+	['Preis verhandeln', 'Braucht Menschen', 'Bleibt bei Ihnen', 'bg-gelb'],
 ] : [
 	['Exposé zu Objekt 2041?', 'Lena Vogt', 'Entwurf fertig', 'bg-blau'],
 	['Rechnung Reinigung', 'Glanz & Partner', 'Buchhaltung', 'bg-gelb'],
@@ -25,7 +31,7 @@ const liste = art === 'rueckruf' ? [
 <figure data-demo class="w-full max-w-[25rem] rounded-xl border border-line bg-paper p-4 text-[0.9375rem] leading-snug shadow-[0_18px_50px_rgb(30_30_30/0.14)]">
 	<figcaption class="mb-3 flex items-center justify-between gap-3 border-b border-line pb-3 font-semibold">
 		<span class="flex items-center gap-2.5">
-			<span class="grid size-8 place-items-center rounded-full bg-gruen">{art === 'post' ? <Brief width="16" height="16" fill="currentColor" aria-hidden="true" /> : <Telefon width="16" height="16" fill="currentColor" aria-hidden="true" />}</span>
+			<span class="grid size-8 place-items-center rounded-full bg-gruen"><Zeichen width="16" height="16" fill="currentColor" aria-hidden="true" /></span>
 			{titel}
 		</span>
 		{art === 'anruf' ? <span class="wellen" aria-hidden="true">{[5, 9, 3, 7, 4, 8, 6].map((n) => <i style={`animation-duration:${0.3 + n / 14}s`} />)}</span> : <span class="text-sm font-normal text-muted">Beispiel</span>}

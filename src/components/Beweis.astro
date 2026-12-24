@@ -4,7 +4,7 @@ import { kunden, zahlen } from '../daten';
 const reihe = [...kunden, ...kunden];
 ---
 
-<section class="pb-12 md:pb-20" aria-label="Kunden und Kennzahlen">
+<section class="pb-12 pt-20 md:pb-20 md:pt-28" aria-label="Kunden und Kennzahlen">
 	<div class="band">
 		{[false, true].map((kopie) => (
 			<ul aria-hidden={kopie ? 'true' : undefined}>

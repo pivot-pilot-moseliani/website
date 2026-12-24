@@ -23,9 +23,9 @@ const alleFragen = [...l.fragen, ...fragen.filter((x) => /kostet|Datenschutz/.te
 		faqSchema(alleFragen),
 	]}
 >
-	<section class="px-2 pt-2 md:px-3 md:pt-3">
-		<div class="grid overflow-hidden rounded-2xl lg:min-h-[94svh] lg:grid-cols-2" style={`background:var(--color-${l.farbe}-hell)`}>
-			<div class="flex flex-col items-start justify-end p-6 pt-28 md:p-12 md:pt-32">
+	<section class="kopf">
+		<div class="grid overflow-hidden rounded-2xl lg:min-h-[calc(100svh-5.75rem)] lg:grid-cols-2" style={`background:var(--color-${l.farbe}-hell)`}>
+			<div class="flex flex-col items-start justify-end p-6 pt-14 md:p-12">
 				<h1 class="h1"><b class="block">{l.h1[0]}</b><span class="block">{l.h1[1]}</span></h1>
 				<p class="mt-6 max-w-[42ch] text-lg leading-normal md:text-xl">{l.teaser}</p>
 				<div class="mt-8"><Knopf /></div>
@@ -38,9 +38,24 @@ const alleFragen = [...l.fragen, ...fragen.filter((x) => /kostet|Datenschutz/.te
 	</section>
 
 	<section class="abschnitt wrap">
-		<h2 class="h2" data-auf>Was ist ein <b>{l.h1[0]}?</b></h2>
+		<h2 class="h2" data-auf>Was ist ein <b>{l.ein}?</b></h2>
 		<p class="mt-8 max-w-[52ch] text-xl leading-normal md:text-2xl md:leading-snug" data-auf>{l.was}</p>
 	</section>
+
+	{'check' in l && (
+		<section class="wrap pb-24 md:pb-36" aria-labelledby="check">
+			<h2 id="check" class="h2 max-w-[20ch]" data-auf>Erst schauen Sie selbst, <b>dann sprechen wir</b></h2>
+			<p class="lead mt-6 max-w-[52ch]" data-auf>Niemand kennt Ihren Alltag besser als Sie. Mit diesen vier Fragen finden Sie heraus, was ein Assistent übernehmen könnte.</p>
+			<dl class="mt-10 grid gap-x-16 gap-y-10 md:mt-14 md:grid-cols-2 md:gap-y-14">
+				{l.check.map(([t, x]) => (
+					<div data-auf>
+						<dt class="text-2xl font-bold leading-tight tracking-[-0.02em] md:text-3xl">{t}</dt>
+						<dd class="mt-3 max-w-[42ch] text-lg leading-normal text-muted">{x}</dd>
+					</div>
+				))}
+			</dl>
+		</section>
+	)}
 
 	<section class="wrap" aria-labelledby="kann">
 		<h2 id="kann" class="h2" data-auf>Was er <b>übernimmt</b></h2>
@@ -60,9 +75,9 @@ const alleFragen = [...l.fragen, ...fragen.filter((x) => /kostet|Datenschutz/.te
 
 	<section class="abschnitt wrap">
 		<div class="mx-auto max-w-[54rem]">
-			<h2 class="h2 mb-10 md:mb-14" data-auf>Fragen zum <b>{l.kurz}en</b></h2>
+			<h2 class="h2 mb-10 md:mb-14" data-auf>Fragen zum <b>{l.zum}</b></h2>
 			<Fragen liste={alleFragen} />
-			<p class="mt-12 text-lg">Weitere Lösungen: {loesungen.filter((x) => x.slug !== l.slug).map((x, i) => <>{i > 0 && ' und '}<a class="link" href={`/${x.slug}/`}>{x.kurz}</a></>)}</p>
+			<p class="mt-12 text-lg">Weitere Lösungen: {loesungen.filter((x) => x.slug !== l.slug).map((x, i) => <>{['', ', ', ' und '][i]}<a class="link" href={`/${x.slug}/`}>{x.kurz}</a></>)}</p>
 		</div>
 	</section>
 </Layout>

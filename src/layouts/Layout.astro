@@ -74,7 +74,7 @@ const graph = {
 	<body>
 		<a href="#inhalt" class="fixed left-4 top-0 z-[60] -translate-y-full rounded-b-xl bg-ink px-5 py-3 text-paper focus:translate-y-0">Zum Inhalt</a>
 		<Nav />
-		<main id="inhalt"><slot /></main>
+		<main id="inhalt" class="overflow-x-clip"><slot /></main>
 		<Fuss />
 		<script>
 			import '../scripts/motion.ts';

@@ -17,6 +17,8 @@ export const loesungen = [
 		demo: 'anruf',
 		farbe: 'blau',
 		kurz: 'Telefonassistent',
+		zum: 'Telefonassistenten',
+		ein: 'KI-Telefonassistent',
 		titel: 'Geht ran, wenn Sie nicht können',
 		teaser: 'Nimmt jeden Anruf in zwei bis drei Sekunden an, beantwortet Fragen zum Objekt und schreibt alles Wichtige in Ihr CRM.',
 		h1: ['KI-Telefonassistent', 'für Immobilienmakler'],
@@ -41,6 +43,8 @@ export const loesungen = [
 		demo: 'rueckruf',
 		farbe: 'gelb',
 		kurz: 'Rückrufassistent',
+		zum: 'Rückrufassistenten',
+		ein: 'KI-Rückrufassistent',
 		titel: 'Ruft zurück, bevor es andere tun',
 		teaser: 'Meldet sich sofort bei neuen Anfragen, fragt ältere Kontakte, ob sie noch suchen, und erinnert an Termine.',
 		h1: ['KI-Rückrufassistent', 'für Immobilienmakler'],
@@ -65,6 +69,8 @@ export const loesungen = [
 		demo: 'post',
 		farbe: 'gruen',
 		kurz: 'E-Mail-Assistent',
+		zum: 'E-Mail-Assistenten',
+		ein: 'KI-E-Mail-Assistent',
 		titel: 'Räumt auf, bevor Sie den Laptop öffnen',
 		teaser: 'Sortiert neue Mails, leitet Irrläufer weiter und legt fertige Antwortentwürfe bereit. Abgeschickt wird erst, wenn Sie es sagen.',
 		h1: ['KI-E-Mail-Assistent', 'für Immobilienmakler'],
@@ -84,6 +90,38 @@ export const loesungen = [
 			{ f: 'Was macht der Assistent bei unklaren E-Mails?', a: 'Er rät nicht. Mails, die er nicht sicher zuordnen kann, bleiben sichtbar für Ihr Team liegen.' },
 		] as Frage[],
 	},
+	{
+		slug: 'individueller-ki-assistent',
+		demo: 'eigen',
+		farbe: 'rot',
+		kurz: 'Individueller Assistent',
+		zum: 'individuellen Assistenten',
+		ein: 'individueller KI-Assistent',
+		titel: 'Übernimmt, was nur bei Ihnen anfällt',
+		teaser: 'Sie schauen zuerst selbst, was sich in Ihrem Unternehmen automatisieren lässt. Dann sprechen wir Ihre Liste durch und bauen daraus Ihren eigenen Assistenten.',
+		h1: ['Individueller KI-Assistent', 'für Ihr Maklerbüro'],
+		seoTitel: 'Individueller KI-Assistent für Immobilienmakler',
+		seoText: 'CoSystems baut individuelle KI-Assistenten für Maklerbüros. Sie sammeln, was automatisiert werden soll, wir prüfen die Liste und bauen die Lösung.',
+		was: 'Ein individueller KI-Assistent übernimmt Aufgaben, für die es keine fertige Lösung gibt. Er wird für ein einzelnes Unternehmen gebaut, nach dessen Abläufen, Regeln und Software. Den Anfang macht das Büro selbst: Es sammelt, was im Alltag Zeit kostet. Danach prüfen wir gemeinsam, was sich lohnt.',
+		check: [
+			['Was wiederholt sich jede Woche?', 'Aufgaben, die immer gleich ablaufen, eignen sich am besten.'],
+			['Was tippen Sie doppelt ab?', 'Daten, die von einem Programm ins nächste wandern, kann ein Assistent übertragen.'],
+			['Was bleibt oft liegen?', 'Alles, was wichtig ist und trotzdem ständig nach hinten rutscht, gehört auf die Liste.'],
+			['Was hält Ihr Team auf?', 'Fragen Sie herum. Wer die Arbeit macht, kennt die besten Beispiele.'],
+		],
+		kann: [
+			['Texte vorbereiten', 'Zum Beispiel Exposétexte aus vorhandenen Objektdaten, die Sie vor der Veröffentlichung prüfen.'],
+			['Unterlagen einsammeln', 'Zum Beispiel fehlende Dokumente bei Eigentümern anfragen und daran erinnern.'],
+			['Daten übertragen', 'Zum Beispiel Angaben aus Formularen, PDFs oder Mails in Ihr CRM eintragen.'],
+			['Übersichten erstellen', 'Zum Beispiel jeden Morgen zusammenfassen, welche Anfragen noch offen sind.'],
+		],
+		nicht: 'Nicht jede Idee lohnt sich. Braucht eine Aufgabe Fingerspitzengefühl oder fällt sie nur selten an, raten wir davon ab. Das sagen wir im Gespräch, bevor Kosten entstehen.',
+		fragen: [
+			{ f: 'Wie bereite ich mich auf das Gespräch vor?', a: 'Notieren Sie eine Woche lang, was sich wiederholt und wie viel Zeit es kostet. Stichworte reichen. Ob etwas technisch machbar ist, müssen Sie nicht wissen, das prüfen wir.' },
+			{ f: 'Was ist, wenn mir nichts einfällt?', a: 'Dann gehen wir im Erstgespräch gemeinsam eine typische Woche durch. Meist zeigen sich dabei schnell die ersten Aufgaben.' },
+			{ f: 'Welche Aufgaben lassen sich automatisieren?', a: 'Aufgaben, die regelmäßig vorkommen, klaren Regeln folgen und mit digitalen Daten arbeiten. Entscheidungen, Verhandlungen und persönliche Beratung bleiben bei Ihnen.' },
+		] as Frage[],
+	},
 ] as const;
 
 export type Loesung = (typeof loesungen)[number];
@@ -97,7 +135,7 @@ export const schritte = [
 ] as const;
 
 export const fragen: Frage[] = [
-	{ f: 'Was macht CoSystems?', a: 'CoSystems baut KI-Assistenten für Immobilienmakler. Es gibt einen Telefonassistenten für eingehende Anrufe, einen Rückrufassistenten für Interessenten und einen E-Mail-Assistenten für das Postfach. Jeder wird auf das jeweilige Büro zugeschnitten.' },
+	{ f: 'Was macht CoSystems?', a: 'CoSystems baut KI-Assistenten für Immobilienmakler. Es gibt einen Telefonassistenten für eingehende Anrufe, einen Rückrufassistenten für Interessenten und einen E-Mail-Assistenten für das Postfach. Dazu kommen individuelle Assistenten für Aufgaben, die nur in Ihrem Unternehmen anfallen.' },
 	{ f: 'Ersetzt die KI meine Mitarbeiter?', a: 'Nein. Sie übernimmt Routine: immer gleiche Fragen, Weiterleitungen, Notizen. Beratung, Verhandlung und Zusagen bleiben bei Ihrem Team, das dafür mehr Zeit hat.' },
 	{ f: 'Mit welcher Maklersoftware funktioniert das?', a: 'Wir binden die Assistenten an Ihre bestehende Software an, zum Beispiel onOffice, Outlook oder Gmail. Voraussetzung ist eine Schnittstelle. Ob Ihre Software eine hat, klären wir im Erstgespräch.' },
 	{ f: 'Was kostet ein KI-Assistent für Makler?', a: 'Sie zahlen einmalig für Aufbau und Anbindung. Der Preis richtet sich nach dem Umfang und steht vor Projektstart fest. Fällig wird er erst, wenn der fertige Assistent vor Ihnen steht. Laufende Kosten der genutzten Dienste zahlen Sie direkt an die Anbieter, Wartung durch uns ist freiwillig.' },
@@ -112,7 +150,7 @@ export const faqSchema = (liste: readonly Frage[]) => ({
 
 /** Unterseiten für Fußzeile und llms.txt: Pfad, Linktext, ein Satz zum Inhalt. */
 export const seiten = [
-	['loesungen', 'Alle Lösungen', 'Telefon-, Rückruf- und E-Mail-Assistent für Makler im Vergleich'],
+	['loesungen', 'Alle Lösungen', 'Telefon-, Rückruf-, E-Mail- und individueller Assistent im Vergleich'],
 	['ablauf', 'Ablauf', 'Vom Erstgespräch über Bau und Test bis zum Livegang'],
 	['kosten', 'Kosten', 'Woraus sich der Preis zusammensetzt und wann bezahlt wird'],
 	['integrationen', 'Integrationen', 'Anbindung an onOffice, Outlook, Gmail und weitere Software'],
@@ -138,3 +176,35 @@ export const zahlen = [
 	{ zahl: 365, von: 0, nach: ' Tage', text: 'im Jahr erreichbar, auch am Wochenende' },
 	{ zahl: 0, von: 500, nach: ' €', text: 'fällig, bevor Ihr Assistent fertig ist' },
 ];
+
+/** Menü: Gruppen klappen am Desktop auf, Einträge ohne `links` sind direkte Links. */
+export const menue = [
+	{
+		titel: 'Lösungen',
+		links: [
+			['ki-telefonassistent', 'Telefonassistent', 'Nimmt Anrufe an'],
+			['ki-rueckruf-assistent', 'Rückrufassistent', 'Meldet sich bei Interessenten'],
+			['ki-email-assistent', 'E-Mail-Assistent', 'Sortiert Ihr Postfach'],
+			['individueller-ki-assistent', 'Individueller Assistent', 'Gebaut für Ihre Abläufe'],
+		],
+		karte: { pfad: 'loesungen', farbe: 'blau', titel: 'Welcher Assistent passt zu Ihnen?', link: 'Alle Lösungen' },
+	},
+	{
+		titel: 'So arbeiten wir',
+		links: [
+			['ablauf', 'Ablauf', 'Vom Gespräch zum Livegang'],
+			['integrationen', 'Integrationen', 'onOffice, Outlook, Gmail'],
+			['sicherheit', 'KI und Datenschutz', 'Was mit den Daten passiert'],
+		],
+		karte: { pfad: 'kosten', farbe: 'gelb', titel: 'Bezahlt wird, wenn er fertig ist.', link: 'Kosten' },
+	},
+	{ titel: 'Kosten', pfad: 'kosten' },
+	{
+		titel: 'Unternehmen',
+		links: [
+			['ueber-uns', 'Über uns', 'Wer Ihren Assistenten baut'],
+			['referenzen', 'Referenzen', 'Projekte mit Maklern'],
+		],
+		karte: { pfad: 'fragen', farbe: 'gruen', titel: 'Was Makler vor dem Start wissen wollen', link: 'Fragen' },
+	},
+] as const;

@@ -21,7 +21,55 @@ document.addEventListener('keydown', (e) => {
 		knopf.focus();
 	}
 });
-document.addEventListener('pointerdown', (e) => !nav.contains(e.target as Node) && menue(false));
+document.addEventListener('pointerdown', (e) => {
+	if (nav.contains(e.target as Node)) return;
+	menue(false);
+	zeige(null);
+});
+
+/* Desktop: Gruppen klappen bei Hover, Klick oder Tastatur im Header auf */
+const gruppen = [...nav.querySelectorAll<HTMLButtonElement>('[data-gruppe]')];
+const tafeln = gruppen.map((g) => document.getElementById(g.getAttribute('aria-controls')!)!);
+let perMaus = false, uhr = 0;
+function zeige(g: HTMLButtonElement | null) {
+	clearTimeout(uhr);
+	nav.classList.toggle('tafel-offen', !!g);
+	gruppen.forEach((x, i) => {
+		x.setAttribute('aria-expanded', String(x === g));
+		tafeln[i].inert = x !== g;
+	});
+}
+gruppen.forEach((g) => {
+	g.addEventListener('pointerenter', (e) => {
+		if (e.pointerType !== 'mouse') return;
+		perMaus = true;
+		zeige(g);
+	});
+	// Mit der Maus ist die Gruppe beim Klick schon offen und soll es bleiben
+	// Das Panel steht im DOM hinter der Leiste: Tab führt aus der offenen Gruppe direkt hinein
+	g.addEventListener('keydown', (e) => {
+		if (e.key !== 'Tab' || e.shiftKey || g.getAttribute('aria-expanded') !== 'true') return;
+		e.preventDefault();
+		document.getElementById(g.getAttribute('aria-controls')!)!.querySelector('a')!.focus();
+	});
+	g.addEventListener('click', () => {
+		zeige(!perMaus && g.getAttribute('aria-expanded') === 'true' ? null : g);
+		perMaus = false;
+	});
+});
+nav.querySelectorAll('[data-direkt]').forEach((a) => a.addEventListener('pointerenter', () => zeige(null)));
+nav.addEventListener('pointerenter', () => clearTimeout(uhr));
+nav.addEventListener('pointerleave', (e) => {
+	perMaus = false;
+	if (e.pointerType === 'mouse') uhr = window.setTimeout(() => zeige(null), 220);
+});
+nav.addEventListener('focusout', (e) => e.relatedTarget && !nav.contains(e.relatedTarget as Node) && zeige(null));
+document.addEventListener('keydown', (e) => {
+	const offen = gruppen.find((g) => g.getAttribute('aria-expanded') === 'true');
+	if (e.key !== 'Escape' || !offen) return;
+	if (nav.contains(document.activeElement)) offen.focus();
+	zeige(null);
+});
 
 if (document.documentElement.classList.contains('motion')) {
 	gsap.registerPlugin(ScrollTrigger);
@@ -83,7 +131,10 @@ if (document.documentElement.classList.contains('motion')) {
 			.to(aussen, { strokeDashoffset: 0, duration: 3.4 })
 			.to(innen, { strokeDashoffset: 0, duration: 2.6 }, 1.8)
 			.fromTo(alle('.maske', ablauf), { scale: 0, transformOrigin: '50% 50%' }, { scale: 1, duration: 0.6, ease: 'back.out(1.7)' }, 4.4);
-		alle('[data-schritt]', ablauf).forEach((s) => gsap.fromTo(s, { opacity: 0.35 }, { opacity: 1, duration: 0.4, scrollTrigger: { trigger: s, start: 'top 66%', toggleActions: 'play none none reverse' } }));
+		/* Texte gleiten von rechts neben den Ring, erst die Überschrift, dann der Satz */
+		alle('[data-schritt]', ablauf).forEach((s) =>
+			gsap.fromTo(s.children, { x: () => Math.min(innerWidth * 0.5, 560), opacity: 0 }, { x: 0, opacity: 1, duration: 1.1, ease: 'power4.out', stagger: 0.12, scrollTrigger: { trigger: s, start: 'top 80%', toggleActions: 'play none none reverse' } })
+		);
 	}
 
 	/* Kennzahlen zählen beim Reinscrollen hoch (oder runter, je nach data-von) */

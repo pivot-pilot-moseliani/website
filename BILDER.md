@@ -20,6 +20,9 @@ Stilreferenz mitgeben. Keine Schrift und keine Logos im Bild.
 ### `post`
 > Editorial photograph, square 1:1. Early morning in a real estate office, a person at the left edge opens the blinds, a closed laptop on a tidy light-wood desk at the bottom edge, one green plant at the right edge. The centre is a plain, softly blurred pale green wall (#80D68D) with no details. Fresh, quiet light, 35mm lens, shallow depth of field, realistic, no text, no logos.
 
+### `eigen`
+> Editorial photograph, square 1:1. Two colleagues in a small German real estate office collect ideas together, seen from the side at the left edge of the frame, one of them writing by hand in a notebook at the bottom edge. A few blank paper notes lie on the table at the right edge. The centre is a plain, softly blurred soft coral wall (#FF8A8A) with no details. Friendly daylight, 35mm lens, shallow depth of field, realistic skin and materials, no text, no logos, no screens visible.
+
 ## Team (Hochformat 4:5, 1600 × 2000)
 
 `milo` und `alexander` bitte **echt fotografieren**, nicht generieren. Bei zwei Gründern, die mit Vertrauen

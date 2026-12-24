@@ -2,8 +2,8 @@
 import Bild from './Bild.astro';
 import Demo from './Demo.astro';
 import { loesungen } from '../daten';
-/** Die drei Lösungen als Kartenstapel. Am Desktop wechselt das Bild die Seite: rechts, links, rechts. */
-const farben = { blau: 'var(--color-blau-hell)', gelb: 'var(--color-gelb-hell)', gruen: 'var(--color-gruen-hell)' };
+/** Die Lösungen als Kartenstapel. Am Desktop wechselt das Bild die Seite: rechts, links, rechts, links. */
+const farben = { blau: 'var(--color-blau-hell)', gelb: 'var(--color-gelb-hell)', gruen: 'var(--color-gruen-hell)', rot: 'var(--color-rot-hell)' };
 ---
 
 <div class="space-y-4 px-2 md:px-3" data-stapel>
@@ -15,7 +15,7 @@ const farben = { blau: 'var(--color-blau-hell)', gelb: 'var(--color-gelb-hell)',
 								<h3 class="titel font-bold">{l.titel}</h3>
 								<p class="mt-4 max-w-[40ch] text-lg leading-normal">{l.teaser}</p>
 							</div>
-							<a href={`/${l.slug}/`} class="link mt-6 text-lg">Zum {l.kurz}en</a>
+							<a href={`/${l.slug}/`} class="link mt-6 text-lg">Zum {l.zum}</a>
 						</div>
 						<div class:list={['relative grid min-h-[23rem] place-items-center overflow-hidden rounded-t-2xl p-4 md:p-10 lg:my-3 lg:rounded-xl', i % 2 ? 'lg:order-first lg:ml-3' : 'lg:mr-3']}>
 							<Bild id={l.demo} alt={l.seoTitel} mass="1600 × 1600 px" farbe={`var(--color-${l.farbe})`} class="absolute inset-0" />
