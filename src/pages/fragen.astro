@@ -1,16 +1,19 @@
 ---
 import Unterseite from '../components/Unterseite.astro';
 import Fragen from '../components/Fragen.astro';
-import { fragen, loesungen } from '../daten';
-const gruppen = [['Allgemein', fragen] as const, ...loesungen.map((l) => [l.kurz, l.fragen] as const)];
+import { fragen, nischen, type Frage } from '../daten';
+// Gleich lautende Fragen beider Zielgruppen erscheinen nur einmal
+const gesehen = new Set<string>();
+const neu = (liste: readonly Frage[]) => liste.filter((x) => !gesehen.has(x.f) && gesehen.add(x.f));
+const gruppen = [['Allgemein', neu(fragen)] as const, ...nischen.flatMap((n) => n.liste.map((l) => [`${l.kurz} für ${n.name}`, neu(l.fragen)] as const))];
 ---
 
 <!-- FAQ-Schema steht bewusst auf den Themenseiten, damit dieselben Antworten nicht doppelt ausgezeichnet sind. -->
 <Unterseite
-	titel="Fragen zu KI-Assistenten für Makler"
-	text="Antworten zu KI-Assistenten für Immobilienmakler: Kosten, Datenschutz, Software, Telefon und E-Mail. Kurz und verständlich erklärt."
-	h1={['Fragen zu KI', 'im Maklerbüro']}
-	lead="Kurze Antworten auf das, was Makler vor dem Start wissen wollen. Fehlt etwas? Schreiben Sie uns oder fragen Sie im Erstgespräch."
+	titel="Fragen und Antworten zu KI-Assistenten"
+	text="Antworten zu KI-Assistenten für Immobilienmakler und Sachverständige: Kosten, Datenschutz, Software, Telefon und E-Mail."
+	h1={['Fragen zu KI', 'in Ihrem Büro']}
+	lead="Kurze Antworten auf das, was Kunden vor dem Start wissen wollen. Fehlt etwas? Schreiben Sie uns oder fragen Sie im Erstgespräch."
 	farbe="blau"
 	weiter={[['kosten', 'Was ein KI-Assistent kostet'], ['sicherheit', 'KI und Datenschutz']]}
 >

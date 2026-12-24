@@ -3,7 +3,6 @@ import Unterseite from '../components/Unterseite.astro';
 import Kapitel from '../components/Kapitel.astro';
 ---
 
-{/* Vor dem Livegang: alle <mark>-Stellen durch die echten Zusagen ersetzen. */}
 <Unterseite
 	titel="Betreuung: Wartung für Ihren KI-Assistenten"
 	text="Was nach dem Start Ihres KI-Assistenten passiert: Auswertung im Alltag, Änderungen, Hilfe bei Störungen und freiwillige Wartung durch CoSystems."
@@ -11,7 +10,8 @@ import Kapitel from '../components/Kapitel.astro';
 	lead="Ihr Büro verändert sich, Ihr Assistent zieht mit. Sie entscheiden, ob Sie ihn selbst pflegen oder die Wartung uns überlassen."
 	farbe="rot"
 	fragen={[
-		{ f: 'Muss ich einen Wartungsvertrag abschließen?', a: 'Nein. Die Wartung ist freiwillig. Sie bekommen in jedem Fall alle Zugänge und eine Anleitung und können den Assistenten selbst pflegen.' },
+		{ f: 'Wie schnell bekomme ich Hilfe?', a: 'Sie bekommen innerhalb von 24 Stunden eine Antwort, per Telefon oder E-Mail. Wie lange die Lösung dauert, hängt von der Ursache ab. Das sagen wir Ihnen, sobald wir sie kennen.' },
+		{ f: 'Muss ich einen Wartungsvertrag abschließen?', a: 'Nein. Die Wartung ist freiwillig. Sie bekommen in jedem Fall alle Zugänge und eine Anleitung und können den Assistenten selbst pflegen. Eine gebuchte Wartung können Sie mit einer Frist von 60 Tagen kündigen.' },
 		{ f: 'Was passiert, wenn der Assistent ausfällt?', a: 'Beim Telefon schalten Sie die Rufumleitung ab, dann klingelt es wieder direkt bei Ihnen. Das geht jederzeit und ohne uns. Danach suchen wir die Ursache.' },
 		{ f: 'Kann ich später weitere Aufgaben ergänzen?', a: 'Ja. Kleine Anpassungen wie neue Öffnungszeiten gehören zur Pflege. Für neue Funktionen oder weitere Assistenten nennen wir Ihnen vorab einen festen Preis.' },
 		{ f: 'Brauche ich eigenes IT-Personal?', a: 'Nein. Die Anleitung ist für Menschen ohne technisches Vorwissen geschrieben. Wer sich gar nicht darum kümmern möchte, gibt die Wartung an uns ab.' },
@@ -31,7 +31,7 @@ import Kapitel from '../components/Kapitel.astro';
 			<div><dt>Sie pflegen selbst</dt><dd>Sie ändern Texte, Zeiten und Zuständigkeiten anhand der Anleitung. Dafür fallen bei uns keine laufenden Kosten an.</dd></div>
 			<div><dt>Wir übernehmen die Wartung</dt><dd>Wir überwachen die Abläufe, werten Anfragen aus und setzen Änderungen um. Dafür zahlen Sie eine monatliche Gebühr.</dd></div>
 		</dl>
-		<p>Sie können auch erst selbst anfangen und die Wartung später dazubuchen. Kündigen können Sie sie <mark>Frist eintragen</mark>.</p>
+		<p>Sie können auch erst selbst anfangen und die Wartung später dazubuchen. Die Kündigungsfrist beträgt 60 Tage. Gibt es einen wichtigen Grund, können Sie sofort kündigen.</p>
 	</Kapitel>
 	<Kapitel titel="Was sich im Laufe der Zeit ändert">
 		<p>Ein Assistent ist nur so gut wie sein Wissensstand. Typische Anpassungen sind:</p>
@@ -43,7 +43,7 @@ import Kapitel from '../components/Kapitel.astro';
 		</ul>
 	</Kapitel>
 	<Kapitel titel="Wenn etwas nicht funktioniert">
-		<p>Sie melden sich direkt bei uns, per <mark>Telefon oder E-Mail festlegen</mark>. Sie sprechen mit den Menschen, die Ihren Assistenten gebaut haben. Eine Antwort bekommen Sie <mark>Reaktionszeit eintragen</mark>.</p>
+		<p>Sie melden sich direkt bei uns, per Telefon oder E-Mail. Sie sprechen mit den Menschen, die Ihren Assistenten gebaut haben. Eine Antwort bekommen Sie innerhalb von 24 Stunden.</p>
 		<p>Arbeitet der Assistent nicht so, wie wir es vereinbart haben, bessern wir nach. Das gilt auch ohne Wartung, denn die gesetzliche Gewährleistung haben Sie immer.</p>
 	</Kapitel>
 	<Kapitel titel="Sie bleiben unabhängig">
