@@ -170,9 +170,9 @@ if (document.documentElement.classList.contains('motion')) {
 			gsap.to(k.firstElementChild, { scale: 0.93, ease: 'none', scrollTrigger: { trigger: naechste, start: 'top bottom', end: 'top 20%', scrub: true } });
 	});
 
-	/* Ablauf: Karten gleiten beim Reinscrollen einmal von links ein */
+	/* Ablauf: Karten blenden beim Reinscrollen einmal ein */
 	alle('[data-reihe]').forEach((r) =>
-		gsap.from(alle('[data-karte]', r), { x: (_, k) => -k.offsetLeft - k.offsetWidth - 40, duration: 1.2, ease: 'power4.out', stagger: 0.09, clearProps: 'transform', scrollTrigger: { trigger: r, start: 'top 80%', once: true } })
+		gsap.from(alle('[data-karte]', r), { opacity: 0, duration: 0.9, ease: 'power1.out', stagger: 0.1, clearProps: 'opacity', scrollTrigger: { trigger: r, start: 'top 80%', once: true } })
 	);
 
 	/* Kennzahlen zählen beim Reinscrollen hoch (oder runter, je nach data-von) */
