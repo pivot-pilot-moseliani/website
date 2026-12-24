@@ -44,6 +44,9 @@
 	:focus-visible { outline: 3px solid var(--color-blau); outline-offset: 3px; }
 }
 
+/* Zwei Hero-Versionen zum Vergleichen. Welche gilt, steht in <html data-hero>. */
+html[data-hero='2'] .hero-1, html:not([data-hero='2']) .hero-2 { display: none; }
+
 @layer components {
 	.wrap { @apply mx-auto w-full max-w-[1280px] px-5 md:px-10; }
 	.abschnitt { @apply py-24 md:py-36; }

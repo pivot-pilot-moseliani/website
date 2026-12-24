@@ -2,6 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import Knopf from '../components/Knopf.astro';
 import Bild from '../components/Bild.astro';
+import HeroVideo from '../components/HeroVideo.astro';
 import Beweis from '../components/Beweis.astro';
 import Stapel from '../components/Stapel.astro';
 import Schritte from '../components/Schritte.astro';
@@ -25,7 +26,9 @@ const video = Object.values(videos)[0];
 	text="CoSystems baut KI-Assistenten für Immobilienmakler: Telefon, Rückrufe und E-Mails laufen weiter, während Sie besichtigen. Bezahlt wird erst, wenn alles fertig ist."
 	schema={[faqSchema(fragen)]}
 >
-	<section class="overflow-x-clip pt-28 text-center md:pt-36">
+	<HeroVideo video={video} poster={Object.values(poster)[0]} />
+
+	<section class="hero-1 overflow-x-clip pt-28 text-center md:pt-36">
 		<div class="wrap">
 			<h1 class="h1 held">
 				<span class="block">Sie zeigen die Wohnung.</span>

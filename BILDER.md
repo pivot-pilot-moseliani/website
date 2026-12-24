@@ -57,11 +57,13 @@ generieren, die Seite soll ja etwas belegen.
 
 Dateien in `src/assets/video/` ablegen:
 
-- `hero.mp4`: H.264, ohne Tonspur, 10 bis 20 Sekunden als Schleife, 1920 × 1080, möglichst unter 6 MB
+- `hero.mp4`: H.264, mit Tonspur, 1920 × 1080, möglichst unter 10 MB. Motiv in die Mitte, am Handy werden die Seiten abgeschnitten
 - `hero.jpg`: erstes Bild als Standbild, sorgt für schnelles Laden
 
 Am Handy wird das Video auf 4:5 beschnitten. Das Wichtige gehört also in die Bildmitte. Unten links liegt
 eine kleine Meldung („Anruf angenommen“), dort nichts Wichtiges zeigen.
+
+Das Video läuft in beiden Startansichten. In der ersten stumm als Schleife, in der zweiten einmal durch, mit Knopf für Ton und Wiederholen.
 
 Bis das Video fertig ist, kann ein Standbild als `hero-video` in `src/assets/bilder/` liegen (16:9, 2400 × 1350):
 

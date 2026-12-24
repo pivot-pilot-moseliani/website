@@ -1,0 +1,72 @@
+---
+import Knopf from './Knopf.astro';
+import Bild from './Bild.astro';
+import TonAus from '@phosphor-icons/core/bold/speaker-slash-bold.svg';
+import TonAn from '@phosphor-icons/core/bold/speaker-high-bold.svg';
+import Nochmal from '@phosphor-icons/core/bold/arrow-counter-clockwise-bold.svg';
+import Start from '@phosphor-icons/core/bold/play-bold.svg';
+/** Hero-Version 2: Video füllt den ersten Bildschirm, Text liegt darauf. Umschalter: Fuss.astro */
+interface Props { video?: string; poster?: string }
+const { video, poster } = Astro.props;
+---
+
+<section class="hero-2 kopf" data-hero-2>
+	<div class="buehne relative flex flex-col justify-end overflow-hidden rounded-2xl bg-ink text-paper">
+		{video ? (
+			<video class="absolute inset-0 size-full object-cover" src={video} poster={poster} muted playsinline preload="none" aria-label="Ein Makler im Alltag mit seinem KI-Assistenten"></video>
+		) : <Bild id="hero-video" alt="Referenzvideo eines Kunden" mass="Referenzvideo, 16:9, mit Ton" farbe="var(--color-blau-hell)" class="absolute inset-0" sizes="100vw" />}
+		<div class="dunkel absolute inset-0"></div>
+		<button type="button" data-ton data-stand="stumm" aria-label="Ton einschalten" disabled={!video} class="absolute right-3 top-3 grid size-14 cursor-pointer place-items-center rounded-full bg-paper text-ink transition-transform duration-300 ease-sanft active:scale-[0.94] disabled:cursor-default md:right-6 md:top-6">
+			{([['stumm', TonAus], ['laut', TonAn], ['ende', Nochmal], ['start', Start]] as const).map(([stand, Icon]) => <Icon data-bei={stand} width="24" height="24" fill="currentColor" aria-hidden="true" />)}
+		</button>
+		<div class="relative flex flex-col gap-8 p-5 pb-7 md:p-10 lg:flex-row lg:items-end lg:justify-between">
+			<div>
+				<p class="ein max-w-[46ch] text-lg leading-normal md:text-xl">CoSystems baut KI-Assistenten für Immobilienmakler. Sie nehmen Anrufe an, rufen zurück und sortieren Ihr Postfach.</p>
+				<h1 class="h1 ein mt-4 md:mt-5"><span class="block">Sie zeigen die Wohnung.</span><b class="block">Ihre KI geht ans Telefon.</b></h1>
+			</div>
+			<div class="ein shrink-0"><Knopf hell /></div>
+		</div>
+	</div>
+</section>
+
+<script>
+	const hero = document.querySelector<HTMLElement>('[data-hero-2]');
+	const video = hero?.querySelector('video');
+	if (hero && video && document.documentElement.dataset.hero === '2') {
+		const knopf = hero.querySelector<HTMLButtonElement>('[data-ton]')!;
+		const texte = { stumm: 'Ton einschalten', laut: 'Ton ausschalten', ende: 'Video nochmal abspielen', start: 'Video abspielen' };
+		const zeige = (stand: keyof typeof texte) => {
+			knopf.dataset.stand = stand;
+			knopf.ariaLabel = texte[stand];
+		};
+		const tonstand = () => zeige(video.muted ? 'stumm' : 'laut');
+		// Blockiert der Browser den Start (z. B. Stromsparmodus), wird der Knopf zum Abspielknopf
+		const spiele = () => video.play().then(tonstand, () => video.paused && zeige('start'));
+
+		knopf.addEventListener('click', () => {
+			if (knopf.dataset.stand === 'ende' || knopf.dataset.stand === 'start') return void spiele();
+			video.muted = !video.muted;
+			tonstand();
+		});
+		video.addEventListener('ended', () => zeige('ende'));
+
+		const ruhig = matchMedia('(prefers-reduced-motion: reduce)').matches;
+		if (ruhig) zeige('start');
+		// Außer Sicht pausiert das Video, damit der Ton nicht unter der Seite weiterläuft
+		new IntersectionObserver(([e]) => {
+			if (!e.isIntersecting) video.pause();
+			else if (!video.ended && !(ruhig && video.currentTime === 0)) spiele();
+		}, { threshold: 0.15 }).observe(video);
+	}
+</script>
+
+<style>
+	.buehne { height: calc(100svh - max(0.75rem, env(safe-area-inset-top)) - 5rem); min-height: 34rem; }
+	.dunkel { background: linear-gradient(to top, rgb(30 30 30 / 0.72), rgb(30 30 30 / 0.55) 45%, rgb(30 30 30 / 0.28)); }
+	.h1 { font-size: clamp(2.05rem, 1.1rem + 3.9vw, 4.75rem); line-height: 1.03; letter-spacing: -0.035em; font-weight: 400; }
+	[data-ton] > :global(svg) { grid-area: 1 / 1; opacity: 0; transform: scale(0.5); transition: opacity 0.25s, transform 0.4s var(--ease-sanft); }
+	[data-stand='stumm'] > :global([data-bei='stumm']), [data-stand='laut'] > :global([data-bei='laut']), [data-stand='ende'] > :global([data-bei='ende']), [data-stand='start'] > :global([data-bei='start']) { opacity: 1; transform: none; }
+	:global(.motion) .ein { animation: ein 1s var(--ease-sanft) both; }
+	:global(.motion) .h1.ein { animation-delay: 0.12s; }
+	:global(.motion) div.ein { animation-delay: 0.26s; }
+</style>

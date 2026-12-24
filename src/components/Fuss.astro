@@ -37,10 +37,21 @@ const spalten: { titel: string; links: string[][] }[][] = [
 					))}
 				</div>
 			))}
-			<p class="text-sm text-line sm:col-span-2 lg:col-span-4 xl:col-span-5">© {new Date().getFullYear()} {firma.name}</p>
+			<div class="flex flex-wrap items-center justify-between gap-4 text-sm text-line sm:col-span-2 lg:col-span-4 xl:col-span-5">
+				<p>© {new Date().getFullYear()} {firma.name}</p>
+				{/* Nur zum Vergleichen. Vor dem Livegang samt der nicht gewählten Hero-Version entfernen. */}
+				{Astro.url.pathname === '/' && <button type="button" data-hero-wechsel class="h-11 cursor-pointer rounded-full border border-paper/30 px-5 font-semibold text-paper transition-colors hover:bg-paper/12">Andere Startansicht zeigen</button>}
+			</div>
 		</div>
 	</div>
 </footer>
+
+<script>
+	document.querySelector('[data-hero-wechsel]')?.addEventListener('click', () => {
+		localStorage.setItem('hero', document.documentElement.dataset.hero === '2' ? '1' : '2');
+		location.assign('/'); // lädt neu und beginnt oben, anders als reload()
+	});
+</script>
 
 <style>
 	.ringe { --d: max(120vw, 120vh); }
