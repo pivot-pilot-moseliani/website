@@ -4,8 +4,8 @@ import Zeichen from '@phosphor-icons/core/bold/users-three-bold.svg';
 import Kapitel from '../components/Kapitel.astro';
 import Bild from '../components/Bild.astro';
 const personen = [
-	{ id: 'milo', name: 'Milo Landgraf', rolle: 'Founder', farbe: 'gelb', text: 'Milo ist Ihr Ansprechpartner. Vom ersten Gespräch bis zur Betreuung nach dem Start landen Ihre Fragen bei ihm.' },
-	{ id: 'alexander', name: 'Alexander Moseliani', rolle: 'Co-Founder', farbe: 'blau', text: 'Alexander kümmert sich um die Technik. Er baut Ihre KI-Lösung und verbindet sie mit den Programmen, die Sie schon nutzen.' },
+	{ id: 'milo', name: 'Milo Landgraf', rolle: 'Founder', farbe: 'gelb', text: ['Milo ist Ihr Ansprechpartner. Vom ersten Gespräch bis zur Betreuung nach dem Start landen Ihre Fragen bei ihm.', 'Vor CoSystems hatte Milo eine Agentur für Social-Media-Marketing. Von ihm kam auch die Idee, zusammen ein Unternehmen zu gründen.'] },
+	{ id: 'alexander', name: 'Alexander Moseliani', rolle: 'Co-Founder', farbe: 'blau', text: ['Alexander kümmert sich um die Technik. Er baut Ihre KI-Lösung und verbindet sie mit den Programmen, die Sie schon nutzen.', 'Vor CoSystems hat Alexander Webseiten gestaltet und gebaut. Das technische Wissen für die Assistenten kommt von ihm.'] },
 ];
 /** Wer macht was: Phase (wie auf /ablauf/), Milo, Alexander. Leer = nicht beteiligt */
 const staffel = [
@@ -34,7 +34,9 @@ const staffel = [
 				<div class="px-3 pt-6 md:px-6 md:pt-8">
 					<h2 class="h2"><b>{p.name}</b></h2>
 					<p class="mt-2 text-lg text-muted md:text-xl">{p.rolle}</p>
-					<p class="mt-5 max-w-[42ch] text-lg leading-normal md:text-xl md:leading-normal">{p.text}</p>
+					{p.text.map((t) => <p class="mt-5 max-w-[42ch] text-lg leading-normal md:text-xl md:leading-normal">{t}</p>)}
+					{/* Vor dem Livegang durch einen Satz der Person ersetzen oder entfernen. */}
+					<p class="mt-5 max-w-[42ch] text-lg leading-normal md:text-xl md:leading-normal"><mark class="bg-gelb px-1">Text folgt: Was macht {p.name.split(' ')[0]} an der Arbeit am meisten Spaß?</mark></p>
 				</div>
 			</article>
 		))}
@@ -54,6 +56,10 @@ const staffel = [
 			))}
 		</ol>
 	</section>
+	<Kapitel titel="Wir kennen uns aus der Schule">
+		<p>Milo hatte die Idee, Alexander das technische Wissen. Diese Aufteilung ist bis heute geblieben: Einer hört zu und behält Ihr Büro im Blick, der andere baut.</p>
+		<p>Weil wir uns lange kennen, sind die Wege kurz. Wenn sich in Ihrem Projekt etwas ändert, klären wir das direkt miteinander.</p>
+	</Kapitel>
 	<Kapitel titel="Was das für Sie bedeutet">
 		<p>Bei uns landen Sie in keiner Hotline. Was Sie im ersten Gespräch erzählen, kommt direkt bei der Technik an.</p>
 		<p>Deshalb sagen wir Ihnen auch früh, was sich nicht lohnt.</p>

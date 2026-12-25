@@ -76,7 +76,7 @@ Büro, Blick in die Kamera, Tageslicht, ab Hüfte. Zitat, Name und Unternehmen s
 
 ## Geschichte (ungefähr quadratisch, 1400 × 1400, am Handy oben und unten beschnitten)
 
-`geschichte-1` bis `geschichte-4`: Flächen in den Karten der Zeitlinie, vorgesehen für Motion Designs. Bis dahin Platzhalter.
+`geschichte-1` bis `geschichte-6`: Flächen in den Karten der Zeitlinie, vorgesehen für Motion Designs. Bis dahin Platzhalter.
 
 ## Hero-Video
 

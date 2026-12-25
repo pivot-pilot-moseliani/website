@@ -2,14 +2,16 @@
 import Unterseite from '../components/Unterseite.astro';
 import Zeichen from '@phosphor-icons/core/bold/clock-counter-clockwise-bold.svg';
 import Bild from '../components/Bild.astro';
-import Kapitel from '../components/Kapitel.astro';
 /* `noindex`, der Sitemap-Filter (astro.config.mjs) und der Filter in llms.txt.ts bleiben,
-   bis das Kapitel „Wie wir uns gefunden haben“ von den Gründern geschrieben ist. */
+   bis die offenen Stellen (viertes Feld) von den Gründern beantwortet sind. */
+/** Farbe, Titel, Text, offene Stelle */
 const stationen = [
-	['blau', 'Die Gründung', '2025 gründen Milo Landgraf und Alexander Moseliani CoSystems in Sachsen-Anhalt. Milo übernimmt den Kontakt zu den Kunden, Alexander die Technik.'],
-	['gelb', 'Der Fokus auf Immobilienmakler', 'Wer den ganzen Tag bei Besichtigungen ist, kann nicht gleichzeitig Anfragen beantworten. Dafür bauen wir KI, die Anrufe annimmt, zurückruft und Mails sortiert.'],
-	['gruen', 'Sachverständige kommen dazu', 'Auch wer Immobilien bewertet, ist viel unterwegs und bekommt ständig ähnliche Anfragen. Seitdem bauen wir auch für Sachverständige.'],
-	['rot', 'Heute', 'Aus einzelnen Assistenten werden Lösungen für den ganzen Büroalltag, jede passend zu den Abläufen vor Ort.'],
+	['blau', 'Eine Frage nach der Schule', 'Milo und Alexander kennen sich aus der Schule. Milo hat eine Idee, Alexander das technische Wissen dazu. Eines Tages nach dem Unterricht fragt Milo, ob sie es zusammen angehen. So fängt CoSystems an.'],
+	['gelb', 'Die Gründung', '2025 gründen die beiden CoSystems in Sachsen-Anhalt. Milo bringt Erfahrung aus dem Social-Media-Marketing mit, Alexander aus dem Webdesign. Daraus ergibt sich, wer was macht: Milo spricht mit den Kunden, Alexander baut die Technik.'],
+	['gruen', 'Das erste Projekt', '', 'Text folgt: Was war das erste Projekt, und was haben wir daraus gelernt?'],
+	['rot', 'Der Fokus auf Immobilienmakler', 'Wer den ganzen Tag bei Besichtigungen ist, kann nicht gleichzeitig Anfragen beantworten. Dafür bauen wir KI, die Anrufe annimmt, zurückruft und Mails sortiert.', 'Text folgt: Wie sind wir auf Immobilienmakler gekommen?'],
+	['blau', 'Sachverständige kommen dazu', 'Auch wer Immobilien bewertet, ist viel unterwegs und bekommt ständig ähnliche Anfragen. Seitdem bauen wir auch für Sachverständige, mit eigenen Abläufen für Aufträge, Unterlagen und Ortstermine.'],
+	['gelb', 'Heute', 'Aus einzelnen Assistenten werden Lösungen für den ganzen Büroalltag, jede passend zu den Abläufen vor Ort. Gebaut werden sie weiterhin von denselben zwei Leuten.'],
 ];
 ---
 
@@ -17,27 +19,25 @@ const stationen = [
 	titel="Geschichte"
 	text="Wie CoSystems entstanden ist: 2025 in Sachsen-Anhalt gegründet, erst mit KI für Immobilienmakler, heute auch für Sachverständige."
 	h1={['Klein angefangen.', 'Klar im Fokus.']}
-	lead="Wie aus einer Idee zu zweit ein Unternehmen wurde, das KI für Immobilienmakler und Sachverständige baut."
+	lead="Zwei Schulfreunde, eine Idee und die Technik dazu. Daraus wurde ein Unternehmen, das KI für Immobilienmakler und Sachverständige baut."
 	farbe="blau"
 	icon={Zeichen}
 	weiter={[['team', 'Wer dahintersteht'], ['philosophie', 'Woran wir uns halten']]}
 	noindex
 >
-	<ol>
-		{stationen.map(([farbe, titel, text], i) => (
+	<ol style={`--stufen:${stationen.length - 1}`}>
+		{stationen.map(([farbe, titel, text, offen], i) => (
 			<li style={`--farbe:var(--color-${farbe});--flaeche:var(--color-${farbe}-hell);--stand:${i / (stationen.length - 1)}`} data-auf>
 				<Bild id={`geschichte-${i + 1}`} alt={titel} mass="Motion Design" farbe="var(--bild)" class="flaeche relative" sizes="(min-width: 1024px) 30vw, 92vw" />
 				<div class="linie" aria-hidden="true"></div>
 				<div class="inhalt">
 					<h2 class="text-3xl font-bold leading-[1.08] tracking-[-0.025em] md:text-4xl">{titel}</h2>
-					<p class="mt-3 max-w-[54ch] text-lg leading-normal md:mt-4">{text}</p>
+					{text && <p class="mt-3 max-w-[54ch] text-lg leading-normal md:mt-4">{text}</p>}
+					{offen && <p class="mt-3 max-w-[54ch] text-lg leading-normal md:mt-4"><mark class="bg-gelb px-1">{offen}</mark></p>}
 				</div>
 			</li>
 		))}
 	</ol>
-	<Kapitel titel="Wie wir uns gefunden haben">
-		<p><mark class="bg-gelb px-1">Text folgt von Milo und Alexander: Woher kennen wir uns? Was war der Auslöser, ein Unternehmen zu gründen? Was war das erste Projekt?</mark></p>
-	</Kapitel>
 </Unterseite>
 
 <style>
@@ -58,9 +58,9 @@ const stationen = [
 		.inhalt { align-self: center; padding: 2rem 2.5rem 2rem 1.75rem; }
 		.inhalt p { color: inherit; }
 		.linie { position: absolute; inset: 0; height: auto; margin: 0; }
-		/* Halbe Stufe breit: (100 - 64) / 3 / 2 = 6 % der Reihe, gemessen an der Kartenbreite */
+		/* Halbe Stufe breit, umgerechnet von der Reihe auf die Kartenbreite */
 		li:first-child .linie::before { display: none; }
-		.linie::before { inset-inline: auto 100%; top: -3.5rem; bottom: calc(50% - 0.125rem); width: calc(600% / var(--breite)); height: auto; margin: 0; border: solid var(--color-line); border-width: 0 0 0.25rem 0.25rem; border-bottom-left-radius: 2rem; background: none; }
+		.linie::before { inset-inline: auto 100%; top: -3.5rem; bottom: calc(50% - 0.125rem); width: calc((100 - var(--breite)) / var(--stufen) / 2 / var(--breite) * 100%); height: auto; margin: 0; border: solid var(--color-line); border-width: 0 0 0.25rem 0.25rem; border-bottom-left-radius: 2rem; background: none; }
 		.linie::after { left: -1.25rem; top: calc(50% - 1.25rem); }
 	}
 </style>

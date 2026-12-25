@@ -1,6 +1,7 @@
 ---
 import Unterseite from '../components/Unterseite.astro';
 import Zeichen from '@phosphor-icons/core/bold/buildings-bold.svg';
+import Kapitel from '../components/Kapitel.astro';
 import Telefon from '@phosphor-icons/core/bold/phone-call-bold.svg';
 import Mail from '@phosphor-icons/core/bold/envelope-simple-bold.svg';
 import Ordner from '@phosphor-icons/core/bold/folder-open-bold.svg';
@@ -37,7 +38,7 @@ const bereiche = [
 			))}
 		</ul>
 	</nav>
-	<section class="wrap" aria-labelledby="blick">
+	<section class="wrap mb-24 md:mb-36" aria-labelledby="blick">
 		<h2 id="blick" class="sr-only">CoSystems auf einen Blick</h2>
 		<p class="satz" data-auf>
 			Wir bauen KI, die <span class="pille bg-blau"><Telefon />Anrufe</span>, <span class="pille bg-gelb"><Mail />Mails</span> und <span class="pille bg-gruen"><Ordner />Verwaltung</span> übernimmt.
@@ -49,6 +50,14 @@ const bereiche = [
 			Dahinter stehen <a href="/team/" class="pille bg-surface-alt">Milo Landgraf</a> und <a href="/team/" class="pille bg-surface-alt">Alexander Moseliani</a> aus <span class="pille bg-gelb-hell"><Ort />{firma.ort.split(' ')[0]}</span> in Sachsen-Anhalt.
 		</p>
 	</section>
+	<Kapitel titel="Was wir machen">
+		<p>In vielen Büros gehen Anrufe ins Leere, weil gerade niemand am Platz ist. Mails bleiben liegen, und Unterlagen müssen mehrmals angefragt werden. Wir bauen KI-Assistenten, die genau diese Aufgaben übernehmen.</p>
+		<p>Fertige Pakete von der Stange gibt es bei uns nicht. Wir schauen uns zuerst an, wie Ihr Büro arbeitet, und bauen dann den Assistenten dazu. Er nutzt die Programme, die Sie schon haben.</p>
+	</Kapitel>
+	<Kapitel titel="Wie wir arbeiten">
+		<p>Den Preis kennen Sie vor dem Start. Bezahlt wird, wenn alles gebaut und getestet ist. Die Konten laufen auf Ihren Namen, damit Sie unabhängig bleiben.</p>
+		<p>Nach dem Start entscheiden Sie: Sie pflegen den Assistenten selbst oder überlassen uns die Wartung. In beiden Fällen sprechen Sie mit denselben zwei Leuten wie am ersten Tag.</p>
+	</Kapitel>
 </Unterseite>
 
 <style>
