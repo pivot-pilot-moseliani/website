@@ -38,7 +38,7 @@ const farbe = (i: number) => `var(--color-${schritte[i][2]})`;
 </div>
 
 <style>
-	.zeichen { position: sticky; top: 6.5rem; width: 100%; max-width: 27rem; }
+	.zeichen { position: sticky; top: calc(50svh - 2.75rem); width: 100%; max-width: 27rem; }
 	@media (min-width: 768px) { .zeichen { top: max(6rem, calc(50svh - 13.5rem)); } }
 	.nummer { display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 50%; background: var(--farbe); font-size: 1.25rem; font-weight: 700; line-height: 1; }
 	/* Jede Phase blendet ein, sobald ihr Teil des Logos dran ist. Verschoben werden nur die Kinder, sonst misst ScrollTrigger falsch. */

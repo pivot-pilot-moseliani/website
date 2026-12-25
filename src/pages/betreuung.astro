@@ -1,5 +1,6 @@
 ---
 import Unterseite from '../components/Unterseite.astro';
+import Zeichen from '@phosphor-icons/core/bold/lifebuoy-bold.svg';
 import Kapitel from '../components/Kapitel.astro';
 ---
 
@@ -9,6 +10,7 @@ import Kapitel from '../components/Kapitel.astro';
 	h1={['Betreuung', 'nach dem Start']}
 	lead="Ihr Büro verändert sich, Ihr Assistent zieht mit. Sie entscheiden, ob Sie ihn selbst pflegen oder die Wartung uns überlassen."
 	farbe="rot"
+	icon={Zeichen}
 	fragen={[
 		{ f: 'Wie schnell bekomme ich Hilfe?', a: 'Sie bekommen innerhalb von 24 Stunden eine Antwort, per Telefon oder E-Mail. Wie lange die Lösung dauert, hängt von der Ursache ab. Das sagen wir Ihnen, sobald wir sie kennen.' },
 		{ f: 'Muss ich einen Wartungsvertrag abschließen?', a: 'Nein. Die Wartung ist freiwillig. Sie bekommen in jedem Fall alle Zugänge und eine Anleitung und können den Assistenten selbst pflegen. Eine gebuchte Wartung können Sie mit einer Frist von 60 Tagen kündigen.' },

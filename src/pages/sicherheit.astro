@@ -1,5 +1,6 @@
 ---
 import Unterseite from '../components/Unterseite.astro';
+import Zeichen from '@phosphor-icons/core/bold/shield-check-bold.svg';
 import Kapitel from '../components/Kapitel.astro';
 ---
 
@@ -9,6 +10,7 @@ import Kapitel from '../components/Kapitel.astro';
 	h1={['KI und Datenschutz', 'in Ihrem Büro']}
 	lead="Menschen vertrauen Ihnen Name, Nummer und oft auch Einblick in ihre Finanzen an. Deshalb klären wir den Umgang mit Daten vor dem ersten Anruf."
 	farbe="gruen"
+	icon={Zeichen}
 	fragen={[
 		{ f: 'Wo werden die Gespräche gespeichert?', a: 'Die Transkripte werden in Datenbanken in der EU gespeichert. Welche Dienste an Ihrem Assistenten beteiligt sind, steht in der Anlage zum Vertrag über die Auftragsverarbeitung.' },
 		{ f: 'Müssen Anrufer wissen, dass eine KI spricht?', a: 'Unsere Assistenten sagen es zu Beginn jedes Anrufs, ebenso, dass das Gespräch transkribiert wird. Das ist fester Bestandteil und lässt sich nicht abwählen.' },

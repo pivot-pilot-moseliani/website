@@ -1,14 +1,25 @@
 ---
 import Unterseite from '../components/Unterseite.astro';
+import Zeichen from '@phosphor-icons/core/bold/compass-bold.svg';
+import Hand from '@phosphor-icons/core/bold/hand-heart-bold.svg';
+import Nein from '@phosphor-icons/core/bold/prohibit-bold.svg';
+import Beleg from '@phosphor-icons/core/bold/receipt-bold.svg';
+import Mensch from '@phosphor-icons/core/bold/user-circle-bold.svg';
+import Schluessel from '@phosphor-icons/core/bold/key-bold.svg';
+import Haende from '@phosphor-icons/core/bold/handshake-bold.svg';
 import Kapitel from '../components/Kapitel.astro';
-/** Fläche, Titel, Text, breit am Desktop */
+/** Farbe, Icon, Titel, Text */
 const werte = [
-	['bg-blau', 'Entlasten statt ersetzen', 'Unsere KI nimmt Aufgaben ab, keine Arbeitsplätze. Ihr Team soll mehr Zeit für das haben, wofür Kunden zu Ihnen kommen.', true],
-	['bg-surface-alt', 'Offen sagen, was nicht geht', 'Nicht jede Aufgabe gehört in die Hände einer KI. Das hören Sie von uns, bevor Sie Geld ausgeben.', false],
-	['bg-gelb-hell', 'Ergebnis vor Rechnung', 'Der Preis steht vorher fest. Bezahlt wird, wenn alles gebaut und getestet ist.', false],
-	['bg-gruen-hell', 'Das letzte Wort hat ein Mensch', 'Die KI bereitet vor und erledigt Routine. Beratung, Bewertung und verbindliche Zusagen bleiben bei Ihnen.', true],
-	['bg-rot-hell', 'Sie bleiben unabhängig', 'Die Konten laufen auf Ihren Namen, Sie haben alle Zugänge. Wer nicht weiter mit uns arbeiten möchte, behält trotzdem seine Lösung.', true],
-	['bg-surface-alt', 'Kurze Wege', 'Milo betreut Sie, Alexander baut. Dazwischen sitzt niemand.', false],
+	['blau', Hand, 'Entlasten statt ersetzen', 'Unsere KI nimmt Aufgaben ab, keine Arbeitsplätze. Ihr Team soll mehr Zeit für das haben, wofür Kunden zu Ihnen kommen.'],
+	['rot', Nein, 'Sagen, was nicht geht', 'Nicht jede Aufgabe gehört in die Hände einer KI. Das hören Sie von uns, bevor Sie Geld ausgeben.'],
+	['gelb', Beleg, 'Ergebnis vor Rechnung', 'Der Preis steht vorher fest. Bezahlt wird, wenn alles gebaut und getestet ist.'],
+	['gruen', Mensch, 'Das letzte Wort hat ein Mensch', 'Die KI bereitet vor und erledigt Routine. Beratung, Bewertung und verbindliche Zusagen bleiben bei Ihnen.'],
+	['blau-hell', Schluessel, 'Sie bleiben unabhängig', 'Die Konten laufen auf Ihren Namen, Sie haben alle Zugänge. Wer nicht weiter mit uns arbeiten möchte, behält trotzdem seine Lösung.'],
+	['gelb-hell', Haende, 'Kurze Wege', 'Milo betreut Sie, Alexander baut. Dazwischen sitzt niemand.'],
+] as const;
+const teilung = [
+	['Das macht die KI', 'bg-blau', ['Anrufe annehmen', 'Mails sortieren', 'Unterlagen anfordern', 'Termine bestätigen']],
+	['Das machen Menschen', 'bg-gelb-hell', ['Zuhören', 'Beraten', 'Verhandeln', 'Entscheiden']],
 ] as const;
 ---
 
@@ -18,21 +29,69 @@ const werte = [
 	h1={['Routine für die KI.', 'Zeit für Menschen.']}
 	lead="Wofür wir KI einsetzen, wofür nicht, und worauf Sie sich bei uns verlassen können."
 	farbe="gruen"
+	icon={Zeichen}
 	weiter={[['team', 'Wer dahintersteht'], ['sicherheit', 'So schützen wir Daten']]}
 >
 	<Kapitel titel="Warum es uns gibt">
 		<p>In vielen Büros beantworten gute Leute jeden Tag dieselben Fragen. Ist die Wohnung noch frei? Welche Unterlagen brauchen Sie für das Gutachten? Wann ist jemand erreichbar? Das kostet Stunden, die an anderer Stelle fehlen.</p>
 		<p>Wir finden, dass diese Arbeit eine Maschine machen kann. Damit Menschen das tun, wofür man sie braucht: zuhören, beraten, verhandeln, bewerten.</p>
 	</Kapitel>
-	<section class="mt-20 px-2 md:mt-32 md:px-3" aria-labelledby="werte">
-		<div class="wrap mb-12 md:mb-16"><h2 id="werte" class="h2" data-auf>Woran wir <b>uns halten</b></h2></div>
-		<div class="grid gap-2 md:gap-3 lg:grid-cols-3">
-			{werte.map(([flaeche, titel, text, breit]) => (
-				<div class:list={['flex min-h-64 flex-col justify-between gap-10 rounded-2xl p-6 md:min-h-80 md:p-10', flaeche, breit && 'lg:col-span-2']} data-auf>
-					<h3 class="max-w-[16ch] text-[1.75rem] font-bold leading-[1.08] tracking-[-0.025em] md:text-4xl">{titel}</h3>
-					<p class="max-w-[46ch] text-lg leading-normal">{text}</p>
-				</div>
+	<section class="mt-20 grid gap-2 px-2 md:mt-32 md:grid-cols-2 md:gap-3 md:px-3" aria-label="Aufgaben von KI und Mensch">
+		{teilung.map(([titel, flaeche, liste]) => (
+			<div class:list={['rounded-2xl p-6 pb-8 md:p-10 lg:p-14', flaeche]} data-auf>
+				<h2 class="text-lg font-semibold md:text-xl">{titel}</h2>
+				<ul class="gross mt-16 md:mt-32">{liste.map((x) => <li>{x}</li>)}</ul>
+			</div>
+		))}
+	</section>
+	<section class="pt-24 md:pt-36" aria-labelledby="werte">
+		<div class="wrap mb-10 md:mb-16"><h2 id="werte" class="h2" data-auf>Woran wir <b>uns halten</b></h2></div>
+		<ul class="faecher px-2 md:px-3" data-faecher data-auf>
+			{werte.map(([farbe, Icon, titel, text], i) => (
+				<li class:list={[i === 0 && 'offen']} style={`background:var(--color-${farbe})`}>
+					<Icon width="36" height="36" fill="currentColor" aria-hidden="true" />
+					<div>
+						<h3><button type="button" aria-expanded={i === 0 ? 'true' : 'false'} aria-controls={`wert-${i}`}>{titel}</button></h3>
+						<div id={`wert-${i}`} class="text"><div><p>{text}</p></div></div>
+					</div>
+				</li>
 			))}
-		</div>
+		</ul>
 	</section>
 </Unterseite>
+
+<script>
+	const karten = [...document.querySelectorAll<HTMLElement>('[data-faecher] > li')];
+	const oeffne = (k: HTMLElement) => karten.forEach((x) => {
+		x.classList.toggle('offen', x === k);
+		x.querySelector('button')!.setAttribute('aria-expanded', String(x === k));
+	});
+	karten.forEach((k) => {
+		k.addEventListener('pointerenter', (e) => e.pointerType === 'mouse' && oeffne(k));
+		k.querySelector('button')!.addEventListener('click', () => oeffne(k));
+	});
+</script>
+
+<style>
+	.gross { font-size: clamp(2rem, 1rem + 3.4vw, 4.25rem); font-weight: 700; line-height: 1.12; letter-spacing: -0.035em; }
+	/* Fächer: Eine Karte ist offen, die anderen schmal. Handy: untereinander */
+	.faecher { display: flex; flex-direction: column; gap: 0.5rem; }
+	.faecher > li { position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 1.5rem; overflow: hidden; border-radius: var(--radius-2xl); padding: 1.5rem; }
+	h3 { font-size: 1.5rem; font-weight: 700; line-height: 1.12; letter-spacing: -0.02em; }
+	button { text-align: left; cursor: pointer; }
+	button::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }
+	button:focus-visible { outline: none; }
+	.faecher > li:has(button:focus-visible) { outline: 3px solid var(--color-ink); outline-offset: -5px; }
+	.text { display: grid; grid-template-rows: 0fr; opacity: 0; visibility: hidden; transition: grid-template-rows 0.6s var(--ease-sanft), opacity 0.35s, visibility 0.35s; }
+	.text > div { min-height: 0; overflow: hidden; }
+	.text p { max-width: 24rem; padding-top: 0.75rem; font-size: 1.125rem; line-height: 1.5; }
+	.offen .text { grid-template-rows: 1fr; opacity: 1; visibility: visible; }
+	@media (min-width: 1280px) {
+		.faecher { flex-direction: row; gap: 0.75rem; height: 34rem; }
+		.faecher > li { flex: 1 1 0; min-width: 0; padding: 1.75rem 1.25rem; transition: flex-grow 0.7s var(--ease-sanft); }
+		.faecher > .offen { flex-grow: 2.4; }
+		h3 { max-width: 9ch; font-size: 1.375rem; }
+		.text p { width: 20.5rem; }
+	}
+	@media (prefers-reduced-motion: reduce) { .faecher > li, .text { transition: none; } }
+</style>

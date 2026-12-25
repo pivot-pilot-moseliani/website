@@ -1,5 +1,6 @@
 ---
 import Unterseite from '../components/Unterseite.astro';
+import Zeichen from '@phosphor-icons/core/bold/plugs-connected-bold.svg';
 import Kapitel from '../components/Kapitel.astro';
 ---
 
@@ -9,6 +10,7 @@ import Kapitel from '../components/Kapitel.astro';
 	h1={['Ihre Software bleibt.', 'Die KI kommt dazu.']}
 	lead="Unsere Assistenten arbeiten in den Programmen, die Sie schon nutzen. Ein zusätzliches Portal zum Einloggen brauchen Sie nicht."
 	farbe="blau"
+	icon={Zeichen}
 	fragen={[
 		{ f: 'Lässt sich meine Bewertungssoftware anbinden?', a: 'Das hängt davon ab, ob das Programm eine Schnittstelle oder einen Import anbietet. Wir prüfen es vor dem Angebot. Geht es nicht direkt, kann der Assistent die Daten so aufbereiten, dass Sie sie nur noch übernehmen.' },
 		{ f: 'Funktioniert der KI-Assistent mit onOffice?', a: 'Ja, wenn der Zugriff auf die Schnittstelle in Ihrem Vertrag verfügbar ist. Der Assistent kann dann zum Beispiel Aufgaben für Rückrufe anlegen und Kontakte zuordnen.' },

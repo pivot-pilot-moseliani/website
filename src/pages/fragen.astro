@@ -1,5 +1,6 @@
 ---
 import Unterseite from '../components/Unterseite.astro';
+import Zeichen from '@phosphor-icons/core/bold/question-bold.svg';
 import Fragen from '../components/Fragen.astro';
 import { fragen, nischen, type Frage } from '../daten';
 // Gleich lautende Fragen beider Zielgruppen erscheinen nur einmal
@@ -15,6 +16,7 @@ const gruppen = [['Allgemein', neu(fragen)] as const, ...nischen.flatMap((n) => 
 	h1={['Fragen zu KI', 'in Ihrem Büro']}
 	lead="Kurze Antworten auf das, was Kunden vor dem Start wissen wollen. Fehlt etwas? Schreiben Sie uns oder fragen Sie im Erstgespräch."
 	farbe="blau"
+	icon={Zeichen}
 	weiter={[['kosten', 'Was ein KI-Assistent kostet'], ['sicherheit', 'KI und Datenschutz']]}
 >
 	{gruppen.map(([t, liste]) => (

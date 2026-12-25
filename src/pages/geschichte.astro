@@ -1,5 +1,7 @@
 ---
 import Unterseite from '../components/Unterseite.astro';
+import Zeichen from '@phosphor-icons/core/bold/clock-counter-clockwise-bold.svg';
+import Bild from '../components/Bild.astro';
 import Kapitel from '../components/Kapitel.astro';
 /* `noindex`, der Sitemap-Filter (astro.config.mjs) und der Filter in llms.txt.ts bleiben,
    bis das Kapitel „Wie wir uns gefunden haben“ von den Gründern geschrieben ist. */
@@ -17,33 +19,48 @@ const stationen = [
 	h1={['Klein angefangen.', 'Klar im Fokus.']}
 	lead="Wie aus einer Idee zu zweit ein Unternehmen wurde, das KI für Immobilienmakler und Sachverständige baut."
 	farbe="blau"
+	icon={Zeichen}
 	weiter={[['team', 'Wer dahintersteht'], ['philosophie', 'Woran wir uns halten']]}
 	noindex
 >
-	<ol class="wrap mb-20 md:mb-32">
-		{stationen.map(([farbe, titel, text]) => (
-			<li class="station mx-auto grid max-w-[54rem] grid-cols-[2.5rem_1fr] gap-x-5 md:grid-cols-[4rem_1fr] md:gap-x-10" style={`--farbe:var(--color-${farbe})`}>
-				<span class="kreis" aria-hidden="true"></span>
-				<div class="pb-14 md:pb-24" data-auf>
-					<h2 class="text-3xl font-bold leading-[1.08] tracking-[-0.025em] md:text-5xl">{titel}</h2>
-					<p class="mt-4 max-w-[52ch] text-lg leading-normal text-muted md:mt-6 md:text-xl md:leading-normal">{text}</p>
-				</div>
-			</li>
-		))}
-	</ol>
+	<div class="spur" data-spur>
+		<div class="fenster">
+			<ol>
+				{stationen.map(([farbe, titel, text], i) => (
+					<li style={`--farbe:var(--color-${farbe})`}>
+						<Bild id={`geschichte-${i + 1}`} alt={titel} mass="Motion Design" farbe={`var(--color-${farbe}-hell)`} class="flaeche relative rounded-2xl" sizes="(min-width: 1024px) 56vw, 92vw" />
+						<div class="linie" aria-hidden="true"></div>
+						<div>
+							<h2 class="text-3xl font-bold leading-[1.08] tracking-[-0.025em] md:text-5xl">{titel}</h2>
+							<p class="mt-3 max-w-[54ch] text-lg leading-normal text-muted md:mt-4 md:text-xl md:leading-normal">{text}</p>
+						</div>
+					</li>
+				))}
+			</ol>
+		</div>
+	</div>
 	<Kapitel titel="Wie wir uns gefunden haben">
 		<p><mark class="bg-gelb px-1">Text folgt von Milo und Alexander: Woher kennen wir uns? Was war der Auslöser, ein Unternehmen zu gründen? Was war das erste Projekt?</mark></p>
 	</Kapitel>
 </Unterseite>
 
 <style>
-	.station { position: relative; }
-	/* Ringe aus dem Logo, verbunden durch eine Linie */
-	.kreis { position: relative; width: 2.5rem; aspect-ratio: 1; align-self: start; border: 0.5rem solid var(--farbe); border-radius: 50%; background: var(--color-paper); }
-	.station:not(:last-child)::before { content: ''; position: absolute; left: 1.125rem; top: 2.5rem; bottom: 0; width: 0.25rem; background: var(--color-surface-alt); }
-	.station:last-child > div { padding-bottom: 0; }
-	@media (min-width: 768px) {
-		.kreis { width: 4rem; border-width: 0.75rem; }
-		.station:not(:last-child)::before { left: 1.875rem; top: 4rem; }
+	ol { display: grid; gap: 4rem; padding-inline: 1.25rem; }
+	.spur { margin-bottom: 6rem; }
+	li :global(.flaeche) { aspect-ratio: 16 / 10; }
+	/* Ring aus dem Logo auf der Zeitlinie */
+	.linie { position: relative; height: 2.5rem; margin-block: 1.25rem; }
+	.linie::before { content: ''; position: absolute; left: 0; right: -1.25rem; top: 50%; height: 0.25rem; margin-top: -0.125rem; background: var(--color-line); }
+	li:last-child .linie::before { right: 0; }
+	.linie::after { content: ''; position: absolute; left: 0; top: 0; width: 2.5rem; height: 2.5rem; border: 0.5rem solid var(--farbe); border-radius: 50%; background: var(--color-paper); }
+	@media (min-width: 768px) { ol { padding-inline: 2.5rem; } .linie::before { right: -2.5rem; } }
+	/* Großer Schirm: Die Zeitlinie bleibt stehen und fährt beim Scrollen seitlich durch. Gleiche Bedingung in motion.ts */
+	@media (min-width: 1024px) and (min-height: 640px) {
+		:global(.motion) .fenster { position: sticky; top: 0; display: flex; align-items: center; height: 100svh; padding-top: 5rem; overflow: clip; }
+		:global(.motion) ol { display: flex; width: max-content; gap: 1.5rem; padding-inline: max(2.5rem, calc(50vw - 640px + 2.5rem)); }
+		:global(.motion) li { width: min(58vw, 56rem); }
+		:global(.motion) li :global(.flaeche) { aspect-ratio: auto; height: min(44svh, 30rem); }
+		:global(.motion) .linie::before { right: -1.5rem; }
+		:global(.motion) li:last-child .linie::before { right: 0; }
 	}
 </style>

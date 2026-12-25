@@ -1,5 +1,6 @@
 ---
 import Unterseite from '../components/Unterseite.astro';
+import Zeichen from '@phosphor-icons/core/bold/star-bold.svg';
 import Bild from '../components/Bild.astro';
 /* PLATZHALTER-SEITE: `noindex` und der Sitemap-Filter in astro.config.mjs bleiben,
    bis echte, vom Kunden freigegebene Inhalte drinstehen. */
@@ -16,6 +17,7 @@ const projekte = [
 	h1={['Referenzen', 'aus Maklerbüros']}
 	lead="Welche Aufgaben unsere Assistenten bei Maklern übernehmen und was sich dadurch geändert hat."
 	farbe="rot"
+	icon={Zeichen}
 	weiter={[['loesungen', 'Alle Lösungen im Vergleich'], ['ablauf', 'So läuft ein Projekt ab']]}
 	noindex
 >

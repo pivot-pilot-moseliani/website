@@ -1,5 +1,6 @@
 ---
 import Unterseite from '../components/Unterseite.astro';
+import Zeichen from '@phosphor-icons/core/bold/chat-circle-text-bold.svg';
 import Mail from '@phosphor-icons/core/bold/envelope-simple-bold.svg';
 import Telefon from '@phosphor-icons/core/bold/phone-bold.svg';
 import Ort from '@phosphor-icons/core/bold/map-pin-bold.svg';
@@ -13,6 +14,7 @@ import { firma } from '../daten';
 	h1={['Schreiben, anrufen', 'oder Termin buchen.']}
 	lead="Ihre Nachricht landet direkt bei uns Gründern. Am schnellsten klären wir alles im Erstgespräch, 30 Minuten am Bildschirm."
 	farbe="gelb"
+	icon={Zeichen}
 	weiter={[['fragen', 'Antworten auf häufige Fragen'], ['team', 'Mit wem Sie sprechen']]}
 >
 	<section class="px-2 md:px-3" aria-label="Kontaktwege">

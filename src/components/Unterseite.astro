@@ -12,11 +12,13 @@ interface Props {
 	h1: [string, string];
 	lead: string;
 	farbe: 'blau' | 'gelb' | 'gruen' | 'rot';
+	/** Phosphor-Icon in der Mitte der Ringe */
+	icon: typeof import('@phosphor-icons/core/bold/question-bold.svg').default;
 	fragen?: readonly Frage[];
 	weiter: readonly (readonly [pfad: string, titel: string])[];
 	noindex?: boolean;
 }
-const { titel, text, h1, lead, farbe, fragen, weiter, noindex } = Astro.props;
+const { titel, text, h1, lead, farbe, icon: Icon, fragen, weiter, noindex } = Astro.props;
 const url = new URL(Astro.url.pathname, Astro.site).href;
 ---
 
@@ -31,8 +33,11 @@ const url = new URL(Astro.url.pathname, Astro.site).href;
 >
 	<section class="kopf">
 		<div class="relative overflow-hidden rounded-2xl" style={`background:var(--color-${farbe}-hell)`}>
-			<svg class="kopfringe" viewBox="0 0 100 100" fill="none" aria-hidden="true"><circle cx="50" cy="50" r="47" pathLength="1000" /><circle cx="50" cy="50" r="22" pathLength="1000" /></svg>
-			<div class="wrap relative flex min-h-[56svh] flex-col items-start justify-end pb-10 pt-20 md:min-h-[62svh] md:pb-16">
+			<div class="kopfringe" aria-hidden="true">
+				<svg viewBox="0 0 100 100" fill="none"><circle cx="50" cy="50" r="47" pathLength="1000" /><circle cx="50" cy="50" r="22" pathLength="1000" /></svg>
+				<Icon class="zeichen" fill="currentColor" />
+			</div>
+			<div class="wrap relative flex min-h-[56svh] flex-col items-start justify-end pb-10 pt-44 md:min-h-[62svh] md:pb-16 xl:pt-20">
 				<h1 class="h1"><span class="block">{h1[0]}</span><b class="block">{h1[1]}</b></h1>
 				<p class="mt-6 max-w-[48ch] text-lg leading-normal md:text-xl">{lead}</p>
 				<div class="mt-8"><Knopf /></div>
@@ -52,11 +57,15 @@ const url = new URL(Astro.url.pathname, Astro.site).href;
 </Layout>
 
 <style>
-	.h1 { font-size: clamp(2.3rem, 1.2rem + 4.4vw, 5rem); line-height: 1.03; letter-spacing: -0.035em; font-weight: 400; text-wrap: balance; }
-	.kopfringe { position: absolute; right: -14rem; top: -9rem; width: 34rem; stroke: var(--color-ink); stroke-width: 4.6; opacity: 0.1; }
+	.h1 { max-width: 50rem; font-size: clamp(2.3rem, 1.2rem + 4.4vw, 5rem); line-height: 1.03; letter-spacing: -0.035em; font-weight: 400; text-wrap: balance; }
+	.kopfringe { position: absolute; right: -5rem; top: -5rem; width: 20rem; }
+	.kopfringe > svg:first-child { width: 100%; stroke: var(--color-ink); stroke-width: 4.6; opacity: 0.1; }
+	.kopfringe > :global(.zeichen) { position: absolute; left: 39%; top: 39%; width: 22%; height: 22%; }
+	:global(.motion) .kopfringe > :global(.zeichen) { animation: zeichen 0.9s 0.9s var(--ease-sanft) both; }
+	@keyframes zeichen { from { opacity: 0; transform: scale(0.6); } }
 	.kopfringe circle { transform: rotate(-90deg); transform-origin: center; }
 	:global(.motion) .kopfringe circle { stroke-dasharray: 1010; animation: zeichnen 1.8s var(--ease-sanft) both; }
 	:global(.motion) .kopfringe circle + circle { animation-delay: 0.35s; }
 	@keyframes zeichnen { from { stroke-dashoffset: 1010; } to { stroke-dashoffset: 0; } }
-	@media (min-width: 768px) { .kopfringe { right: -8rem; top: -4rem; width: 52rem; } }
+	@media (min-width: 1280px) { .kopfringe { right: -8rem; top: -4rem; width: 52rem; } }
 </style>

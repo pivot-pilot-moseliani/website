@@ -1,6 +1,12 @@
 ---
 import Unterseite from '../components/Unterseite.astro';
-import Kapitel from '../components/Kapitel.astro';
+import Zeichen from '@phosphor-icons/core/bold/buildings-bold.svg';
+import Telefon from '@phosphor-icons/core/bold/phone-call-bold.svg';
+import Mail from '@phosphor-icons/core/bold/envelope-simple-bold.svg';
+import Ordner from '@phosphor-icons/core/bold/folder-open-bold.svg';
+import Haus from '@phosphor-icons/core/bold/house-line-bold.svg';
+import Lineal from '@phosphor-icons/core/bold/ruler-bold.svg';
+import Ort from '@phosphor-icons/core/bold/map-pin-bold.svg';
 import Pfeil from '@phosphor-icons/core/bold/arrow-right-bold.svg';
 import { firma } from '../daten';
 const bereiche = [
@@ -16,6 +22,7 @@ const bereiche = [
 	h1={['Routine abgeben.', 'Zeit für Kunden haben.']}
 	lead="CoSystems baut KI für Immobilienmakler und Sachverständige. Dahinter stehen zwei Gründer, mit denen Sie direkt sprechen."
 	farbe="rot"
+	icon={Zeichen}
 	weiter={[['loesungen', 'Was wir bauen'], ['kontakt', 'So erreichen Sie uns']]}
 >
 	<nav class="mb-20 px-2 md:mb-32 md:px-3" aria-label="Mehr über CoSystems">
@@ -30,12 +37,26 @@ const bereiche = [
 			))}
 		</ul>
 	</nav>
-	<Kapitel titel="CoSystems auf einen Blick">
-		<dl>
-			<div><dt>Was wir machen</dt><dd>KI, die Routinearbeit am Telefon, im Postfach und in der Verwaltung übernimmt.</dd></div>
-			<div><dt>Für wen</dt><dd>Immobilienmakler und Sachverständige für Immobilienbewertung in Deutschland.</dd></div>
-			<div><dt>Wer dahintersteht</dt><dd>Die Gründer Milo Landgraf und Alexander Moseliani.</dd></div>
-			<div><dt>Wo wir sitzen</dt><dd>{firma.plz} {firma.ort}, Sachsen-Anhalt.</dd></div>
-		</dl>
-	</Kapitel>
+	<section class="wrap" aria-labelledby="blick">
+		<h2 id="blick" class="sr-only">CoSystems auf einen Blick</h2>
+		<p class="satz" data-auf>
+			Wir bauen KI, die <span class="pille bg-blau"><Telefon />Anrufe</span>, <span class="pille bg-gelb"><Mail />Mails</span> und <span class="pille bg-gruen"><Ordner />Verwaltung</span> übernimmt.
+		</p>
+		<p class="satz" data-auf>
+			Für <span class="pille bg-rot-hell"><Haus />Immobilienmakler</span> und <span class="pille bg-blau-hell"><Lineal />Sachverständige</span> in ganz Deutschland.
+		</p>
+		<p class="satz" data-auf>
+			Dahinter stehen <a href="/team/" class="pille bg-surface-alt">Milo Landgraf</a> und <a href="/team/" class="pille bg-surface-alt">Alexander Moseliani</a> aus <span class="pille bg-gelb-hell"><Ort />{firma.ort.split(' ')[0]}</span> in Sachsen-Anhalt.
+		</p>
+	</section>
 </Unterseite>
+
+<style>
+	.satz { font-size: clamp(1.75rem, 1rem + 3.2vw, 4rem); font-weight: 500; line-height: 1.42; letter-spacing: -0.03em; }
+	.satz + .satz { margin-top: 0.9em; }
+	/* Hervorgehobenes Wort mit Icon, bricht nie um */
+	.pille { display: inline-flex; align-items: center; gap: 0.3em; border-radius: 9em; padding: 0.02em 0.45em 0.06em; font-weight: 700; line-height: 1.2; white-space: nowrap; }
+	.pille :global(svg) { width: 0.72em; height: 0.72em; fill: currentColor; }
+	a.pille { transition: background 0.3s; }
+	a.pille:hover { background: var(--color-line); }
+</style>
