@@ -1,0 +1,38 @@
+---
+import Unterseite from '../components/Unterseite.astro';
+import Kapitel from '../components/Kapitel.astro';
+/** Fläche, Titel, Text, breit am Desktop */
+const werte = [
+	['bg-blau', 'Entlasten statt ersetzen', 'Unsere KI nimmt Aufgaben ab, keine Arbeitsplätze. Ihr Team soll mehr Zeit für das haben, wofür Kunden zu Ihnen kommen.', true],
+	['bg-surface-alt', 'Offen sagen, was nicht geht', 'Nicht jede Aufgabe gehört in die Hände einer KI. Das hören Sie von uns, bevor Sie Geld ausgeben.', false],
+	['bg-gelb-hell', 'Ergebnis vor Rechnung', 'Der Preis steht vorher fest. Bezahlt wird, wenn alles gebaut und getestet ist.', false],
+	['bg-gruen-hell', 'Das letzte Wort hat ein Mensch', 'Die KI bereitet vor und erledigt Routine. Beratung, Bewertung und verbindliche Zusagen bleiben bei Ihnen.', true],
+	['bg-rot-hell', 'Sie bleiben unabhängig', 'Die Konten laufen auf Ihren Namen, Sie haben alle Zugänge. Wer nicht weiter mit uns arbeiten möchte, behält trotzdem seine Lösung.', true],
+	['bg-surface-alt', 'Kurze Wege', 'Milo betreut Sie, Alexander baut. Dazwischen sitzt niemand.', false],
+] as const;
+---
+
+<Unterseite
+	titel="Philosophie: Wofür wir KI einsetzen und wofür nicht"
+	text="CoSystems setzt KI für Routine ein, nicht als Ersatz für Menschen. Unsere sechs Grundsätze: von festen Preisen bis zu Zugängen, die Ihnen gehören."
+	h1={['Routine für die KI.', 'Zeit für Menschen.']}
+	lead="Wofür wir KI einsetzen, wofür nicht, und worauf Sie sich bei uns verlassen können."
+	farbe="gruen"
+	weiter={[['team', 'Wer dahintersteht'], ['sicherheit', 'So schützen wir Daten']]}
+>
+	<Kapitel titel="Warum es uns gibt">
+		<p>In vielen Büros beantworten gute Leute jeden Tag dieselben Fragen. Ist die Wohnung noch frei? Welche Unterlagen brauchen Sie für das Gutachten? Wann ist jemand erreichbar? Das kostet Stunden, die an anderer Stelle fehlen.</p>
+		<p>Wir finden, dass diese Arbeit eine Maschine machen kann. Damit Menschen das tun, wofür man sie braucht: zuhören, beraten, verhandeln, bewerten.</p>
+	</Kapitel>
+	<section class="mt-20 px-2 md:mt-32 md:px-3" aria-labelledby="werte">
+		<div class="wrap mb-12 md:mb-16"><h2 id="werte" class="h2" data-auf>Woran wir <b>uns halten</b></h2></div>
+		<div class="grid gap-2 md:gap-3 lg:grid-cols-3">
+			{werte.map(([flaeche, titel, text, breit]) => (
+				<div class:list={['flex min-h-64 flex-col justify-between gap-10 rounded-2xl p-6 md:min-h-80 md:p-10', flaeche, breit && 'lg:col-span-2']} data-auf>
+					<h3 class="max-w-[16ch] text-[1.75rem] font-bold leading-[1.08] tracking-[-0.025em] md:text-4xl">{titel}</h3>
+					<p class="max-w-[46ch] text-lg leading-normal">{text}</p>
+				</div>
+			))}
+		</div>
+	</section>
+</Unterseite>

@@ -6,7 +6,7 @@ import Winkel from '@phosphor-icons/core/bold/caret-down-bold.svg';
 import { menue } from '../daten';
 const hier = Astro.url.pathname;
 const aktuell = (pfad: string) => (hier === `/${pfad}/` ? 'page' : undefined);
-const punkt = 'flex items-center gap-1.5 rounded-full px-4 py-2 text-[0.9375rem] transition-colors hover:bg-paper/12';
+const punkt = 'flex items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-2 text-[0.9375rem] xl:px-4 transition-colors';
 ---
 
 <header data-nav class="fixed inset-x-0 top-[max(0.75rem,env(safe-area-inset-top))] z-50 mx-auto w-fit max-w-[calc(100vw-1.5rem)]">
@@ -16,14 +16,14 @@ const punkt = 'flex items-center gap-1.5 rounded-full px-4 py-2 text-[0.9375rem]
 				<Logo class="size-7 shrink-0 sm:size-8" auge="var(--color-ink)" />
 				<span class="marke text-base sm:text-lg font-semibold tracking-tight"><span><span class="pl-2 sm:pl-2.5">CoSystems</span></span></span>
 			</a>
-			<ul class="mx-4 hidden items-center lg:flex">
+			<ul class="mx-2 hidden xl:mx-4 items-center lg:flex">
 				{menue.map((m, i) => (
 					<li>
 						{'spalten' in m ? (
-							<button type="button" data-gruppe aria-expanded="false" aria-controls={`tafel-${i}`} class:list={[punkt, 'cursor-pointer aria-expanded:bg-paper/12', [...m.spalten.flatMap((s) => s.links.map(([p]) => p)), m.karte.pfad].some(aktuell) && !aktuell('kosten') && 'bg-paper/12']}>
+							<button type="button" data-gruppe aria-expanded="false" aria-controls={`tafel-${i}`} class:list={[punkt, 'cursor-pointer hover:bg-paper/12 aria-expanded:bg-paper/12', [...m.spalten.flatMap((s) => s.links.map(([p]) => p)), m.karte.pfad].some(aktuell) && !aktuell('kosten') && !aktuell('fragen') && 'bg-paper/12']}>
 								{m.titel}<Winkel width="11" height="11" fill="currentColor" aria-hidden="true" class="winkel" />
 							</button>
-						) : <a data-direkt href={`/${m.pfad}/`} aria-current={aktuell(m.pfad)} class:list={[punkt, 'aria-[current]:bg-paper/12']}>{m.titel}</a>}
+						) : <a data-direkt href={`/${m.pfad}/`} aria-current={aktuell(m.pfad)} class:list={[punkt, 'grau' in m ? 'ml-2 bg-paper/20 hover:bg-paper/30 aria-[current]:bg-paper/30' : 'hover:bg-paper/12 aria-[current]:bg-paper/12']}>{m.titel}</a>}
 					</li>
 				))}
 			</ul>
@@ -69,6 +69,7 @@ const punkt = 'flex items-center gap-1.5 rounded-full px-4 py-2 text-[0.9375rem]
 							</ul>
 						</div>
 					))}
+					{menue.map((m) => 'grau' in m && <a href={`/${m.pfad}/`} aria-current={aktuell(m.pfad)} class="flex h-12 items-center justify-center rounded-full bg-paper/20 text-lg font-semibold">{m.titel}</a>)}
 				</div>
 			</div>
 		</div>

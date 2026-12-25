@@ -1,0 +1,49 @@
+---
+import Unterseite from '../components/Unterseite.astro';
+import Kapitel from '../components/Kapitel.astro';
+/* `noindex`, der Sitemap-Filter (astro.config.mjs) und der Filter in llms.txt.ts bleiben,
+   bis das Kapitel „Wie wir uns gefunden haben“ von den Gründern geschrieben ist. */
+const stationen = [
+	['blau', 'Die Gründung', '2025 gründen Milo Landgraf und Alexander Moseliani CoSystems in Sachsen-Anhalt. Milo übernimmt den Kontakt zu den Kunden, Alexander die Technik.'],
+	['gelb', 'Der Fokus auf Immobilienmakler', 'Wer den ganzen Tag bei Besichtigungen ist, kann nicht gleichzeitig Anfragen beantworten. Dafür bauen wir KI, die Anrufe annimmt, zurückruft und Mails sortiert.'],
+	['gruen', 'Sachverständige kommen dazu', 'Auch wer Immobilien bewertet, ist viel unterwegs und bekommt ständig ähnliche Anfragen. Seitdem bauen wir auch für Sachverständige.'],
+	['rot', 'Heute', 'Aus einzelnen Assistenten werden Lösungen für den ganzen Büroalltag, jede passend zu den Abläufen vor Ort.'],
+];
+---
+
+<Unterseite
+	titel="Geschichte"
+	text="Wie CoSystems entstanden ist: 2025 in Sachsen-Anhalt gegründet, erst mit KI für Immobilienmakler, heute auch für Sachverständige."
+	h1={['Klein angefangen.', 'Klar im Fokus.']}
+	lead="Wie aus einer Idee zu zweit ein Unternehmen wurde, das KI für Immobilienmakler und Sachverständige baut."
+	farbe="blau"
+	weiter={[['team', 'Wer dahintersteht'], ['philosophie', 'Woran wir uns halten']]}
+	noindex
+>
+	<ol class="wrap mb-20 md:mb-32">
+		{stationen.map(([farbe, titel, text]) => (
+			<li class="station mx-auto grid max-w-[54rem] grid-cols-[2.5rem_1fr] gap-x-5 md:grid-cols-[4rem_1fr] md:gap-x-10" style={`--farbe:var(--color-${farbe})`}>
+				<span class="kreis" aria-hidden="true"></span>
+				<div class="pb-14 md:pb-24" data-auf>
+					<h2 class="text-3xl font-bold leading-[1.08] tracking-[-0.025em] md:text-5xl">{titel}</h2>
+					<p class="mt-4 max-w-[52ch] text-lg leading-normal text-muted md:mt-6 md:text-xl md:leading-normal">{text}</p>
+				</div>
+			</li>
+		))}
+	</ol>
+	<Kapitel titel="Wie wir uns gefunden haben">
+		<p><mark class="bg-gelb px-1">Text folgt von Milo und Alexander: Woher kennen wir uns? Was war der Auslöser, ein Unternehmen zu gründen? Was war das erste Projekt?</mark></p>
+	</Kapitel>
+</Unterseite>
+
+<style>
+	.station { position: relative; }
+	/* Ringe aus dem Logo, verbunden durch eine Linie */
+	.kreis { position: relative; width: 2.5rem; aspect-ratio: 1; align-self: start; border: 0.5rem solid var(--farbe); border-radius: 50%; background: var(--color-paper); }
+	.station:not(:last-child)::before { content: ''; position: absolute; left: 1.125rem; top: 2.5rem; bottom: 0; width: 0.25rem; background: var(--color-surface-alt); }
+	.station:last-child > div { padding-bottom: 0; }
+	@media (min-width: 768px) {
+		.kreis { width: 4rem; border-width: 0.75rem; }
+		.station:not(:last-child)::before { left: 1.875rem; top: 4rem; }
+	}
+</style>

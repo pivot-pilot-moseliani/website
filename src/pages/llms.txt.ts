@@ -7,7 +7,7 @@ export const GET: APIRoute = ({ site }) => {
 		`> ${firma.kurz}`,
 		...nischen.flatMap((n) => [`## Lösungen für ${n.name}`, ...n.liste.map((l) => `- [${l.seoTitel}](${new URL(`${l.slug}/`, site)}): ${l.was}`)]),
 		'## Seiten',
-		...seiten.filter(([h]) => h !== 'referenzen').map(([h, t, x]) => `- [${t}](${new URL(`${h}/`, site)}): ${x}`),
+		...seiten.filter(([h]) => !['referenzen', 'geschichte'].includes(h)).map(([h, t, x]) => `- [${t}](${new URL(`${h}/`, site)}): ${x}`),
 		'## Häufige Fragen',
 		...fragen.map((x) => `### ${x.f}\n${x.a}`),
 		'## Kontakt',

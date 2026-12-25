@@ -1,31 +1,41 @@
 ---
 import Unterseite from '../components/Unterseite.astro';
 import Kapitel from '../components/Kapitel.astro';
-import Team from '../components/Team.astro';
+import Pfeil from '@phosphor-icons/core/bold/arrow-right-bold.svg';
+import { firma } from '../daten';
+const bereiche = [
+	['team', 'Team', 'Milo Landgraf ist Ihr Ansprechpartner, Alexander Moseliani baut Ihre KI.', 'gelb-hell'],
+	['geschichte', 'Geschichte', 'Wie CoSystems entstanden ist und warum wir für die Immobilienbranche bauen.', 'blau-hell'],
+	['philosophie', 'Philosophie', 'Wofür wir KI einsetzen, wofür nicht, und woran wir uns halten.', 'gruen-hell'],
+];
 ---
 
 <Unterseite
-	titel="Über uns: Milo Landgraf und Alexander Moseliani"
-	text="CoSystems sind Milo Landgraf und Alexander Moseliani. Wir bauen KI-Assistenten, die Maklern und Sachverständigen Routinearbeit abnehmen, ohne Mitarbeiter zu ersetzen."
+	titel="Über uns: KI für Makler und Sachverständige"
+	text="CoSystems baut KI für Immobilienmakler und Sachverständige in Deutschland. Lernen Sie das Team, die Geschichte und die Philosophie dahinter kennen."
 	h1={['Routine abgeben.', 'Zeit für Kunden haben.']}
-	lead="CoSystems baut KI-Assistenten für Immobilienmakler und Sachverständige. Dahinter stehen zwei Gründer, mit denen Sie direkt sprechen."
-	farbe="gelb"
-	weiter={[['ablauf', 'So läuft ein Projekt ab'], ['loesungen', 'Was wir bauen']]}
+	lead="CoSystems baut KI für Immobilienmakler und Sachverständige. Dahinter stehen zwei Gründer, mit denen Sie direkt sprechen."
+	farbe="rot"
+	weiter={[['loesungen', 'Was wir bauen'], ['kontakt', 'So erreichen Sie uns']]}
 >
-	<section class="wrap mb-20 md:mb-32" aria-labelledby="team">
-		<h2 id="team" class="h2 mb-12 md:mb-16" data-auf>Zwei Gründer, <b>kein Callcenter</b></h2>
-		<Team />
-	</section>
-	<Kapitel titel="Warum es uns gibt">
-		<p>In vielen Büros beantworten gute Leute jeden Tag dieselben Fragen. Ist die Wohnung noch frei? Welche Unterlagen brauchen Sie für das Gutachten? Wann ist jemand erreichbar? Das kostet Stunden, die an anderer Stelle fehlen.</p>
-		<p>Wir finden, dass diese Arbeit eine Maschine machen kann. Damit Menschen das tun, wofür man sie braucht: zuhören, beraten, verhandeln, bewerten.</p>
-	</Kapitel>
-	<Kapitel titel="Woran wir uns halten">
+	<nav class="mb-20 px-2 md:mb-32 md:px-3" aria-label="Mehr über CoSystems">
+		<ul class="grid gap-2 md:gap-3 lg:grid-cols-3">
+			{bereiche.map(([pfad, titel, text, farbe]) => (
+				<li data-auf>
+					<a href={`/${pfad}/`} class="group flex h-full min-h-72 flex-col justify-between gap-10 rounded-2xl p-6 md:min-h-96 md:p-10" style={`background:var(--color-${farbe})`}>
+						<span class="flex items-center justify-between gap-4"><b class="text-4xl font-bold leading-none tracking-[-0.03em] md:text-5xl">{titel}</b><Pfeil width="28" height="28" fill="currentColor" aria-hidden="true" class="shrink-0 transition-transform duration-500 ease-sanft group-hover:translate-x-2" /></span>
+						<span class="max-w-[34ch] text-lg leading-normal md:text-xl md:leading-normal">{text}</span>
+					</a>
+				</li>
+			))}
+		</ul>
+	</nav>
+	<Kapitel titel="CoSystems auf einen Blick">
 		<dl>
-			<div><dt>Entlasten statt ersetzen</dt><dd>Unsere Assistenten nehmen Aufgaben ab, keine Arbeitsplätze.</dd></div>
-			<div><dt>Offen sagen, was nicht geht</dt><dd>Nicht jede Aufgabe gehört in die Hände einer KI. Das hören Sie von uns, bevor Sie Geld ausgeben.</dd></div>
-			<div><dt>Ergebnis vor Rechnung</dt><dd>Bezahlt wird, wenn der Assistent fertig ist.</dd></div>
-			<div><dt>Kurze Wege</dt><dd>Milo betreut Sie, Alexander baut. Dazwischen sitzt niemand.</dd></div>
+			<div><dt>Was wir machen</dt><dd>KI, die Routinearbeit am Telefon, im Postfach und in der Verwaltung übernimmt.</dd></div>
+			<div><dt>Für wen</dt><dd>Immobilienmakler und Sachverständige für Immobilienbewertung in Deutschland.</dd></div>
+			<div><dt>Wer dahintersteht</dt><dd>Die Gründer Milo Landgraf und Alexander Moseliani.</dd></div>
+			<div><dt>Wo wir sitzen</dt><dd>{firma.plz} {firma.ort}, Sachsen-Anhalt.</dd></div>
 		</dl>
 	</Kapitel>
 </Unterseite>

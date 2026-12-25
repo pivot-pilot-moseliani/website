@@ -169,7 +169,10 @@ export const seiten = [
 	['kosten', 'Kosten', 'Woraus sich der Preis zusammensetzt und wann bezahlt wird'],
 	['integrationen', 'Integrationen', 'Anbindung an onOffice, Outlook, Gmail und weitere Software'],
 	['sicherheit', 'KI und Datenschutz', 'Auftragsverarbeitung, Speicherort, KI-Hinweis im Gespräch'],
-	['ueber-uns', 'Über uns', 'Wer hinter CoSystems steht'],
+	['ueber-uns', 'Über uns', 'CoSystems auf einen Blick'],
+	['team', 'Team', 'Milo Landgraf und Alexander Moseliani, die Gründer von CoSystems'],
+	['geschichte', 'Geschichte', 'Wie CoSystems entstanden ist'],
+	['philosophie', 'Philosophie', 'Wofür wir KI einsetzen, wofür nicht, und sechs Grundsätze'],
 	['referenzen', 'Referenzen', 'Projekte mit Maklern'],
 	['kontakt', 'Kontakt', 'E-Mail, Telefon und Anschrift'],
 	['fragen', 'Fragen', 'Antworten auf alle häufigen Fragen'],
@@ -240,11 +243,16 @@ export const menue = [
 	{
 		titel: 'Unternehmen',
 		spalten: [{ titel: '', links: [
-			['ueber-uns', 'Über uns', 'Wer Ihren Assistenten baut'],
+			['ueber-uns', 'Über uns', 'CoSystems auf einen Blick'],
+			['team', 'Team', 'Mit wem Sie sprechen'],
+			['geschichte', 'Geschichte', 'Woher wir kommen'],
+			['philosophie', 'Philosophie', 'Woran wir uns halten'],
 			// Wieder aufnehmen, sobald die erste echte Fallstudie steht:
 			// ['referenzen', 'Referenzen', 'Projekte mit Maklern'],
-			['kontakt', 'Kontakt', 'E-Mail, Telefon, Anschrift'],
 		] }],
-		karte: { pfad: 'fragen', farbe: 'gruen', titel: 'Was Sie vor dem Start wissen sollten', link: 'Fragen' },
+		karte: { pfad: 'fragen', farbe: 'gruen', titel: 'Was Sie vor dem Start wissen sollten', link: 'FAQ' },
 	},
+	{ titel: 'FAQ', pfad: 'fragen' },
+	/** `grau`: im Header als graue Pille hervorgehoben, am Handy als Knopf unter den Gruppen */
+	{ titel: 'Kontakt', pfad: 'kontakt', grau: true },
 ] as const;

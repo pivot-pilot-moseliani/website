@@ -1,0 +1,46 @@
+---
+import Unterseite from '../components/Unterseite.astro';
+import Kapitel from '../components/Kapitel.astro';
+import Bild from '../components/Bild.astro';
+const personen = [
+	{
+		id: 'milo', name: 'Milo Landgraf', rolle: 'Founder', farbe: 'gelb',
+		text: 'Milo ist Ihr Ansprechpartner. Vom ersten Gespräch bis zur Betreuung nach dem Start landen Ihre Fragen bei ihm.',
+		aufgaben: ['Erstgespräch und Bedarfsanalyse', 'Angebot, Verträge und Absprachen', 'Kontakt während und nach dem Projekt'],
+	},
+	{
+		id: 'alexander', name: 'Alexander Moseliani', rolle: 'Co-Founder', farbe: 'blau',
+		text: 'Alexander kümmert sich um die Technik. Er baut Ihre KI-Lösung und verbindet sie mit den Programmen, die Sie schon nutzen.',
+		aufgaben: ['Entwurf und Bau der KI-Lösung', 'Anbindung an CRM, E-Mail und Telefon', 'Tests, Übergabe und spätere Anpassungen'],
+	},
+];
+---
+
+<Unterseite
+	titel="Team: Milo Landgraf und Alexander Moseliani"
+	text="Hinter CoSystems stehen Milo Landgraf und Alexander Moseliani. Einer ist Ihr Ansprechpartner, der andere baut Ihre KI. Dazwischen sitzt niemand."
+	h1={['Zwei Gründer,', 'kein Callcenter.']}
+	lead="Sie sprechen direkt mit den Menschen, die Ihre KI planen und bauen."
+	farbe="gelb"
+	weiter={[['philosophie', 'Woran wir uns halten'], ['ablauf', 'So läuft ein Projekt ab']]}
+>
+	<div class="wrap mb-20 space-y-16 md:mb-32 md:space-y-28">
+		{personen.map((p, i) => (
+			<article class="grid items-center gap-8 md:grid-cols-2 md:gap-12 lg:gap-20">
+				<div data-auf class:list={[i % 2 && 'md:order-last']}><Bild id={p.id} alt={`${p.name}, ${p.rolle} von CoSystems`} mass="4:5" farbe={`var(--color-${p.farbe}-hell)`} class="relative aspect-[4/5] rounded-2xl" sizes="(min-width: 768px) 48vw, 92vw" /></div>
+				<div data-auf>
+					<h2 class="h2"><b>{p.name}</b></h2>
+					<p class="mt-2 text-lg text-muted md:text-xl">{p.rolle}</p>
+					<p class="mt-6 max-w-[42ch] text-lg leading-normal md:text-xl md:leading-normal">{p.text}</p>
+					<ul class="mt-8 flex flex-col items-start gap-2">
+						{p.aufgaben.map((a) => <li class="rounded-xl bg-surface-alt px-4 py-2.5 text-lg leading-snug">{a}</li>)}
+					</ul>
+				</div>
+			</article>
+		))}
+	</div>
+	<Kapitel titel="Was das für Sie bedeutet">
+		<p>Bei uns landen Sie in keiner Hotline. Was Sie im ersten Gespräch erzählen, kommt direkt bei der Technik an.</p>
+		<p>Deshalb sagen wir Ihnen auch früh, was sich nicht lohnt.</p>
+	</Kapitel>
+</Unterseite>
