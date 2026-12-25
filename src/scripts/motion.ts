@@ -116,9 +116,8 @@ if (document.documentElement.classList.contains('motion')) {
 	});
 
 	/* Kartenstapel: die liegende Karte tritt zurück, wenn die nächste kommt */
-	const stapel = alle('[data-stapel] > *');
-	stapel.forEach((k, i) => {
-		const naechste = stapel[i + 1];
+	alle('[data-stapel] > *').forEach((k) => {
+		const naechste = k.nextElementSibling;
 		if (naechste && getComputedStyle(k).position === 'sticky')
 			gsap.to(k.firstElementChild, { scale: 0.93, ease: 'none', scrollTrigger: { trigger: naechste, start: 'top bottom', end: 'top 20%', scrub: true } });
 	});

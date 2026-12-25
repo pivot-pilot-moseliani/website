@@ -5,8 +5,11 @@ import { loesungen } from '../daten';
 import { loesungenSv } from '../sachverstaendige';
 /** Die Lösungen als Kartenstapel. Am Desktop wechselt das Bild die Seite: rechts, links, rechts, links. */
 /** `beide` (Startseite): Texte für Makler und Sachverständige, je ein Link pro Zielgruppe, Beispiele abwechselnd. */
-interface Props { beide?: boolean }
-const { beide = false } = Astro.props;
+/** `sv`: Lösungen für Sachverständige statt für Makler */
+interface Props { beide?: boolean; sv?: boolean }
+const { beide = false, sv = false } = Astro.props;
+const liste = sv ? loesungenSv : loesungen;
+const fuerSv = (i: number) => sv || (beide && i % 2 === 1);
 const teaserBeide = {
 	anruf: 'Nimmt jeden Anruf in zwei bis drei Sekunden an und klärt das Anliegen, ob Wohnung, Besichtigung oder Gutachten. Alles Wichtige steht danach in Ihrem System.',
 	rueckruf: 'Meldet sich sofort bei neuen Anfragen, erinnert an Besichtigungen und Ortstermine und fragt nach, wenn noch etwas fehlt.',
@@ -17,7 +20,7 @@ const farben = { blau: 'var(--color-blau-hell)', gelb: 'var(--color-gelb-hell)',
 ---
 
 <div class="space-y-4 px-2 md:px-3" data-stapel>
-			{loesungen.map((l, i) => (
+			{liste.map((l, i) => (
 				<div class="stapelkarte">
 					<article class="grid origin-top overflow-hidden rounded-2xl lg:min-h-[74svh] lg:grid-cols-2" style={`background:${farben[l.farbe]}`}>
 						<div class="flex flex-col items-start p-6 pb-7 md:p-12 lg:justify-between">
@@ -33,8 +36,8 @@ const farben = { blau: 'var(--color-blau-hell)', gelb: 'var(--color-gelb-hell)',
 							) : <a href={`/${l.slug}/`} class="link mt-6 text-lg">Zum {l.zum}</a>}
 						</div>
 						<div class:list={['relative grid min-h-[23rem] place-items-center overflow-hidden rounded-t-2xl p-4 md:p-10 lg:my-3 lg:rounded-xl', i % 2 ? 'lg:order-first lg:ml-3' : 'lg:mr-3']}>
-							<Bild id={beide && i % 2 ? `sv-${l.demo}` : l.demo} alt={beide ? l.ein : l.seoTitel} mass="1600 × 1600 px" farbe={`var(--color-${l.farbe})`} class="absolute inset-0" />
-							<div class="relative flex w-full justify-center"><Demo art={l.demo} sv={beide && i % 2 === 1} /></div>
+							<Bild id={fuerSv(i) ? `sv-${l.demo}` : l.demo} alt={beide ? l.ein : l.seoTitel} mass="1600 × 1600 px" farbe={`var(--color-${l.farbe})`} class="absolute inset-0" />
+							<div class="relative flex w-full justify-center"><Demo art={l.demo} sv={fuerSv(i)} /></div>
 						</div>
 					</article>
 				</div>
