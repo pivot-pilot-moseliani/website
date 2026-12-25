@@ -1,6 +1,7 @@
 ---
 import Unterseite from '../components/Unterseite.astro';
 import Zeichen from '@phosphor-icons/core/bold/plugs-connected-bold.svg';
+import Programme from '../components/Programme.astro';
 import Punkte from '../components/Punkte.astro';
 import Kontakte from '@phosphor-icons/core/bold/address-book-bold.svg';
 import Rechner from '@phosphor-icons/core/bold/calculator-bold.svg';
@@ -27,20 +28,30 @@ const pruefen = ['Hat Ihr CRM oder Fachprogramm eine Schnittstelle (API), und is
 
 <Unterseite
 	titel="Integrationen: KI für Ihre bestehende Software"
-	text="CoSystems bindet KI-Assistenten an die Software von Maklern und Sachverständigen an, zum Beispiel onOffice, Outlook oder Gmail. So funktioniert es."
+	text="CoSystems bindet KI-Assistenten an die Software von Maklern und Sachverständigen an, zum Beispiel onOffice, FLOWFACT, Outlook oder Gmail."
 	h1={['Ihre Software bleibt.', 'Die KI kommt dazu.']}
 	lead="Unsere Assistenten arbeiten in den Programmen, die Sie schon nutzen. Ein zusätzliches Portal zum Einloggen brauchen Sie nicht."
 	farbe="blau"
 	icon={Zeichen}
 	fragen={[
-		{ f: 'Lässt sich meine Bewertungssoftware anbinden?', a: 'Das hängt davon ab, ob das Programm eine Schnittstelle oder einen Import anbietet. Wir prüfen es vor dem Angebot. Geht es nicht direkt, kann der Assistent die Daten so aufbereiten, dass Sie sie nur noch übernehmen.' },
+		{ f: 'Lässt sich meine Bewertungssoftware anbinden?', a: 'Das hängt davon ab, ob das Programm, zum Beispiel Sprengnetter ProSa oder LORA, eine Schnittstelle oder einen Import anbietet. Wir prüfen es vor dem Angebot. Geht es nicht direkt, kann der Assistent die Daten so aufbereiten, dass Sie sie nur noch übernehmen.' },
+		{ f: 'Funktioniert der KI-Assistent mit FLOWFACT oder Propstack?', a: 'Beide Programme bieten eine Schnittstelle. Bei Propstack wird dafür ein API-Schlüssel angelegt, bei FLOWFACT muss der Hersteller den Zugang freischalten. Was sich in Ihrem Konto damit machen lässt, prüfen wir vor dem Angebot.' },
 		{ f: 'Funktioniert der KI-Assistent mit onOffice?', a: 'Ja, wenn der Zugriff auf die Schnittstelle in Ihrem Vertrag verfügbar ist. Der Assistent kann dann zum Beispiel Aufgaben für Rückrufe anlegen und Kontakte zuordnen.' },
 		{ f: 'Was ist, wenn meine Software keine Schnittstelle hat?', a: 'Dann prüfen wir Umwege, etwa über E-Mail oder einen Datenexport. Gibt es keinen sauberen Weg, sagen wir das vor Projektstart.' },
 		{ f: 'Muss ich meine Telefonanlage austauschen?', a: 'In der Regel nicht. Meist genügt eine Rufumleitung auf den Assistenten. Welche Lösung bei Ihnen passt, klären wir vorab.' },
 	]}
 	weiter={[['sicherheit', 'KI und Datenschutz'], ['ablauf', 'So läuft ein Projekt ab']]}
 >
-	<section aria-labelledby="programme">
+	<section aria-labelledby="namen">
+		<div class="wrap mb-10 md:mb-14">
+			<h2 id="namen" class="h2" data-auf>Programme aus <b>Ihrem Büroalltag</b></h2>
+			<p class="mt-5 max-w-[56ch] text-pretty text-lg leading-normal text-muted md:text-xl md:leading-normal" data-auf>Ob und wie sich Ihr Programm anbinden lässt, hängt von der Schnittstelle und Ihrem Tarif ab. Das prüfen wir vor dem Angebot. Ihres ist nicht dabei? Fragen Sie uns.</p>
+		</div>
+		<Programme />
+		<p class="wrap mt-8 text-base text-muted md:mt-10">Alle Namen sind Marken der jeweiligen Hersteller. Eine Partnerschaft ist damit nicht gemeint.</p>
+	</section>
+
+	<section class="pt-24 md:pt-36" aria-labelledby="programme">
 		<div class="wrap mb-10 md:mb-14"><h2 id="programme" class="h2" data-auf>Was sich <b>anbinden lässt</b></h2></div>
 		<ul class="grid gap-2 px-2 md:grid-cols-2 md:gap-3 md:px-3 xl:grid-cols-3">
 			{programme.map(([Icon, titel, beispiel, text]) => (

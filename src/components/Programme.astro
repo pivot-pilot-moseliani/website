@@ -1,0 +1,74 @@
+---
+import Kontakte from '@phosphor-icons/core/bold/address-book-bold.svg';
+import Portal from '@phosphor-icons/core/bold/globe-bold.svg';
+import Rundgang from '@phosphor-icons/core/bold/cube-bold.svg';
+import Rechner from '@phosphor-icons/core/bold/calculator-bold.svg';
+import Karte from '@phosphor-icons/core/bold/map-trifold-bold.svg';
+import Datei from '@phosphor-icons/core/bold/file-text-bold.svg';
+import Mail from '@phosphor-icons/core/bold/envelope-simple-bold.svg';
+import Kalender from '@phosphor-icons/core/bold/calendar-blank-bold.svg';
+import Chat from '@phosphor-icons/core/bold/chats-bold.svg';
+import Ordner from '@phosphor-icons/core/bold/folder-open-bold.svg';
+import Telefon from '@phosphor-icons/core/bold/phone-call-bold.svg';
+import Beleg from '@phosphor-icons/core/bold/receipt-bold.svg';
+import Ablauf from '@phosphor-icons/core/bold/flow-arrow-bold.svg';
+/** Laufbänder mit Programmen aus dem Büroalltag. Nur Namen, keine Logos: Die Marken gehören den Herstellern.
+ *  Neue Programme einfach eintragen, die Farbe ergibt sich aus der Reihenfolge. */
+const baender = [
+	['Für Immobilienmakler', [
+		['onOffice', 'Makler-CRM', Kontakte], ['FLOWFACT', 'Makler-CRM', Kontakte], ['Propstack', 'Makler-CRM', Kontakte], ['FIO Webmakler', 'Makler-CRM', Kontakte],
+		['ImmoScout24', 'Immobilienportal', Portal], ['immowelt', 'Immobilienportal', Portal], ['Kleinanzeigen', 'Immobilienportal', Portal],
+		['Matterport', '3D-Rundgang', Rundgang], ['Ogulo', '3D-Rundgang', Rundgang],
+	]],
+	['Für Sachverständige', [
+		['Sprengnetter ProSa', 'Bewertungssoftware', Rechner], ['LORA von on-geo', 'Bewertungssoftware', Rechner], ['WinWERT', 'Bewertungssoftware', Rechner],
+		['BORIS-D', 'Bodenrichtwerte', Karte], ['Microsoft Word', 'Gutachtenvorlage', Datei], ['Microsoft Excel', 'Berechnungen', Datei], ['Adobe Acrobat', 'PDF-Unterlagen', Datei],
+	]],
+	['Für beide Berufe', [
+		['Outlook', 'Postfach', Mail], ['Gmail', 'Postfach', Mail], ['Google Kalender', 'Termine', Kalender], ['Calendly', 'Termine', Kalender],
+		['Microsoft Teams', 'Teamchat', Chat], ['Slack', 'Teamchat', Chat], ['OneDrive', 'Dateiablage', Ordner], ['SharePoint', 'Dateiablage', Ordner], ['Google Drive', 'Dateiablage', Ordner], ['Dropbox', 'Dateiablage', Ordner],
+		['sipgate', 'Telefonanlage', Telefon], ['3CX', 'Telefonanlage', Telefon], ['Placetel', 'Telefonanlage', Telefon],
+		['HubSpot', 'CRM', Kontakte], ['Pipedrive', 'CRM', Kontakte], ['DATEV', 'Buchhaltung', Beleg], ['Lexware Office', 'Buchhaltung', Beleg], ['sevdesk', 'Buchhaltung', Beleg], ['n8n', 'Automatisierung', Ablauf],
+	]],
+] as const;
+const farben = ['blau', 'gelb-hell', 'gruen', 'rot-hell', 'gelb', 'blau-hell', 'rot', 'gruen-hell'];
+---
+
+<div class="grid grid-cols-1 gap-9 md:gap-12">
+	{baender.map(([titel, liste], b) => (
+		<div>
+			<h3 class="wrap mb-4 text-xl font-bold tracking-[-0.02em] md:mb-5 md:text-2xl">{titel}</h3>
+			<div class:list={['band', b === 1 && 'zurueck']} style={`--dauer:${liste.length * 6}s`}>
+				{/* Kopien nur für den endlosen Lauf, auch auf sehr breiten Schirmen */}
+				{[0, 1, 2, 3].map((kopie) => (
+					<ul aria-hidden={kopie ? 'true' : undefined}>
+						{liste.map(([name, art, Icon], i) => (
+							<li style={`background:var(--color-${farben[(i + b * 3) % farben.length]})`}>
+								<Icon width="28" height="28" fill="currentColor" aria-hidden="true" class="shrink-0" />
+								<span><b>{name}</b><span class="art">{art}</span></span>
+							</li>
+						))}
+					</ul>
+				))}
+			</div>
+		</div>
+	))}
+</div>
+
+<style>
+	.band { display: flex; overflow: hidden; }
+	ul { display: flex; flex: none; gap: 0.75rem; padding-right: 0.75rem; animation: lauf var(--dauer) linear infinite; }
+	.zurueck ul { animation-direction: reverse; }
+	.band:hover ul { animation-play-state: paused; }
+	li { display: flex; align-items: center; gap: 1rem; border-radius: 9rem; padding: 0.9rem 2rem 0.9rem 1.5rem; white-space: nowrap; }
+	b { display: block; font-size: 1.25rem; font-weight: 700; line-height: 1.2; letter-spacing: -0.02em; }
+	.art { display: block; font-size: 1rem; line-height: 1.3; }
+	@media (min-width: 768px) { li { padding: 1.25rem 2.5rem 1.25rem 1.9rem; } b { font-size: 1.5rem; } }
+	@keyframes lauf { to { transform: translateX(-100%); } }
+	/* Ohne Bewegung: alle Programme umbrochen, keine Kopien */
+	@media (prefers-reduced-motion: reduce) {
+		.band { padding-inline: max(1.25rem, min(2.5rem, 5vw), calc(50% - 640px + 2.5rem)); }
+		ul { flex: 1; flex-wrap: wrap; animation: none; }
+		ul + ul { display: none; }
+	}
+</style>
