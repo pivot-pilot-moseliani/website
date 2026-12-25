@@ -10,7 +10,7 @@ export const firma = {
 	strasse: 'Karl-Marx-Platz 9',
 	plz: '06242',
 	ort: 'Braunsbedra OT Roßbach',
-	kurz: 'CoSystems baut KI-Assistenten für Immobilienmakler und Sachverständige in Deutschland. Sie nehmen Anrufe an, rufen zurück und sortieren das Postfach.',
+	kurz: 'CoSystems baut KI für Immobilienmakler und Sachverständige in Deutschland. Sie übernimmt Routinearbeit am Telefon, im Postfach und in der Verwaltung.',
 };
 
 export type Frage = { f: string; a: string };
@@ -139,21 +139,21 @@ export const nischen = [
 /** Projektphasen: Titel, Text, Kartenfarbe. */
 export const schritte = [
 	['Bedarfsanalyse', 'Im gemeinsamen Gespräch schauen wir auf wiederkehrende Aufgaben, Anliegen und Systeme. Wir finden heraus, wo Automatisierung am meisten bringt und wann Ihr Team übernimmt.', 'blau'],
-	['Workflow-Design', 'Wir planen den ganzen Ablauf, nicht nur den Assistenten. Regeln, Zuständigkeiten und Eskalationen werden so festgelegt, wie Ihr Büro wirklich arbeitet.', 'gelb'],
+	['Workflow-Design', 'Wir planen den ganzen Ablauf, nicht nur die KI. Regeln, Zuständigkeiten und Eskalationen werden so festgelegt, wie Ihr Büro wirklich arbeitet.', 'gelb'],
 	['Prototyp und Feedback', 'Sie bekommen früh eine lauffähige Version und testen sie mit echten Anfragen. Wir passen sie an, bis sie sich für Ihr Team natürlich und zuverlässig anfühlt.', 'gruen'],
-	['Integration', 'Wir verbinden den Assistenten mit Ihren Systemen: Telefonanlage, E-Mail, CRM, ERP oder Ticketsystem. Per API, Webhook oder vorhandener Schnittstelle.', 'rot'],
+	['Integration', 'Wir verbinden die KI mit Ihren Systemen: Telefonanlage, E-Mail, CRM, ERP oder Ticketsystem. Per API, Webhook oder vorhandener Schnittstelle.', 'rot'],
 	['Tests und Inbetriebnahme', 'Gemeinsam spielen wir realistische Fälle durch: Sonderfälle, Übergaben an Ihr Team, viele Anfragen zugleich. Live geht es erst, wenn alles stabil läuft.', 'blau'],
 	['Laufende Betreuung', 'Auf Wunsch überwachen wir die Abläufe, werten Anfragen aus und setzen neue Ideen um. Eigenes IT-Personal brauchen Sie dafür nicht.', 'gelb'],
 ] as const;
 
 export const fragen: Frage[] = [
-	{ f: 'Was macht CoSystems?', a: 'CoSystems baut KI-Assistenten für Immobilienmakler und Sachverständige. Es gibt einen Telefonassistenten für eingehende Anrufe, einen Rückrufassistenten für neue Anfragen und einen E-Mail-Assistenten für das Postfach. Dazu kommen individuelle Assistenten für Aufgaben, die nur in Ihrem Unternehmen anfallen.' },
-	{ f: 'Für wen sind die Assistenten gedacht?', a: 'Für Immobilienmakler und für Sachverständige, die Immobilien bewerten. Bei Maklern geht es meist um Interessenten, Exposés und Besichtigungen. Bei Sachverständigen geht es um Gutachtenanfragen, Ortstermine und Unterlagen. Beratung und Bewertung bleiben in beiden Fällen beim Menschen.' },
+	{ f: 'Was macht CoSystems?', a: 'CoSystems baut KI-Lösungen für Immobilienmakler und Sachverständige, die Routinearbeit im Büro übernehmen. Dazu gehören fertige Bausteine für Telefon, Rückrufe und E-Mail sowie individuelle Lösungen für Aufgaben, die nur in Ihrem Unternehmen anfallen.' },
+	{ f: 'Für wen baut CoSystems KI-Lösungen?', a: 'Für Immobilienmakler und für Sachverständige, die Immobilien bewerten. Bei Maklern geht es meist um Interessenten, Exposés und Besichtigungen. Bei Sachverständigen geht es um Gutachtenanfragen, Ortstermine und Unterlagen. Beratung und Bewertung bleiben in beiden Fällen beim Menschen.' },
 	{ f: 'Ersetzt die KI meine Mitarbeiter?', a: 'Nein. Sie übernimmt Routine: immer gleiche Fragen, Weiterleitungen, Notizen. Beratung, Verhandlung und Zusagen bleiben bei Ihrem Team, das dafür mehr Zeit hat.' },
-	{ f: 'Mit welcher Software funktioniert das?', a: 'Wir binden die Assistenten an Ihre bestehende Software an, zum Beispiel onOffice, Outlook oder Gmail. Voraussetzung ist eine Schnittstelle. Ob Ihre Software eine hat, klären wir im Erstgespräch.' },
-	{ f: 'Was kostet ein KI-Assistent?', a: 'Sie zahlen einmalig für Aufbau und Anbindung. Der Preis richtet sich nach dem Umfang und steht vor Projektstart fest. Fällig wird er erst, wenn der fertige Assistent vor Ihnen steht. Laufende Kosten der genutzten Dienste zahlen Sie direkt an die Anbieter, Wartung durch uns ist freiwillig.' },
-	{ f: 'Wie wird der Datenschutz geregelt?', a: 'Vor dem Start schließen wir einen Vertrag zur Auftragsverarbeitung. Gesprächstranskripte werden in Datenbanken in der EU gespeichert. Anrufer erfahren zu Beginn, dass eine KI spricht und das Gespräch transkribiert wird.' },
-	{ f: 'Brauche ich technisches Vorwissen?', a: 'Nein. Aufbau und Anbindung übernehmen wir. Zur Übergabe bekommen Sie alle Zugänge und eine Anleitung, wie Sie den Assistenten bedienen und pflegen.' },
+	{ f: 'Mit welcher Software funktioniert das?', a: 'Wir binden die KI an Ihre bestehende Software an, zum Beispiel onOffice, Outlook oder Gmail. Voraussetzung ist eine Schnittstelle. Ob Ihre Software eine hat, klären wir im Erstgespräch.' },
+	{ f: 'Was kostet eine KI-Lösung?', a: 'Sie zahlen einmalig für Aufbau und Anbindung. Der Preis richtet sich nach dem Umfang und steht vor Projektstart fest. Fällig wird er erst, wenn alles fertig vor Ihnen steht. Laufende Kosten der genutzten Dienste zahlen Sie direkt an die Anbieter, Wartung durch uns ist freiwillig.' },
+	{ f: 'Wie wird der Datenschutz geregelt?', a: 'Vor dem Start schließen wir einen Vertrag zur Auftragsverarbeitung. Sie legen fest, welche Daten die KI sehen darf. Telefoniert sie für Sie, werden die Transkripte in Datenbanken in der EU gespeichert, und Anrufer erfahren zu Beginn, dass eine KI spricht und das Gespräch transkribiert wird.' },
+	{ f: 'Brauche ich technisches Vorwissen?', a: 'Nein. Aufbau und Anbindung übernehmen wir. Zur Übergabe bekommen Sie alle Zugänge und eine Anleitung, wie Sie Ihre KI bedienen und pflegen.' },
 ];
 
 export const faqSchema = (liste: readonly Frage[]) => ({
@@ -187,9 +187,9 @@ export const kunden: { name: string; logo?: string }[] = [
 
 /** Kennzahlen auf der Startseite. `von` ist der Startwert der Zählanimation. */
 export const zahlen = [
-	{ zahl: 3, von: 60, nach: ' Sek.', text: 'höchstens, bis ein Anruf angenommen ist' },
-	{ zahl: 365, von: 0, nach: ' Tage', text: 'im Jahr erreichbar, auch am Wochenende' },
-	{ zahl: 0, von: 500, nach: ' €', text: 'fällig, bevor Ihr Assistent fertig ist' },
+	{ zahl: 24, von: 72, nach: ' Std.', text: 'höchstens, bis Sie bei Problemen eine Antwort haben' },
+	{ zahl: 365, von: 0, nach: ' Tage', text: 'im Jahr arbeitet Ihre KI, auch am Wochenende' },
+	{ zahl: 0, von: 500, nach: ' €', text: 'fällig, bevor alles fertig ist' },
 ];
 
 /** Menü: Gruppen klappen am Desktop auf (Links in Spalten je Zielgruppe oder einfach als Liste), Einträge mit `pfad` sind direkte Links. */
