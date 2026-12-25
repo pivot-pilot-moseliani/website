@@ -135,22 +135,6 @@ if (document.documentElement.classList.contains('motion')) {
 		});
 	});
 
-	/* Geschichte: Zeitlinie fährt am großen Schirm seitlich durch. Bedingung wie im CSS von geschichte.astro */
-	alle('[data-spur]').forEach((spur) =>
-		gsap.matchMedia().add('(min-width: 1024px) and (min-height: 640px)', () => {
-			const reihe = spur.querySelector('ol')!;
-			const weg = () => reihe.scrollWidth - document.documentElement.clientWidth;
-			const hoehe = () => (spur.style.height = `calc(100svh + ${weg()}px)`);
-			hoehe();
-			ScrollTrigger.addEventListener('refreshInit', hoehe);
-			gsap.to(reihe, { x: () => -weg(), ease: 'none', scrollTrigger: { trigger: spur, start: 'top top', end: 'bottom bottom', scrub: true, invalidateOnRefresh: true } });
-			return () => {
-				ScrollTrigger.removeEventListener('refreshInit', hoehe);
-				spur.style.height = '';
-			};
-		})
-	);
-
 	/* Kennzahlen zählen beim Reinscrollen hoch (oder runter, je nach data-von) */
 	alle('[data-zahl]').forEach((z) => {
 		const ziel = Number(z.dataset.zahl), stand = { n: Number(z.dataset.von) };

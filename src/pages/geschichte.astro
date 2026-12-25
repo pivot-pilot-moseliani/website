@@ -23,45 +23,44 @@ const stationen = [
 	weiter={[['team', 'Wer dahintersteht'], ['philosophie', 'Woran wir uns halten']]}
 	noindex
 >
-	<div class="spur" data-spur>
-		<div class="fenster">
-			<ol>
-				{stationen.map(([farbe, titel, text], i) => (
-					<li style={`--farbe:var(--color-${farbe});--stand:${i / (stationen.length - 1)}`}>
-						<Bild id={`geschichte-${i + 1}`} alt={titel} mass="Motion Design" farbe={`var(--color-${farbe}-hell)`} class="flaeche relative rounded-2xl" sizes="(min-width: 1024px) 56vw, 92vw" />
-						<div class="linie" aria-hidden="true"></div>
-						<div>
-							<h2 class="text-3xl font-bold leading-[1.08] tracking-[-0.025em] md:text-5xl">{titel}</h2>
-							<p class="mt-3 max-w-[54ch] text-lg leading-normal text-muted md:mt-4 md:text-xl md:leading-normal">{text}</p>
-						</div>
-					</li>
-				))}
-			</ol>
-		</div>
-	</div>
+	<ol>
+		{stationen.map(([farbe, titel, text], i) => (
+			<li style={`--farbe:var(--color-${farbe});--flaeche:var(--color-${farbe}-hell);--stand:${i / (stationen.length - 1)}`} data-auf>
+				<Bild id={`geschichte-${i + 1}`} alt={titel} mass="Motion Design" farbe="var(--bild)" class="flaeche relative" sizes="(min-width: 1024px) 30vw, 92vw" />
+				<div class="linie" aria-hidden="true"></div>
+				<div class="inhalt">
+					<h2 class="text-3xl font-bold leading-[1.08] tracking-[-0.025em] md:text-4xl">{titel}</h2>
+					<p class="mt-3 max-w-[54ch] text-lg leading-normal md:mt-4">{text}</p>
+				</div>
+			</li>
+		))}
+	</ol>
 	<Kapitel titel="Wie wir uns gefunden haben">
 		<p><mark class="bg-gelb px-1">Text folgt von Milo und Alexander: Woher kennen wir uns? Was war der Auslöser, ein Unternehmen zu gründen? Was war das erste Projekt?</mark></p>
 	</Kapitel>
 </Unterseite>
 
 <style>
-	ol { --rand: 1.25rem; display: grid; gap: 4rem; padding-inline: var(--rand); }
-	.spur { margin-bottom: 6rem; }
-	li :global(.flaeche) { aspect-ratio: 16 / 10; }
-	/* Zeitlinie über die ganze Breite. Der Ring aus dem Logo rückt mit jeder Station weiter nach rechts (--stand: 0 bis 1). */
+	ol { --rand: 1.25rem; display: grid; gap: 4rem; max-width: 1280px; margin: 0 auto 6rem; padding-inline: var(--rand); }
+	li { --bild: var(--flaeche); position: relative; }
+	li :global(.flaeche) { aspect-ratio: 16 / 10; border-radius: var(--radius-2xl); }
+	.inhalt p { color: var(--color-muted); }
+	/* Handy und Tablet: Linie über die ganze Breite. Der Ring aus dem Logo rückt mit jeder Station weiter nach rechts (--stand: 0 bis 1). */
 	.linie { position: relative; height: 2.5rem; margin-block: 1.25rem; }
-	.linie::before { content: ''; position: absolute; inset-inline: calc(var(--rand) * -1); top: 50%; height: 0.25rem; margin-top: -0.125rem; background: var(--color-line); }
+	.linie::before { content: ''; position: absolute; inset-inline: calc(50% - 50vw); top: 50%; height: 0.25rem; margin-top: -0.125rem; background: var(--color-line); }
 	.linie::after { content: ''; position: absolute; left: calc((100% - 2.5rem) * var(--stand)); top: 0; width: 2.5rem; height: 2.5rem; border: 0.5rem solid var(--farbe); border-radius: 50%; background: var(--color-paper); }
 	@media (min-width: 768px) { ol { --rand: 2.5rem; } }
-	/* Großer Schirm: Die Zeitlinie bleibt stehen und fährt beim Scrollen seitlich durch. Gleiche Bedingung in motion.ts */
-	@media (min-width: 1024px) and (min-height: 640px) {
-		:global(.motion) .fenster { position: sticky; top: 0; display: flex; align-items: center; height: 100svh; padding-top: 5rem; overflow: clip; }
-		:global(.motion) ol { display: flex; width: max-content; gap: 1.5rem; --rand: max(2.5rem, calc(50vw - 640px + 2.5rem)); }
-		:global(.motion) li { width: min(58vw, 56rem); }
-		:global(.motion) li :global(.flaeche) { aspect-ratio: auto; height: min(44svh, 30rem); }
-		/* Hier fährt die Linie selbst weiter, deshalb sitzt jeder Ring am Anfang seiner Station */
-		:global(.motion) .linie::after { left: 0; }
-		:global(.motion) li:not(:first-child) .linie::before { left: 0; }
-		:global(.motion) li:not(:last-child) .linie::before { right: -1.5rem; }
+	/* Desktop: Karten als Treppe von links nach rechts. Die Linie kommt unten aus einer Karte und führt links in die nächste. */
+	@media (min-width: 1024px) {
+		ol { --breite: 64; gap: 3.5rem; margin-bottom: 9rem; }
+		li { --bild: var(--farbe); display: grid; grid-template-columns: 1fr 1.15fr; width: calc(var(--breite) * 1%); min-height: 21rem; margin-left: calc((100 - var(--breite)) * var(--stand) * 1%); border-radius: var(--radius-2xl); background: var(--flaeche); }
+		li :global(.flaeche) { aspect-ratio: auto; margin: 0.75rem; border-radius: var(--radius-xl); }
+		.inhalt { align-self: center; padding: 2rem 2.5rem 2rem 1.75rem; }
+		.inhalt p { color: inherit; }
+		.linie { position: absolute; inset: 0; height: auto; margin: 0; }
+		/* Halbe Stufe breit: (100 - 64) / 3 / 2 = 6 % der Reihe, gemessen an der Kartenbreite */
+		li:first-child .linie::before { display: none; }
+		.linie::before { inset-inline: auto 100%; top: -3.5rem; bottom: calc(50% - 0.125rem); width: calc(600% / var(--breite)); height: auto; margin: 0; border: solid var(--color-line); border-width: 0 0 0.25rem 0.25rem; border-bottom-left-radius: 2rem; background: none; }
+		.linie::after { left: -1.25rem; top: calc(50% - 1.25rem); }
 	}
 </style>
