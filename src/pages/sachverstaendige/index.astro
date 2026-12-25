@@ -1,0 +1,34 @@
+---
+import Nische from '../../components/Nische.astro';
+import Lineal from '@phosphor-icons/core/bold/ruler-bold.svg';
+import Nein from '@phosphor-icons/core/bold/prohibit-bold.svg';
+import Waage from '@phosphor-icons/core/bold/scales-bold.svg';
+import Ordner from '@phosphor-icons/core/bold/folder-lock-bold.svg';
+---
+
+<Nische
+	nr={1}
+	text="KI für Sachverständige in der Immobilienbewertung: Assistenten für Telefon, Rückrufe, Mails und Unterlagen. Die Bewertung bleibt immer bei Ihnen."
+	lead="Sie bewerten Immobilien. Unsere Assistenten nehmen Anfragen auf, fordern Unterlagen an und ordnen die Post. So bleibt mehr Zeit für das Gutachten."
+	farbe="blau"
+	icon={Lineal}
+	alltag="Alltag im Sachverständigenbüro,"
+	situationen={[
+		['Sie sind beim Ortstermin, das Telefon klingelt.', 'Der Assistent fragt nach Objekt, Anlass und Frist. Die Anfrage liegt vollständig bereit, wenn Sie zurück sind.'],
+		['Der Grundbuchauszug fehlt immer noch.', 'Der Assistent ruft beim Auftraggeber an und erinnert daran. Er bestätigt auch Ortstermine.'],
+		['Unterlagen kommen in fünf einzelnen Mails.', 'Anhänge landen beim richtigen Auftrag. Fehlt etwas, liegt die Nachfrage schon als Entwurf bereit.'],
+		['Sie tippen Daten aus PDFs ab.', 'Flächen, Baujahr und Mieten kann ein Assistent in Ihre Vorlage übertragen. Sie prüfen die Werte.'],
+	]}
+	ki={['Gutachtenanfragen aufnehmen', 'Fehlende Unterlagen anfordern', 'Ortstermine bestätigen', 'Mails und Anhänge dem Auftrag zuordnen', 'Objektdaten übertragen']}
+	mensch={['Ortstermin und Besichtigung', 'Bewertung und Begründung', 'Honorar und Auftragsannahme', 'Unterschrift und Verantwortung']}
+	regeln={[
+		[Nein, 'Nennt keine Werte', 'Fragt jemand am Telefon nach einem Wert, nimmt der Assistent die Anfrage auf und gibt keine Einschätzung ab.'],
+		[Waage, 'Schweigt zu Verfahren', 'Zu laufenden Gerichtsaufträgen gibt er keine Auskunft. Er notiert nur, wer anruft und zu welchem Aktenzeichen.'],
+		[Ordner, 'Sieht nur, was er darf', 'Sie bestimmen, welche Ordner und Postfächer der Assistent öffnen kann.'],
+	]}
+	fragen={[
+		{ f: 'Welche Aufgaben kann KI im Sachverständigenbüro übernehmen?', a: 'Alles rund um das Gutachten, was sich wiederholt: Anfragen aufnehmen, Unterlagen anfordern, Ortstermine bestätigen, Mails zuordnen und Daten übertragen. Bewertung und Begründung bleiben Ihre Aufgabe.' },
+		{ f: 'Womit sollte ein Sachverständigenbüro anfangen?', a: 'Mit der Aufgabe, die Ihre Gutachten am häufigsten aufhält. Oft sind das fehlende Unterlagen oder Anrufe während eines Ortstermins. Weitere Assistenten lassen sich später ergänzen.' },
+		{ f: 'Eignet sich KI auch für Gerichtsgutachten?', a: 'Für die Büroarbeit ja, mit engen Regeln. Der Assistent gibt keine Auskunft zum Verfahren und ruft keine Beteiligten an. Ob Sie den Einsatz offenlegen müssen, klären Sie im Einzelfall mit dem Gericht oder Ihrer Kammer.' },
+	]}
+/>

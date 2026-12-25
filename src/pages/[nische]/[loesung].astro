@@ -1,17 +1,15 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import Knopf from '../components/Knopf.astro';
-import Bild from '../components/Bild.astro';
-import Demo from '../components/Demo.astro';
-import Fragen from '../components/Fragen.astro';
-import Weiter from '../components/Weiter.astro';
-import { faqSchema, fragen, nischen, type Loesung } from '../daten';
+import Layout from '../../layouts/Layout.astro';
+import Knopf from '../../components/Knopf.astro';
+import Bild from '../../components/Bild.astro';
+import Demo from '../../components/Demo.astro';
+import Fragen from '../../components/Fragen.astro';
+import Weiter from '../../components/Weiter.astro';
+import { faqSchema, fragen, nischen, type Loesung } from '../../daten';
 
-export const getStaticPaths = () => nischen.flatMap((n, i) => n.liste.map((l) => ({ params: { loesung: l.slug }, props: { l, i } })));
+export const getStaticPaths = () => nischen.flatMap((n, i) => n.liste.map((l) => ({ params: { nische: n.pfad, loesung: l.slug.split('/')[1] }, props: { l, i } })));
 const { l, i } = Astro.props as { l: Loesung; i: 0 | 1 };
 const nische = nischen[i];
-const andere = nischen[1 - i];
-const partner = andere.liste.find((x) => x.demo === l.demo)!;
 const site = Astro.site!.href;
 const url = `${site}${l.slug}/`;
 // Kosten und Datenschutz gehören auf jede Lösungsseite, weil dort direkt aus der Suche gelandet wird.
@@ -23,7 +21,7 @@ const alleFragen = [...l.fragen, ...fragen.filter((x) => /kostet|Datenschutz/.te
 	text={l.seoText}
 	schema={[
 		{ '@type': 'Service', '@id': `${url}#service`, name: l.seoTitel, serviceType: l.kurz, description: l.was, url, areaServed: 'DE', provider: { '@id': `${site}#firma` }, audience: { '@type': 'BusinessAudience', name: nische.name } },
-		{ '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Startseite', item: site }, { '@type': 'ListItem', position: 2, name: l.seoTitel, item: url }] },
+		{ '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Startseite', item: site }, { '@type': 'ListItem', position: 2, name: `KI für ${nische.name}`, item: `${site}${nische.pfad}/` }, { '@type': 'ListItem', position: 3, name: l.seoTitel, item: url }] },
 		faqSchema(alleFragen),
 	]}
 >
@@ -84,7 +82,7 @@ const alleFragen = [...l.fragen, ...fragen.filter((x) => /kostet|Datenschutz/.te
 		</div>
 	</section>
 
-	<Weiter links={[...nische.liste.filter((x) => x.slug !== l.slug).map((x) => [x.slug, x.kurz] as const), [partner.slug, `${partner.kurz} für ${andere.name}`]]} />
+	<Weiter links={[...nische.liste.filter((x) => x.slug !== l.slug).map((x) => [x.slug, x.kurz] as const), [nische.pfad, `Alles für ${nische.name}`]]} />
 </Layout>
 
 <style>

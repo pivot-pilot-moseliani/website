@@ -1,0 +1,68 @@
+---
+import Unterseite from './Unterseite.astro';
+import Punkte from './Punkte.astro';
+import { fragen, nischen, type Frage } from '../daten';
+/** Übersichtsseite einer Zielgruppe: Situationen aus dem Alltag führen zum passenden Assistenten. */
+type Icon = typeof import('@phosphor-icons/core/bold/question-bold.svg').default;
+interface Props {
+	nr: 0 | 1;
+	text: string;
+	lead: string;
+	farbe: 'blau' | 'rot';
+	icon: Icon;
+	alltag: string;
+	/** Situation und was der Assistent dann tut, in der Reihenfolge der Lösungen */
+	situationen: readonly (readonly [situation: string, loesung: string])[];
+	ki: readonly string[];
+	mensch: readonly string[];
+	regeln: readonly (readonly [icon: Icon, titel: string, text: string])[];
+	fragen: readonly Frage[];
+}
+const { nr, text, lead, farbe, icon, alltag, situationen, ki, mensch, regeln, fragen: eigene } = Astro.props;
+const nische = nischen[nr];
+const andere = nischen[1 - nr];
+const kosten = fragen.find((x) => /kostet/.test(x.f))!;
+---
+
+<Unterseite
+	titel={`KI für ${nische.name}`}
+	text={text}
+	h1={['KI für', nische.name]}
+	lead={lead}
+	farbe={farbe}
+	icon={icon}
+	fragen={[...eigene, { ...kosten, f: nische.kosten }]}
+	weiter={[['kosten', 'Was ein KI-Assistent kostet'], [andere.pfad, `KI für ${andere.name}`]]}
+>
+	<section aria-labelledby="alltag">
+		<div class="wrap mb-10 md:mb-14"><h2 id="alltag" class="h2" data-auf>{alltag} <b>kennen Sie das?</b></h2></div>
+		<ul class="grid gap-2 px-2 md:gap-3 md:px-3 lg:grid-cols-2">
+			{nische.liste.map((l, i) => (
+				<li data-auf>
+					<a href={`/${l.slug}/`} class="group flex h-full flex-col justify-between gap-12 rounded-2xl p-6 md:min-h-96 md:p-10 lg:p-12" style={`background:var(--color-${l.farbe}-hell)`}>
+						<span>
+							<b class="mittel block max-w-[18ch] text-balance">{situationen[i][0]}</b>
+							<span class="mt-4 block max-w-[42ch] text-lg leading-normal md:text-xl md:leading-normal">{situationen[i][1]}</span>
+						</span>
+						<span class="flex items-center gap-4 text-lg font-semibold md:text-xl"><span class="grid size-12 place-items-center rounded-full text-2xl transition-transform duration-500 ease-sanft group-hover:translate-x-2" style={`background:var(--color-${l.farbe})`} aria-hidden="true">→</span>{l.kurz}</span>
+					</a>
+				</li>
+			))}
+		</ul>
+	</section>
+
+	<section class="pt-24 md:pt-36" aria-labelledby="teilung">
+		<div class="wrap mb-10 md:mb-14"><h2 id="teilung" class="h2" data-auf>Die Routine geht, <b>Ihr Beruf bleibt</b></h2></div>
+		<div class="grid gap-2 px-2 md:gap-3 md:px-3 lg:grid-cols-2">
+			<div class="rounded-2xl p-6 md:p-10 lg:p-14" style={`background:var(--color-${farbe})`} data-auf><h3 class="mittel">Das übernimmt die KI</h3><Punkte liste={ki} class="mt-8 md:mt-12" /></div>
+			<div class="rounded-2xl bg-surface-alt p-6 md:p-10 lg:p-14" data-auf><h3 class="mittel">Das bleibt bei Ihnen</h3><Punkte liste={mensch} class="mt-8 md:mt-12" /></div>
+		</div>
+	</section>
+
+	<section class="wrap pt-24 md:pt-36" aria-labelledby="regeln">
+		<h2 id="regeln" class="h2 mb-10 md:mb-14" data-auf>Worauf Sie sich <b>verlassen können</b></h2>
+		<ul class="grid gap-9 md:grid-cols-3 md:gap-10">
+			{regeln.map(([Icon, titel, x]) => <li data-auf><Icon width="40" height="40" fill="currentColor" aria-hidden="true" /><h3 class="mt-5 text-2xl font-bold leading-tight tracking-[-0.02em]">{titel}</h3><p class="mt-2 max-w-[34ch] text-lg leading-normal text-muted">{x}</p></li>)}
+		</ul>
+	</section>
+</Unterseite>

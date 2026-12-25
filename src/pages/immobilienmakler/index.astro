@@ -1,0 +1,34 @@
+---
+import Nische from '../../components/Nische.astro';
+import Haus from '@phosphor-icons/core/bold/house-line-bold.svg';
+import Programm from '@phosphor-icons/core/bold/plugs-connected-bold.svg';
+import Mensch from '@phosphor-icons/core/bold/user-circle-bold.svg';
+import Schloss from '@phosphor-icons/core/bold/lock-key-bold.svg';
+---
+
+<Nische
+	nr={0}
+	text="KI für Immobilienmakler: Assistenten für Telefon, Rückrufe, E-Mail und eigene Abläufe. Was sie im Maklerbüro übernehmen und was bei Ihnen bleibt."
+	lead="Interessenten erwarten schnelle Antworten, Sie sind bei der Besichtigung. Unsere Assistenten kümmern sich in der Zwischenzeit um Telefon, Rückrufe und Postfach."
+	farbe="rot"
+	icon={Haus}
+	alltag="Alltag im Maklerbüro,"
+	situationen={[
+		['Sie zeigen eine Wohnung, das Telefon klingelt.', 'Der Assistent geht ran, erkennt die Immobilie und schickt auf Wunsch das Exposé. Den Rest lesen Sie nach dem Termin.'],
+		['Eine neue Anfrage wartet auf Antwort.', 'Der Assistent ruft an und klärt Budget, Lage und Zeitplan. Sie sprechen mit Menschen, bei denen es passt.'],
+		['Das Postfach ist schon morgens voll.', 'Mails sind sortiert, Irrläufer weitergeleitet, Antworten vorbereitet. Sie lesen, ändern und senden.'],
+		['Exposés und Unterlagen bleiben liegen.', 'Texte vorbereiten, Dokumente einsammeln, Daten übertragen: Dafür bauen wir einen Assistenten nach Ihren Abläufen.'],
+	]}
+	ki={['Anrufe annehmen und Fragen zum Objekt beantworten', 'Exposés verschicken', 'Interessenten vorab befragen', 'An Termine erinnern', 'Mails sortieren und Antworten entwerfen']}
+	mensch={['Besichtigungen', 'Beratung von Eigentümern und Käufern', 'Preisverhandlungen', 'Verbindliche Zusagen']}
+	regeln={[
+		[Programm, 'Passt zu Ihrem CRM', 'Aufgaben und Notizen landen dort, wo Ihr Team arbeitet, zum Beispiel in onOffice.'],
+		[Mensch, 'Hält niemanden hin', 'Wer einen Menschen sprechen möchte, wird weitergeleitet oder bekommt einen Rückruf.'],
+		[Schloss, 'Bleibt diskret', 'Über andere Interessenten oder Eigentümer gibt der Assistent nichts preis.'],
+	]}
+	fragen={[
+		{ f: 'Welche Aufgaben kann KI im Maklerbüro übernehmen?', a: 'Vor allem wiederkehrende: Anrufe annehmen, Exposés verschicken, neue Anfragen zurückrufen, Mails sortieren und Antworten vorbereiten. Beratung, Besichtigung und Verhandlung bleiben bei Ihnen.' },
+		{ f: 'Womit sollte ein Maklerbüro anfangen?', a: 'Dort, wo gerade am meisten verloren geht. Oft ist das das Telefon, weil während einer Besichtigung niemand rangehen kann. Weitere Assistenten lassen sich später ergänzen.' },
+		{ f: 'Lohnt sich KI auch für ein kleines Maklerbüro?', a: 'Das hängt davon ab, wie viele Anrufe und Mails liegen bleiben. Wer allein oder zu zweit arbeitet, hat oft niemanden, der einspringt. Im Erstgespräch schauen wir auf Ihre Zahlen und sagen Ihnen auch, wenn es sich nicht lohnt.' },
+	]}
+/>

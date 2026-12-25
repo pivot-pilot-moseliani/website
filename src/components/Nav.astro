@@ -20,7 +20,7 @@ const punkt = 'flex items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 p
 				{menue.map((m, i) => (
 					<li>
 						{'spalten' in m ? (
-							<button type="button" data-gruppe aria-expanded="false" aria-controls={`tafel-${i}`} class:list={[punkt, 'cursor-pointer hover:bg-paper/12 aria-expanded:bg-paper/12', [...m.spalten.flatMap((s) => s.links.map(([p]) => p)), m.karte.pfad].some(aktuell) && !aktuell('kosten') && !aktuell('fragen') && 'bg-paper/12']}>
+							<button type="button" data-gruppe aria-expanded="false" aria-controls={`tafel-${i}`} class:list={[punkt, 'cursor-pointer hover:bg-paper/12 aria-expanded:bg-paper/12', [...m.spalten.flatMap((s) => [...('pfad' in s ? [s.pfad] : []), ...s.links.map(([p]) => p)]), m.karte.pfad].some(aktuell) && !aktuell('kosten') && !aktuell('fragen') && 'bg-paper/12']}>
 								{m.titel}<Winkel width="11" height="11" fill="currentColor" aria-hidden="true" class="winkel" />
 							</button>
 						) : <a data-direkt href={`/${m.pfad}/`} aria-current={aktuell(m.pfad)} class:list={[punkt, 'grau' in m ? 'ml-2 bg-paper/20 hover:bg-paper/30 aria-[current]:bg-paper/30' : 'hover:bg-paper/12 aria-[current]:bg-paper/12']}>{m.titel}</a>}
@@ -41,7 +41,7 @@ const punkt = 'flex items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 p
 						<div class:list={[m.spalten.length > 1 && 'grid grid-cols-2 gap-1']}>
 							{m.spalten.map((s) => (
 								<div>
-									{s.titel && <p class="px-4 pb-1 pt-3 text-[0.9375rem] text-line/70">{s.titel}</p>}
+									{'pfad' in s && <a href={`/${s.pfad}/`} aria-current={aktuell(s.pfad)} class="group mb-1 mt-1 flex items-center gap-2 rounded-xl px-4 py-2 text-[0.9375rem] text-line transition-colors hover:bg-paper/12 aria-[current]:bg-paper/12">{s.titel}<Pfeil width="13" height="13" fill="currentColor" aria-hidden="true" class="transition-transform duration-500 ease-sanft group-hover:translate-x-1" /></a>}
 									<ul class:list={['grid gap-1', !s.titel && 'grid-cols-2']}>
 										{s.links.map(([p, t, x]) => (
 											<li><a href={`/${p}/`} aria-current={aktuell(p)} class:list={['block rounded-xl px-4 transition-colors hover:bg-paper/12 aria-[current]:bg-paper/12', s.titel ? 'py-2.5' : 'py-4']}><b class="block text-xl font-semibold leading-tight tracking-[-0.01em]">{t}</b><span class="mt-1 block text-[0.9375rem] leading-snug text-line">{x}</span></a></li>
@@ -61,9 +61,9 @@ const punkt = 'flex items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 p
 		<div id="menu" class="klappe lg:hidden" inert>
 			<div class="min-h-0 overflow-hidden">
 				<div class="max-h-[calc(100svh-6rem)] space-y-4 overflow-y-auto overscroll-contain px-5 pb-6 pt-3" data-lenis-prevent>
-					{menue.flatMap((m) => ('spalten' in m ? m.spalten.map((s, i) => ({ titel: s.titel ? `${m.titel} ${s.titel.replace('Für', 'für')}` : m.titel, links: [...s.links.map(([p, t]) => [p, t]), ...(i === m.spalten.length - 1 ? [[m.karte.pfad, m.karte.link]] : [])] })) : [])).map((g) => (
+					{menue.flatMap((m) => ('spalten' in m ? m.spalten.map((s, i) => ({ titel: s.titel ? `${m.titel} ${s.titel.replace('Für', 'für')}` : m.titel, pfad: 'pfad' in s ? s.pfad : '', links: [...s.links.map(([p, t]) => [p, t]), ...(i === m.spalten.length - 1 ? [[m.karte.pfad, m.karte.link]] : [])] })) : [])).map((g) => (
 						<div>
-							<p class="text-[0.9375rem] text-line/70">{g.titel}</p>
+							{g.pfad ? <a href={`/${g.pfad}/`} aria-current={aktuell(g.pfad)} class="flex items-center gap-2 py-1.5 text-[0.9375rem] text-line aria-[current]:text-blau">{g.titel}<Pfeil width="13" height="13" fill="currentColor" aria-hidden="true" /></a> : <p class="text-[0.9375rem] text-line/70">{g.titel}</p>}
 							<ul class="text-xl font-medium">
 								{g.links.map(([p, t]) => <li><a href={`/${p}/`} aria-current={aktuell(p)} class="block py-2 aria-[current]:text-blau">{t}</a></li>)}
 							</ul>

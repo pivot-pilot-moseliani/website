@@ -3,9 +3,10 @@ import Logo from './Logo.astro';
 import Knopf from './Knopf.astro';
 import { firma, menue } from '../daten';
 /* Gleiche Gruppen wie im Menü. Jeder innere Block ist eine Spalte und kann mehrere Gruppen enthalten. */
-type Gruppe = { titel: string; links: string[][] };
+type Gruppe = { titel: string; pfad?: string; links: string[][] };
 const [makler, sachverstaendige, ...rest]: Gruppe[] = menue.flatMap((m) => ('spalten' in m ? m.spalten.map((s, i) => ({
 	titel: s.titel || m.titel,
+	pfad: 'pfad' in s ? s.pfad : undefined,
 	links: [...s.links, ...(i === m.spalten.length - 1 ? [[m.karte.pfad, m.karte.link]] : [])].map(([p, t]) => [`/${p}/`, t]),
 })) : []));
 const spalten: Gruppe[][] = [
@@ -36,7 +37,7 @@ const spalten: Gruppe[][] = [
 				<div class="space-y-10">
 					{gruppen.map((g) => (
 						<div>
-							<h3 class="mb-4 text-line/60">{g.titel}</h3>
+							<h3 class="mb-4 text-line/60">{g.pfad ? <a class="hover:text-blau" href={`/${g.pfad}/`}>{g.titel}</a> : g.titel}</h3>
 							<ul class="space-y-3">
 								{g.links.map(([h, t]) => <li><a class="hover:text-blau" href={h}>{t}</a></li>)}
 							</ul>

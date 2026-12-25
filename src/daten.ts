@@ -17,7 +17,7 @@ export type Frage = { f: string; a: string };
 
 export const loesungen = [
 	{
-		slug: 'ki-telefonassistent',
+		slug: 'immobilienmakler/ki-telefonassistent',
 		demo: 'anruf',
 		farbe: 'blau',
 		kurz: 'Telefonassistent',
@@ -43,7 +43,7 @@ export const loesungen = [
 		] as Frage[],
 	},
 	{
-		slug: 'ki-rueckruf-assistent',
+		slug: 'immobilienmakler/ki-rueckruf-assistent',
 		demo: 'rueckruf',
 		farbe: 'gelb',
 		kurz: 'Rückrufassistent',
@@ -69,7 +69,7 @@ export const loesungen = [
 		] as Frage[],
 	},
 	{
-		slug: 'ki-email-assistent',
+		slug: 'immobilienmakler/ki-email-assistent',
 		demo: 'post',
 		farbe: 'gruen',
 		kurz: 'E-Mail-Assistent',
@@ -95,7 +95,7 @@ export const loesungen = [
 		] as Frage[],
 	},
 	{
-		slug: 'individueller-ki-assistent',
+		slug: 'immobilienmakler/individueller-ki-assistent',
 		demo: 'eigen',
 		farbe: 'rot',
 		kurz: 'Individueller Assistent',
@@ -132,8 +132,8 @@ export type Loesung = (typeof loesungen)[number] | (typeof loesungenSv)[number];
 
 /** Zielgruppen mit ihren Lösungsseiten: Menü, Footer, Übersicht und llms.txt. */
 export const nischen = [
-	{ name: 'Immobilienmakler', kosten: 'Was kostet ein KI-Assistent für Makler?', liste: loesungen },
-	{ name: 'Sachverständige', kosten: 'Was kostet ein KI-Assistent für Sachverständige?', liste: loesungenSv },
+	{ name: 'Immobilienmakler', pfad: 'immobilienmakler', text: 'Welche Aufgaben KI im Maklerbüro übernimmt und was beim Menschen bleibt', kosten: 'Was kostet ein KI-Assistent für Makler?', liste: loesungen },
+	{ name: 'Sachverständige', pfad: 'sachverstaendige', text: 'Welche Aufgaben KI im Sachverständigenbüro übernimmt und was beim Menschen bleibt', kosten: 'Was kostet ein KI-Assistent für Sachverständige?', liste: loesungenSv },
 ] as const;
 
 /** Projektphasen: Titel, Text, Kartenfarbe. */
@@ -203,27 +203,29 @@ export const zahlen = [
 	{ zahl: 0, von: 500, nach: ' €', text: 'fällig, bevor alles fertig ist' },
 ];
 
-/** Menü: Gruppen klappen am Desktop auf (Links in Spalten je Zielgruppe oder einfach als Liste), Einträge mit `pfad` sind direkte Links. */
+/** Menü: Gruppen klappen am Desktop auf (Links in Spalten je Zielgruppe, `pfad` führt zu deren Übersicht, oder einfach als Liste), Einträge mit `pfad` sind direkte Links. */
 export const menue = [
 	{
 		titel: 'Lösungen',
 		spalten: [
 			{
 				titel: 'Für Immobilienmakler',
+				pfad: 'immobilienmakler',
 				links: [
-					['ki-telefonassistent', 'Telefonassistent', 'Nimmt Anrufe an'],
-					['ki-rueckruf-assistent', 'Rückrufassistent', 'Meldet sich bei Interessenten'],
-					['ki-email-assistent', 'E-Mail-Assistent', 'Sortiert Ihr Postfach'],
-					['individueller-ki-assistent', 'Individueller Assistent', 'Gebaut für Ihre Abläufe'],
+					['immobilienmakler/ki-telefonassistent', 'Telefonassistent', 'Nimmt Anrufe an'],
+					['immobilienmakler/ki-rueckruf-assistent', 'Rückrufassistent', 'Meldet sich bei Interessenten'],
+					['immobilienmakler/ki-email-assistent', 'E-Mail-Assistent', 'Sortiert Ihr Postfach'],
+					['immobilienmakler/individueller-ki-assistent', 'Individueller Assistent', 'Gebaut für Ihre Abläufe'],
 				],
 			},
 			{
 				titel: 'Für Sachverständige',
+				pfad: 'sachverstaendige',
 				links: [
-					['ki-telefonassistent-sachverstaendige', 'Telefonassistent', 'Nimmt Gutachtenanfragen auf'],
-					['ki-rueckruf-assistent-sachverstaendige', 'Rückrufassistent', 'Bestätigt Ortstermine'],
-					['ki-email-assistent-sachverstaendige', 'E-Mail-Assistent', 'Ordnet Mails und Unterlagen'],
-					['individueller-ki-assistent-sachverstaendige', 'Individueller Assistent', 'Für alles rund ums Gutachten'],
+					['sachverstaendige/ki-telefonassistent', 'Telefonassistent', 'Nimmt Gutachtenanfragen auf'],
+					['sachverstaendige/ki-rueckruf-assistent', 'Rückrufassistent', 'Bestätigt Ortstermine'],
+					['sachverstaendige/ki-email-assistent', 'E-Mail-Assistent', 'Ordnet Mails und Unterlagen'],
+					['sachverstaendige/individueller-ki-assistent', 'Individueller Assistent', 'Für alles rund ums Gutachten'],
 				],
 			},
 		],
