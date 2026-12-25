@@ -3,6 +3,7 @@ import Layout from '../../layouts/Layout.astro';
 import Knopf from '../../components/Knopf.astro';
 import Bild from '../../components/Bild.astro';
 import Demo from '../../components/Demo.astro';
+import Telefon from '../../components/Telefon.astro';
 import Fragen from '../../components/Fragen.astro';
 import Weiter from '../../components/Weiter.astro';
 import { faqSchema, fragen, nischen, type Loesung } from '../../daten';
@@ -59,6 +60,8 @@ const alleFragen = [...l.fragen, ...fragen.filter((x) => /kostet|Datenschutz/.te
 		</section>
 	)}
 
+	{/* Ausgebaute Seiten bekommen einen eigenen Mittelteil, die übrigen vorerst die einfache Liste. */}
+	{l.demo === 'anruf' && i === 0 ? <Telefon nicht={l.nicht} /> : (
 	<section class="wrap" aria-labelledby="kann">
 		<h2 id="kann" class="h2" data-auf>Was er <b>übernimmt</b></h2>
 		<dl class="mt-10 grid gap-3 md:mt-14 md:grid-cols-2">
@@ -74,6 +77,7 @@ const alleFragen = [...l.fragen, ...fragen.filter((x) => /kostet|Datenschutz/.te
 			<p class="mt-3 max-w-[60ch] text-lg leading-normal text-line">{l.nicht}</p>
 		</div>
 	</section>
+	)}
 
 	<section class="abschnitt wrap">
 		<div class="mx-auto max-w-[54rem]">

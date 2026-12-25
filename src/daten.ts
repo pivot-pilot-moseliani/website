@@ -40,6 +40,9 @@ export const loesungen = [
 			{ f: 'Merken Anrufer, dass sie mit einer KI sprechen?', a: 'Ja, und das ist Absicht. Zu Beginn jedes Anrufs sagt der Assistent, dass eine KI das Gespräch führt und dass es transkribiert wird. Danach spricht er in natürlichem Ton weiter.' },
 			{ f: 'Was passiert, wenn der Assistent eine Frage nicht beantworten kann?', a: 'Dann leitet er an Ihr Büro weiter. Ist dort niemand erreichbar, nimmt er Name, Nummer und Anliegen auf und legt einen Rückrufwunsch an.' },
 			{ f: 'Kann ich meine bestehende Telefonnummer behalten?', a: 'Ja. Der Assistent wird an Ihre vorhandene Nummer angebunden. Wann er rangeht, legen wir gemeinsam fest: immer, nur bei besetzt oder nur außerhalb der Bürozeiten.' },
+			{ f: 'Welche Fragen zur Immobilie kann der Assistent beantworten?', a: 'Alle, zu denen in Ihren Objektdaten etwas steht, zum Beispiel Zimmerzahl, Fläche, Lage oder Ausstattung. Fehlt eine Angabe, rät er nicht. Er notiert die Frage, und Ihr Büro meldet sich.' },
+			{ f: 'Was macht der Assistent, wenn ein Eigentümer verkaufen möchte?', a: 'Er behandelt den Anruf nach Ihren Regeln, zum Beispiel mit direkter Weiterleitung an Sie. Sind Sie gerade nicht erreichbar, nimmt er Name, Nummer und Angaben zur Immobilie auf und legt einen Rückruf an.' },
+			{ f: 'Worin unterscheidet er sich von einem Anrufbeantworter?', a: 'Ein Anrufbeantworter nimmt nur auf. Der Assistent führt ein Gespräch, beantwortet Fragen, verschickt das Exposé und legt die Aufgabe im CRM an.' },
 		] as Frage[],
 	},
 	{
