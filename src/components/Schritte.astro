@@ -13,11 +13,12 @@ const farbe = (i: number) => `var(--color-${schritte[i][2]})`;
 				<g fill="none">
 					<g stroke="var(--color-surface-alt)"><circle cx="540" cy="540" r="485" stroke-width="48" /><circle cx="540" cy="540" r="232" stroke-width="30" /></g>
 					{[0, 1, 2, 3].map((i) => <circle data-teil="250" cx="540" cy="540" r="485" stroke={farbe(i)} stroke-width="48" pathLength="1000" stroke-dasharray="250 1000" transform={`rotate(${i * 90 - 90} 540 540)`} />)}
-					<circle data-teil="1000" cx="540" cy="540" r="232" stroke={farbe(4)} stroke-width="30" pathLength="1000" stroke-dasharray="1000 1000" transform="rotate(-90 540 540)" />
+					{/* Läuft etwas über den Startpunkt hinaus, sonst bleibt oben eine feine Naht */}
+					<path data-teil="1000" d="M540 308A232 232 0 0 1 540 772A232 232 0 0 1 540 308A232 232 0 0 1 560 308.864" stroke={farbe(4)} stroke-width="30" pathLength="1000" stroke-dasharray="1000 1000" />
 				</g>
 				<g data-teil="maske">
 					<path fill="var(--color-ink)" d="M420 480Q540 475 660 480C700 481 712 496 711 528Q713 540 711 552C712 584 700 599 660 600Q540 605 420 600C380 599 368 584 369 552Q367 540 369 528C368 496 380 481 420 480Z" />
-					<g data-augen fill={farbe(5)}>
+					<g data-augen fill="var(--color-paper)">
 						<path d="M424 550C424 530 440 519 465 519 490 519 506 530 506 550Q465 542 424 550Z" />
 						<path d="M574 550C574 530 590 519 615 519 640 519 656 530 656 550Q615 542 574 550Z" />
 					</g>
