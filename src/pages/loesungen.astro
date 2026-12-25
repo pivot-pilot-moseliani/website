@@ -1,4 +1,5 @@
 ---
+import Pfeil from '@phosphor-icons/core/bold/arrow-right-bold.svg';
 import Unterseite from '../components/Unterseite.astro';
 import Zeichen from '@phosphor-icons/core/bold/squares-four-bold.svg';
 import Kapitel from '../components/Kapitel.astro';
@@ -30,7 +31,7 @@ import { loesungenSv } from '../sachverstaendige';
 			{loesungenSv.map((l) => (
 				<li data-auf><a href={`/${l.slug}/`} class="group flex h-full flex-col justify-between gap-8 rounded-2xl p-6 md:min-h-64 md:p-9" style={`background:var(--color-${l.farbe}-hell)`}>
 					<span class="text-lg leading-normal"><b class="mb-3 block text-2xl leading-tight tracking-[-0.02em] md:text-3xl">{l.kurz}</b>{l.teaser}</span>
-					<span class="text-2xl transition-transform duration-500 ease-sanft group-hover:translate-x-2" aria-hidden="true">→</span>
+					<span class="text-2xl transition-transform duration-500 ease-sanft group-hover:translate-x-2" aria-hidden="true"><Pfeil width="28" height="28" fill="currentColor" /></span>
 				</a></li>
 			))}
 		</ul>

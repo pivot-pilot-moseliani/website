@@ -14,18 +14,14 @@ export const loesungenSv = [
 		seoTitel: 'KI-Telefonassistent für Sachverständige',
 		seoText: 'Der KI-Telefonassistent von CoSystems nimmt Anrufe im Sachverständigenbüro an, erfasst Objekt, Anlass und Frist und entlastet Immobiliengutachter.',
 		was: 'Ein KI-Telefonassistent für Sachverständige nimmt eingehende Anrufe im Gutachterbüro automatisch an und erfasst die Eckdaten einer Anfrage. Bei der Immobilienbewertung sind das vor allem Objektart, Lage, Anlass und gewünschter Termin. Sie entscheiden danach, ob und wie Sie den Auftrag annehmen.',
-		kann: [
-			['Gutachtenanfragen aufnehmen', 'Er fragt, um welche Immobilie es geht, wofür der Wert gebraucht wird und bis wann. Erbschaft, Scheidung, Verkauf oder Finanzierung: Der Anlass steht gleich dabei.'],
-			['Erste Fragen beantworten', 'Welche Unterlagen nötig sind, wie ein Auftrag abläuft oder welche Region Sie abdecken, erklärt er nach Ihren Vorgaben.'],
-			['Ortstermine vorbereiten', 'Er nimmt Terminwünsche auf und notiert, wer vor Ort die Tür öffnet und unter welcher Nummer die Person erreichbar ist.'],
-			['An die richtige Person geben', 'Banken, Gerichte, Anwälte und Privatpersonen landen bei der Kollegin oder dem Kollegen, der dafür zuständig ist.'],
-		],
 		nicht: 'Er nennt keine Werte und gibt keine fachliche Einschätzung ab, auch nicht ungefähr. Ruft jemand zu einem laufenden Gerichtsverfahren an, notiert er nur Name, Nummer und Aktenzeichen. Alles Weitere entscheiden Sie.',
 		fragen: [
 			{ f: 'Kann die KI am Telefon sagen, was meine Immobilie wert ist?', a: 'Nein, und das soll sie auch nicht. Fragt jemand nach einem Wert, erklärt der Assistent, dass dafür eine Bewertung durch die Sachverständigen nötig ist, und nimmt die Anfrage auf.' },
 			{ f: 'Wer geht ans Telefon, wenn alle beim Ortstermin sind?', a: 'Der Assistent. Er nimmt den Anruf in zwei bis drei Sekunden an, erfasst das Anliegen und legt einen Rückrufwunsch an. Dringende Anrufe kann er nach Ihren Regeln durchstellen.' },
 			{ f: 'Wie geht der Assistent mit Anrufen zu Gerichtsgutachten um?', a: 'Zurückhaltend. Er gibt keine Auskunft zum Verfahren oder zum Stand des Gutachtens. Er notiert, wer anruft und zu welchem Aktenzeichen, und übergibt an Sie. Die genauen Regeln legen Sie fest.' },
 			{ f: 'Merken Anrufer, dass sie mit einer KI sprechen?', a: 'Ja. Der Assistent sagt zu Beginn, dass eine KI das Gespräch führt und dass es transkribiert wird. Wer lieber mit einem Menschen spricht, wird weitergeleitet oder bekommt einen Rückruf.' },
+			{ f: 'Kann der Assistent Honorare nennen?', a: 'Nur, wenn Sie das möchten und feste Angaben hinterlegen. Üblicherweise nimmt er die Eckdaten auf, und das Angebot kommt von Ihnen.' },
+			{ f: 'Kann ich meine Büronummer behalten?', a: 'Ja. Der Assistent wird an Ihre vorhandene Nummer angebunden. Sie legen fest, ob er immer rangeht, nur während Ortsterminen oder nur nach Feierabend.' },
 		] as Frage[],
 	},
 	{
@@ -40,18 +36,14 @@ export const loesungenSv = [
 		seoTitel: 'KI-Rückrufassistent für Sachverständige',
 		seoText: 'Der KI-Rückrufassistent von CoSystems ruft Gutachtenanfragen zurück, bestätigt Ortstermine und erinnert an Unterlagen. Für Immobiliensachverständige.',
 		was: 'Ein KI-Rückrufassistent für Sachverständige führt Telefonate, die im Gutachterbüro immer wieder anfallen. Er meldet sich bei neuen Anfragen, klärt offene Angaben und erinnert Auftraggeber an Termine und Unterlagen. Die Antworten hält er schriftlich fest.',
-		kann: [
-			['Anfragen zurückrufen', 'Kommt über Ihre Webseite eine Anfrage herein, ruft er an und klärt Objekt, Anlass und Frist.'],
-			['An Unterlagen erinnern', 'Fehlt der Grundbuchauszug oder die Wohnflächenberechnung, fragt er beim Auftraggeber nach.'],
-			['Ortstermine bestätigen', 'Vor dem Termin ruft er kurz an und klärt, ob jemand vor Ort ist und alle Räume zugänglich sind.'],
-			['Angebote nachfassen', 'Hat sich jemand auf Ihr Angebot nicht gemeldet, fragt er nach, ob noch Interesse besteht oder etwas unklar ist.'],
-		],
 		nicht: 'Er macht keine Kaltakquise und verhandelt kein Honorar. In Gerichtsverfahren ruft er keine Beteiligten an, denn dieser Kontakt gehört in Ihre Hand.',
 		fragen: [
 			{ f: 'Welche Unterlagen kann der Assistent anfordern?', a: 'Alle, die Sie vorgeben. Bei der Immobilienbewertung sind das zum Beispiel Grundbuchauszug, Flurkarte, Baupläne, Wohnflächenberechnung, Energieausweis oder Mietverträge. Er sagt am Telefon, was fehlt und wohin es geschickt werden soll.' },
 			{ f: 'Darf der Assistent Auftraggeber automatisch anrufen?', a: 'Entscheidend ist, dass die Person angefragt oder dem Anruf zugestimmt hat. Welche Einwilligung Ihr Fall braucht, sollte Ihre Rechtsberatung prüfen. Wir bauen den Ablauf danach.' },
 			{ f: 'Was passiert, wenn jemand den Ortstermin absagt?', a: 'Der Assistent notiert die Absage und fragt nach Ausweichterminen. Sie oder Ihr Büro sehen das sofort und bestätigen den neuen Termin.' },
 			{ f: 'Wie schnell ruft er nach einer Anfrage an?', a: 'Der Anruf startet automatisch, sobald die Anfrage in Ihrem System ankommt. Zeiten, zu denen nicht angerufen werden soll, legen wir vorher fest.' },
+			{ f: 'Ruft der Assistent auch bei Gerichtsaufträgen an?', a: 'Nein. In Gerichtsverfahren ruft er keine Beteiligten an. Dieser Kontakt bleibt bei Ihnen. Eingesetzt wird er bei privaten und gewerblichen Aufträgen.' },
+			{ f: 'Kann er Ortstermine selbst verschieben?', a: 'Er fragt nach Ausweichterminen und notiert sie. Den neuen Termin bestätigen Sie oder Ihr Büro, damit er in Ihre Planung passt.' },
 		] as Frage[],
 	},
 	{
@@ -66,18 +58,14 @@ export const loesungenSv = [
 		seoTitel: 'KI-E-Mail-Assistent für Sachverständige',
 		seoText: 'Der KI-E-Mail-Assistent von CoSystems sortiert das Postfach im Gutachterbüro, prüft Unterlagen auf Vollständigkeit und schreibt Antwortentwürfe.',
 		was: 'Ein KI-E-Mail-Assistent für Sachverständige liest eingehende Nachrichten, erkennt den zugehörigen Auftrag und bereitet die Antwort vor. Er sortiert Anhänge, gleicht sie mit der Liste der benötigten Unterlagen ab und schreibt einen Entwurf, den Sie prüfen und senden.',
-		kann: [
-			['Mails dem Auftrag zuordnen', 'Adresse, Aktenzeichen oder Name genügen, und die Nachricht liegt beim richtigen Vorgang.'],
-			['Unterlagen abgleichen', 'Er sieht, welche Dokumente angekommen sind, und entwirft die Mail, die nach dem Rest fragt.'],
-			['Anfragen beantworten', 'Für neue Anfragen liegt ein Entwurf bereit, mit Ihren Rückfragen zu Objekt, Anlass und Frist.'],
-			['Auskünfte zum Stand vorbereiten', 'Fragt eine Bank oder ein Eigentümer, wie weit das Gutachten ist, entwirft er eine Antwort aus Ihren Angaben.'],
-		],
 		nicht: 'Er verschickt normalerweise nichts ohne Ihre Freigabe und schreibt keine Gutachten. Post von Gerichten legt er Ihnen vor, statt eine Antwort zu entwerfen.',
 		fragen: [
 			{ f: 'Erkennt die KI, welche Unterlagen für ein Gutachten fehlen?', a: 'Sie gleicht die Anhänge mit der Liste ab, die Sie je Auftragsart festlegen. Fehlt etwas, liegt eine Nachfrage als Entwurf bereit. Ob ein Dokument inhaltlich ausreicht, prüfen Sie.' },
 			{ f: 'Was passiert mit vertraulichen Dokumenten?', a: 'Vor dem Start schließen wir einen Vertrag zur Auftragsverarbeitung. Darin steht, welche Daten verarbeitet werden und welche Dienste beteiligt sind. Welche Postfächer und Ordner der Assistent sehen darf, bestimmen Sie.' },
 			{ f: 'Funktioniert das mit Outlook und Gmail?', a: 'Ja. Der Assistent arbeitet in Ihrem vorhandenen Postfach, zum Beispiel in Outlook oder Gmail. Sie brauchen kein neues Mailprogramm.' },
 			{ f: 'Verschickt die KI E-Mails in meinem Namen?', a: 'Nicht ohne Sie. Der Assistent legt Entwürfe in Ihr Postfach, Sie prüfen und senden. Einzelne Standardmails, etwa eine Eingangsbestätigung, lassen sich auf Wunsch automatisieren.' },
+			{ f: 'Wie erkennt der Assistent den richtigen Auftrag?', a: 'An Angaben wie Objektadresse, Aktenzeichen oder Name des Auftraggebers. Passt eine Mail zu keinem Auftrag oder zu mehreren, legt er sie Ihnen zur Prüfung vor.' },
+			{ f: 'Was passiert mit E-Mails vom Gericht?', a: 'Sie werden markiert und Ihnen vorgelegt. Der Assistent entwirft dazu keine Antwort und gibt keine Auskunft zum Verfahren.' },
 		] as Frage[],
 	},
 	{
@@ -98,18 +86,14 @@ export const loesungenSv = [
 			['Worauf warten Sie ständig?', 'Fehlende Dokumente und offene Rückmeldungen halten Aufträge auf. Das Nachfragen lässt sich abgeben.'],
 			['Welche Anfragen werden nie ein Auftrag?', 'Auch sie kosten Zeit. Ein Assistent kann vorab klären, ob Region, Objektart und Frist zu Ihnen passen.'],
 		],
-		kann: [
-			['Objektdaten übertragen', 'Zum Beispiel Flächen, Baujahr und Mieten aus PDFs in Ihre Vorlage eintragen. Sie prüfen die Werte, bevor Sie damit rechnen.'],
-			['Angebote vorbereiten', 'Zum Beispiel aus Objektart, Anlass und Umfang ein Angebot nach Ihren Regeln entwerfen.'],
-			['Akten anlegen', 'Zum Beispiel Ordner, Aktenzeichen und Unterlagenliste für jeden neuen Auftrag erstellen.'],
-			['Fristen im Blick behalten', 'Zum Beispiel jeden Morgen zeigen, welche Abgaben anstehen und wo noch etwas fehlt.'],
-		],
 		nicht: 'Er ermittelt keinen Verkehrswert und ersetzt kein Urteil. Ein Gutachten erstatten Sie persönlich. Wenn sich eine Aufgabe nicht zum Automatisieren eignet, sagen wir das im Gespräch, bevor Kosten entstehen.',
 		fragen: [
 			{ f: 'Kann eine KI Immobiliengutachten schreiben?', a: 'Unsere Assistenten tun das nicht. Sie bereiten Daten und Unterlagen vor. Bewertung, Begründung und Unterschrift sind Ihre Aufgabe, bei Gerichtsgutachten verlangt das auch die Zivilprozessordnung.' },
 			{ f: 'Muss ich den Einsatz von KI im Gutachten angeben?', a: 'Das hängt vom Auftrag ab und davon, wofür die KI genutzt wurde. Bei Gerichtsaufträgen müssen Sie Hilfe offenlegen, die über untergeordnete Dienste hinausgeht. Klären Sie den Einzelfall mit Ihrer Rechtsberatung oder Ihrer Bestellungskörperschaft.' },
 			{ f: 'Funktioniert das mit meiner Bewertungssoftware?', a: 'Wenn das Programm eine Schnittstelle oder einen Import anbietet, meistens ja. Das prüfen wir vor dem Angebot. Ohne Schnittstelle kann der Assistent die Daten so aufbereiten, dass Sie sie nur noch übernehmen.' },
 			{ f: 'Lohnt sich das auch für ein kleines Büro?', a: 'Das hängt davon ab, wie oft eine Aufgabe vorkommt. Notieren Sie eine Woche lang, was sich wiederholt und wie lange es dauert. Im Erstgespräch rechnen wir gemeinsam durch, ob sich der Aufbau lohnt.' },
+			{ f: 'Wie prüfe ich, ob die Daten richtig übertragen wurden?', a: 'Sie vergleichen die Werte mit dem Original, bevor Sie damit rechnen. Auf Wunsch notiert der Assistent zu jeder Angabe, aus welchem Dokument sie stammt. Was er nicht sicher lesen kann, lässt er offen.' },
+			{ f: 'Womit fangen die meisten Büros am besten an?', a: 'Mit einer Aufgabe, die bei jedem Auftrag gleich abläuft, zum Beispiel dem Anlegen der Akte oder dem Übertragen von Objektdaten. Dort zeigt sich am schnellsten, ob der Assistent hilft.' },
 		] as Frage[],
 	},
 ] as const;

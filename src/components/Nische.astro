@@ -1,4 +1,5 @@
 ---
+import Pfeil from '@phosphor-icons/core/bold/arrow-right-bold.svg';
 import Unterseite from './Unterseite.astro';
 import Punkte from './Punkte.astro';
 import { fragen, nischen, type Frage } from '../daten';
@@ -44,7 +45,7 @@ const kosten = fragen.find((x) => /kostet/.test(x.f))!;
 							<b class="mittel block max-w-[18ch] text-balance">{situationen[i][0]}</b>
 							<span class="mt-4 block max-w-[42ch] text-lg leading-normal md:text-xl md:leading-normal">{situationen[i][1]}</span>
 						</span>
-						<span class="flex items-center gap-4 text-lg font-semibold md:text-xl"><span class="grid size-12 place-items-center rounded-full text-2xl transition-transform duration-500 ease-sanft group-hover:translate-x-2" style={`background:var(--color-${l.farbe})`} aria-hidden="true">→</span>{l.kurz}</span>
+						<span class="flex items-center gap-4 text-lg font-semibold md:text-xl"><span class="grid size-12 place-items-center rounded-full text-2xl transition-transform duration-500 ease-sanft group-hover:translate-x-2" style={`background:var(--color-${l.farbe})`} aria-hidden="true"><Pfeil width="22" height="22" fill="currentColor" /></span>{l.kurz}</span>
 					</a>
 				</li>
 			))}

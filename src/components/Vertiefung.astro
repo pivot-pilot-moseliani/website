@@ -1,0 +1,175 @@
+---
+import Minus from '@phosphor-icons/core/bold/minus-bold.svg';
+import Pfeil from '@phosphor-icons/core/bold/arrow-right-bold.svg';
+import Punkte from './Punkte.astro';
+import type { Vertiefung } from '../vertiefung';
+import type { Loesung } from '../daten';
+/** Mittelteil der Lösungsseiten. Inhalte stehen in vertiefung.ts, das Herzstück wechselt je Assistent. */
+interface Props { v: Vertiefung; farbe: Loesung['farbe']; nicht: string }
+const { v, farbe, nicht } = Astro.props;
+const { kern, ergebnis, regeln } = v;
+const andere = ['gelb', 'gruen', 'rot', 'blau'].filter((f) => f !== farbe).map((f) => `${f}-hell`);
+const kacheln = [farbe, `${farbe}-hell`, ...andere, `${farbe}-hell`];
+const lauf = 'text-lg leading-normal md:text-xl md:leading-normal';
+---
+
+<div style={`--farbe:var(--color-${farbe});--hell:var(--color-${farbe}-hell)`}>
+	<section aria-labelledby="beispiel">
+		<div class="wrap mb-10 md:mb-14">
+			<h2 id="beispiel" class="h2" data-auf>{kern.h2[0]} <b>{kern.h2[1]}</b></h2>
+			<p class:list={['mt-5 max-w-[56ch] text-pretty text-muted', lauf]} data-auf>{kern.text}</p>
+		</div>
+		<div class="px-2 md:px-3">
+			<div class="rounded-2xl bg-(--hell) p-5 md:p-10 lg:p-14">
+				{kern.art === 'gespraech' && (
+					<ol class="grid gap-14 md:gap-20">
+						{kern.schritte.map((s) => (
+							<li class="grid items-center gap-6 lg:grid-cols-[1fr_1.15fr] lg:gap-16">
+								<div data-auf>
+									<h3 class="mittel max-w-[16ch]">{s.titel}</h3>
+									<p class:list={['mt-4 max-w-[42ch]', lauf]}>{s.text}</p>
+								</div>
+								<div class="flex flex-col gap-2.5" data-auf>
+									{s.saetze.map(([wer, t]) => <p class:list={['satz', wer]}><span class="sr-only">{wer === 'ki' ? 'Assistent: ' : 'Anruferin: '}</span>{t}</p>)}
+								</div>
+							</li>
+						))}
+					</ol>
+				)}
+				{kern.art === 'zeitstrahl' && (
+					<ol>
+						{kern.schritte.map(([zeit, titel, text]) => (
+							<li class="station" data-auf>
+								<p class="zeit">{zeit}</p>
+								<div class="pb-12 md:pb-16">
+									<h3 class="mittel">{titel}</h3>
+									<p class:list={['mt-3 max-w-[50ch]', lauf]}>{text}</p>
+								</div>
+							</li>
+						))}
+					</ol>
+				)}
+				{kern.art === 'postfach' && (
+					<ul class="grid gap-8 md:gap-5">
+						{kern.mails.map(([absender, betreff, label, f, text]) => (
+							<li class="grid items-center gap-4 lg:grid-cols-[1.15fr_1fr] lg:gap-12" data-auf>
+								<div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 rounded-xl bg-paper p-5 md:px-7 md:py-6">
+									<div><h3 class="text-xl font-bold leading-tight tracking-[-0.02em] md:text-2xl">{betreff}</h3><p class="mt-1 text-lg text-muted">{absender}</p></div>
+									<span class="rounded-full px-4 py-1.5 font-semibold" style={`background:var(--color-${f})`}>{label}</span>
+								</div>
+								<p class="max-w-[44ch] px-1 text-lg leading-normal">{text}</p>
+							</li>
+						))}
+					</ul>
+				)}
+				{kern.art === 'baukasten' && (
+					<ul class="grid gap-14 md:gap-16">
+						{kern.beispiele.map(([titel, ...teile]) => (
+							<li data-auf>
+								<h3 class="mittel mb-5 md:mb-7">{titel}</h3>
+								<dl class="grid gap-2 md:gap-3 lg:grid-cols-3">
+									{teile.map((x, i) => (
+										<div class:list={['rounded-xl p-6 md:p-8', i === 1 ? 'bg-(--farbe)' : 'bg-paper']}>
+											<dt class="flex items-center justify-between gap-4 text-lg font-bold">{['Das passiert', 'Das macht der Assistent', 'Das machen Sie'][i]}{i < 2 && <Pfeil width="22" height="22" fill="currentColor" aria-hidden="true" class="shrink-0 max-lg:rotate-90" />}</dt>
+											<dd class:list={['mt-3 max-w-[40ch]', lauf]}>{x}</dd>
+										</div>
+									))}
+								</dl>
+							</li>
+						))}
+					</ul>
+				)}
+				<div class="mt-14 grid gap-8 rounded-xl bg-paper p-6 md:mt-20 md:p-10 lg:grid-cols-[1fr_1.15fr] lg:gap-16" data-auf>
+					<div>
+						<h3 class="mittel max-w-[18ch]">{ergebnis.titel}</h3>
+						<p class:list={['mt-4 max-w-[42ch] text-muted', lauf]}>{ergebnis.text}</p>
+						<a class="link mt-6 inline-block text-lg" href={`/${ergebnis.link[0]}/`}>{ergebnis.link[1]}</a>
+					</div>
+					{ergebnis.zeilen && (
+						<dl class="grid content-center gap-5 text-lg md:text-xl">
+							{ergebnis.zeilen.map(([t, x]) => <div class="grid gap-x-6 sm:grid-cols-[10rem_1fr]"><dt class="text-muted">{t}</dt><dd class="font-semibold leading-snug">{x}</dd></div>)}
+						</dl>
+					)}
+					{ergebnis.brief && <div class:list={['grid gap-4 rounded-xl bg-surface-alt p-5 md:p-8', lauf]}>{ergebnis.brief.map((x) => <p class="whitespace-pre-line">{x}</p>)}</div>}
+				</div>
+			</div>
+		</div>
+	</section>
+
+	{v.wechsel && (
+		<section class="wrap pt-24 md:pt-36" aria-labelledby="wechsel">
+			<h2 id="wechsel" class="h2 mb-10 md:mb-14" data-auf>Was sich <b>in Ihrem Büro ändert</b></h2>
+			<div class="grid gap-12 md:gap-14">
+				{v.wechsel.map(([wann, bisher, danach]) => (
+					<div data-auf>
+						<h3 class="mb-4 text-2xl font-bold leading-tight tracking-[-0.02em] md:mb-5 md:text-3xl">{wann}</h3>
+						<div class="grid gap-2 md:grid-cols-2 md:gap-3">
+							<p class:list={['rounded-2xl bg-surface-alt p-6 md:p-8', lauf]}><b class="mb-2 block text-muted">Bisher</b>{bisher}</p>
+							<p class:list={['rounded-2xl bg-(--farbe) p-6 md:p-8', lauf]}><b class="mb-2 block">Mit Assistent</b>{danach}</p>
+						</div>
+					</div>
+				))}
+			</div>
+		</section>
+	)}
+
+	<section class="pt-24 md:pt-36" aria-labelledby="kann">
+		<div class="wrap mb-10 md:mb-14"><h2 id="kann" class="h2" data-auf>{v.kannTitel[0]} <b>{v.kannTitel[1]}</b></h2></div>
+		<div class="grid gap-2 px-2 md:gap-3 md:px-3">
+			<dl class="grid gap-2 md:grid-cols-2 md:gap-3 xl:grid-cols-3">
+				{v.kann.map(([Icon, t, x], i) => (
+					<div class="flex flex-col rounded-2xl p-6 md:min-h-72 md:p-10" style={`background:var(--color-${kacheln[i]})`} data-auf>
+						<dt class="flex flex-1 flex-col justify-between gap-10 text-2xl font-bold leading-tight tracking-[-0.02em] md:text-3xl"><Icon width="40" height="40" fill="currentColor" aria-hidden="true" />{t}</dt>
+						<dd class="mt-3 max-w-[38ch] text-lg leading-normal">{x}</dd>
+					</div>
+				))}
+			</dl>
+			<div class="grid gap-5 rounded-2xl bg-ink p-6 text-paper md:p-10 lg:grid-cols-2 lg:gap-16 lg:p-14" data-auf>
+				<h3 class="mittel">Was er nicht macht</h3>
+				<p class:list={['max-w-[52ch] text-line', lauf]}>{nicht}</p>
+			</div>
+		</div>
+	</section>
+
+	<section class="wrap pt-24 md:pt-36" aria-labelledby="regeln">
+		<h2 id="regeln" class="h2" data-auf>{regeln.h2[0]} <b>{regeln.h2[1]}</b></h2>
+		<p class:list={['mt-5 max-w-[56ch] text-pretty text-muted', lauf]} data-auf>{regeln.text}</p>
+		<dl class="mt-10 grid gap-9 md:mt-14 md:grid-cols-3 md:gap-10">
+			{regeln.punkte.map(([t, x]) => <div data-auf><dt class="mittel">{t}</dt><dd class="mt-3 max-w-[34ch] text-lg leading-normal text-muted">{x}</dd></div>)}
+		</dl>
+	</section>
+
+	<section class="pt-24 md:pt-36" aria-labelledby="passt">
+		<div class="wrap mb-10 md:mb-14"><h2 id="passt" class="h2" data-auf>Passt das <b>zu Ihrem Büro?</b></h2></div>
+		<div class="grid gap-2 px-2 md:gap-3 md:px-3 lg:grid-cols-2">
+			<div class="rounded-2xl bg-gruen p-6 md:p-10 lg:p-14" data-auf>
+				<h3 class="mittel">Lohnt sich, wenn</h3>
+				<Punkte class="mt-8 md:mt-12" liste={v.passt} />
+			</div>
+			<div class="rounded-2xl bg-surface-alt p-6 md:p-10 lg:p-14" data-auf>
+				<h3 class="mittel">Eher nicht, wenn</h3>
+				<Punkte icon={Minus} class="mt-8 md:mt-12" liste={v.passtNicht} />
+				<p class="mt-8 max-w-[44ch] text-lg leading-normal text-muted">{v.tipp}</p>
+			</div>
+		</div>
+	</section>
+</div>
+
+<style>
+	/* Sprechblasen: links der Assistent, rechts die Anruferin */
+	.satz { width: fit-content; max-width: 88%; border-radius: var(--radius-2xl); padding: 1rem 1.35rem; font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem); font-weight: 500; line-height: 1.4; text-wrap: pretty; }
+	.ki { border-bottom-left-radius: 0.25rem; background: var(--color-paper); }
+	.du { align-self: flex-end; border-bottom-right-radius: 0.25rem; background: var(--color-ink); color: var(--color-paper); }
+	/* Zeitstrahl: Linie läuft von Punkt zu Punkt und endet beim letzten */
+	.station { position: relative; padding-left: 2.75rem; }
+	.station::before { content: ''; position: absolute; left: 0; top: 0.2rem; width: 1.5rem; height: 1.5rem; border-radius: 50%; background: var(--color-ink); }
+	.station:not(:last-child)::after { content: ''; position: absolute; left: calc(0.75rem - 1.5px); top: 0.9rem; bottom: -0.9rem; width: 3px; background: var(--color-ink); }
+	.station:last-child > div { padding-bottom: 0; }
+	.zeit { margin-bottom: 0.5rem; font-size: 1.25rem; font-weight: 600; line-height: 1.9rem; }
+	@media (min-width: 1024px) {
+		.station { display: grid; grid-template-columns: 15rem 1fr; padding-left: 4rem; }
+		.station::before { top: 0.7rem; }
+		.station:not(:last-child)::after { top: 1.4rem; bottom: -1.4rem; }
+		.zeit { font-size: 1.5rem; line-height: 2.9rem; }
+	}
+</style>

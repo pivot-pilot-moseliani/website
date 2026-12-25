@@ -1,4 +1,5 @@
 ---
+import Pfeil from '@phosphor-icons/core/bold/arrow-right-bold.svg';
 /** Linkkacheln am Seitenende: verwandte Seiten. */
 interface Props { links: readonly (readonly [pfad: string, titel: string])[] }
 ---
@@ -6,7 +7,7 @@ interface Props { links: readonly (readonly [pfad: string, titel: string])[] }
 <nav class="wrap pb-20 md:pb-28" aria-label="Weiterlesen">
 	<ul class="grid gap-3 md:grid-cols-2">
 		{Astro.props.links.map(([p, t]) => (
-			<li><a href={`/${p}/`} class="group flex h-full items-center justify-between gap-6 rounded-2xl bg-surface-alt p-6 text-xl font-bold leading-tight tracking-[-0.02em] md:p-9 md:text-2xl">{t}<span class="text-action transition-transform duration-500 ease-sanft group-hover:translate-x-2" aria-hidden="true">→</span></a></li>
+			<li><a href={`/${p}/`} class="group flex h-full items-center justify-between gap-6 rounded-2xl bg-surface-alt p-6 text-xl font-bold leading-tight tracking-[-0.02em] md:p-9 md:text-2xl">{t}<span class="text-action transition-transform duration-500 ease-sanft group-hover:translate-x-2" aria-hidden="true"><Pfeil width="24" height="24" fill="currentColor" /></span></a></li>
 		))}
 	</ul>
 </nav>

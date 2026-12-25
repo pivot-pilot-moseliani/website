@@ -29,12 +29,6 @@ export const loesungen = [
 		seoTitel: 'KI-Telefonassistent für Immobilienmakler',
 		seoText: 'Der KI-Telefonassistent von CoSystems nimmt jeden Anruf in 2 bis 3 Sekunden an, gibt Auskunft zum Objekt und trägt alles in Ihr Makler-CRM ein.',
 		was: 'Ein KI-Telefonassistent für Immobilienmakler nimmt eingehende Anrufe automatisch an, führt ein natürliches Gespräch und gibt das Ergebnis an die Software des Büros weiter. Er arbeitet rund um die Uhr, auch während Besichtigungen und am Wochenende.',
-		kann: [
-			['Objekt erkennen', 'Über Objektnummer, Ort oder Kaufpreis findet er heraus, um welche Immobilie es geht.'],
-			['Exposé verschicken', 'Er nimmt Name und E-Mail-Adresse auf und schickt die Unterlagen direkt zu.'],
-			['Richtig weiterleiten', 'Eigentümer, Bewerber oder Neubau-Interessenten landen bei der zuständigen Person.'],
-			['Rückrufe notieren', 'Außerhalb der Bürozeiten entsteht aus dem Anruf eine Aufgabe in Ihrem CRM.'],
-		],
 		nicht: 'Er hält niemanden hin. Wer einen Menschen sprechen möchte, wird weitergeleitet oder bekommt einen Rückruf. Verhandlungen und verbindliche Zusagen bleiben bei Ihnen.',
 		fragen: [
 			{ f: 'Merken Anrufer, dass sie mit einer KI sprechen?', a: 'Ja, und das ist Absicht. Zu Beginn jedes Anrufs sagt der Assistent, dass eine KI das Gespräch führt und dass es transkribiert wird. Danach spricht er in natürlichem Ton weiter.' },
@@ -58,17 +52,13 @@ export const loesungen = [
 		seoTitel: 'KI-Rückrufassistent für Immobilienmakler',
 		seoText: 'Der KI-Rückrufassistent von CoSystems ruft neue Interessenten sofort an, qualifiziert Anfragen und erinnert Kunden an Termine. Für Immobilienmakler gebaut.',
 		was: 'Ein KI-Rückrufassistent für Immobilienmakler ruft Interessenten selbstständig an, sobald eine Anfrage eingeht. Er klärt, was gesucht wird, hält die Antworten fest und übergibt vorbereitete Kontakte an das Büro.',
-		kann: [
-			['Sofort zurückrufen', 'Eine Anfrage auf Ihrer Webseite löst den Anruf automatisch aus.'],
-			['Vorab klären', 'Budget, Lage und Zeitplan stehen fest, bevor Sie selbst sprechen.'],
-			['Alte Kontakte wecken', 'Er fragt bei früheren Interessenten nach, ob sie noch suchen.'],
-			['An Termine erinnern', 'Bestandskunden bekommen vor dem Termin einen kurzen Anruf.'],
-		],
 		nicht: 'Er macht keine Kaltakquise. Angerufen werden Menschen, die bei Ihnen angefragt haben oder dem Anruf zugestimmt haben.',
 		fragen: [
 			{ f: 'Wie schnell ruft der Assistent nach einer Anfrage an?', a: 'Der Anruf startet automatisch, sobald die Anfrage in Ihrem System ankommt. Uhrzeiten, zu denen nicht angerufen werden soll, legen wir vorher fest.' },
 			{ f: 'Ist es erlaubt, Interessenten automatisch anzurufen?', a: 'Entscheidend ist, dass die Person angefragt oder dem Anruf zugestimmt hat. Welche Einwilligung Ihr Fall braucht, sollte Ihre Rechtsberatung prüfen. Wir bauen den Ablauf danach.' },
 			{ f: 'Woher kennt der Assistent die Kontakte?', a: 'Aus Ihrem CRM, Ihrem Webformular oder einer Liste, die Sie freigeben. Die Ergebnisse schreibt er an dieselbe Stelle zurück.' },
+			{ f: 'Was passiert, wenn niemand ans Telefon geht?', a: 'Dann versucht er es später noch einmal. Wie oft und in welchem Abstand, legen Sie fest. Bleibt es dabei, sehen Sie im CRM, dass der Kontakt nicht erreicht wurde.' },
+			{ f: 'Sagt der Assistent, dass er eine KI ist?', a: 'Ja, gleich zu Beginn. Er nennt den Namen Ihres Büros, sagt, dass eine KI spricht und dass das Gespräch transkribiert wird. Wer lieber mit einem Menschen reden möchte, bekommt einen Rückruf von Ihnen.' },
 		] as Frage[],
 	},
 	{
@@ -84,17 +74,13 @@ export const loesungen = [
 		seoTitel: 'KI-E-Mail-Assistent für Immobilienmakler',
 		seoText: 'Der KI-E-Mail-Assistent von CoSystems sortiert Ihr Postfach, leitet Mails weiter und schreibt Antwortentwürfe. Gebaut für Immobilienmakler.',
 		was: 'Ein KI-E-Mail-Assistent für Immobilienmakler liest eingehende Nachrichten, erkennt das Anliegen und bereitet den nächsten Schritt vor. Er sortiert, leitet weiter, entwirft Antworten und trägt wichtige Angaben ins CRM ein.',
-		kann: [
-			['Postfach sortieren', 'Jede Mail bekommt das passende Label, sobald sie eintrifft.'],
-			['Antworten entwerfen', 'Der Entwurf liegt im Postfach. Sie lesen, ändern und senden.'],
-			['Irrläufer weiterleiten', 'Rechnungen gehen an die Buchhaltung, Mängel an den Dienstleister.'],
-			['Team benachrichtigen', 'Wer zuständig ist, erfährt sofort, dass etwas ansteht.'],
-		],
 		nicht: 'Er verschickt normalerweise keine Antworten von allein. Entwürfe bleiben Entwürfe, bis ein Mensch sie freigibt.',
 		fragen: [
 			{ f: 'Verschickt die KI E-Mails in meinem Namen?', a: 'Nicht ohne Sie. Der Assistent legt Entwürfe in Ihr Postfach. Sie prüfen und senden. Einzelne Standardmails lassen sich auf Wunsch automatisieren.' },
 			{ f: 'Funktioniert das mit Outlook und Gmail?', a: 'Der Assistent arbeitet in Ihrem vorhandenen Postfach, zum Beispiel in Outlook oder Gmail. Sie brauchen kein neues Mailprogramm.' },
 			{ f: 'Was macht der Assistent bei unklaren E-Mails?', a: 'Er rät nicht. Mails, die er nicht sicher zuordnen kann, bleiben sichtbar für Ihr Team liegen.' },
+			{ f: 'Klingen die Antworten nach unserem Büro?', a: 'Das ist das Ziel. Wir richten die Entwürfe an Ihren eigenen Mails aus: Anrede, Ton, übliche Formulierungen und Signatur. In der Testphase korrigieren wir, was noch nicht passt.' },
+			{ f: 'Kann der Assistent mit mehreren Postfächern arbeiten?', a: 'Ja, wenn Sie ihm den Zugriff geben. Häufig sind das ein gemeinsames Postfach wie info@ und einzelne persönliche. Welche dazugehören, bestimmen Sie.' },
 		] as Frage[],
 	},
 	{
@@ -116,17 +102,13 @@ export const loesungen = [
 			['Was bleibt oft liegen?', 'Alles, was wichtig ist und trotzdem ständig nach hinten rutscht, gehört auf die Liste.'],
 			['Was hält Ihr Team auf?', 'Fragen Sie herum. Wer die Arbeit macht, kennt die besten Beispiele.'],
 		],
-		kann: [
-			['Texte vorbereiten', 'Zum Beispiel Exposétexte aus vorhandenen Objektdaten, die Sie vor der Veröffentlichung prüfen.'],
-			['Unterlagen einsammeln', 'Zum Beispiel fehlende Dokumente bei Eigentümern anfragen und daran erinnern.'],
-			['Daten übertragen', 'Zum Beispiel Angaben aus Formularen, PDFs oder Mails in Ihr CRM eintragen.'],
-			['Übersichten erstellen', 'Zum Beispiel jeden Morgen zusammenfassen, welche Anfragen noch offen sind.'],
-		],
 		nicht: 'Nicht jede Idee lohnt sich. Braucht eine Aufgabe Fingerspitzengefühl oder fällt sie nur selten an, raten wir davon ab. Das sagen wir im Gespräch, bevor Kosten entstehen.',
 		fragen: [
 			{ f: 'Wie bereite ich mich auf das Gespräch vor?', a: 'Notieren Sie eine Woche lang, was sich wiederholt und wie viel Zeit es kostet. Stichworte reichen. Ob etwas technisch machbar ist, müssen Sie nicht wissen, das prüfen wir.' },
 			{ f: 'Was ist, wenn mir nichts einfällt?', a: 'Dann gehen wir im Erstgespräch gemeinsam eine typische Woche durch. Meist zeigen sich dabei schnell die ersten Aufgaben.' },
 			{ f: 'Welche Aufgaben lassen sich automatisieren?', a: 'Aufgaben, die regelmäßig vorkommen, klaren Regeln folgen und mit digitalen Daten arbeiten. Entscheidungen, Verhandlungen und persönliche Beratung bleiben bei Ihnen.' },
+			{ f: 'Was unterscheidet ihn von ChatGPT?', a: 'ChatGPT wartet, bis jemand eine Frage eintippt. Ein individueller Assistent ist mit Ihren Programmen verbunden und startet von selbst, zum Beispiel wenn eine neue Immobilie angelegt wird.' },
+			{ f: 'Können wir später etwas ändern?', a: 'Ja. Abläufe ändern sich, und der Assistent lässt sich anpassen. Das können Sie mit der Anleitung selbst machen oder an uns abgeben.' },
 		] as Frage[],
 	},
 ] as const;
