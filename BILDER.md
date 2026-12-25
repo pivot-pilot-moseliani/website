@@ -69,6 +69,11 @@ werben, fällt ein KI-Porträt negativ auf.
 `referenz-1`, `referenz-2`, `referenz-3`: echte Fotos aus den Büros der Kunden, mit deren Freigabe. Bitte nicht
 generieren, die Seite soll ja etwas belegen.
 
+## Kundenstimme (Startseite, Hochformat 4:5, 1600 × 2000)
+
+`kundenstimme`: echtes Foto des Kunden, der zitiert wird, mit dessen Freigabe. Nicht generieren. Am besten im eigenen
+Büro, Blick in die Kamera, Tageslicht, ab Hüfte. Zitat, Name und Unternehmen stehen in `src/daten.ts` unter `stimme`.
+
 ## Hero-Video
 
 Dateien in `src/assets/video/` ablegen:

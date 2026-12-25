@@ -175,6 +175,14 @@ export const seiten = [
 	['fragen', 'Fragen', 'Antworten auf alle häufigen Fragen'],
 ] as const;
 
+/* PLATZHALTER: echtes Zitat, Name und Unternehmen eintragen, sobald der Kunde zugestimmt hat.
+   Etwa 20 bis 35 Wörter. Foto: src/assets/bilder/kundenstimme.jpg */
+export const stimme = {
+	text: 'Hier steht das Zitat des Kunden. Am besten zwei bis drei kurze Sätze: was vorher Zeit gekostet hat, was die KI jetzt übernimmt und was sich im Büro geändert hat.',
+	name: 'Vorname Nachname',
+	firma: 'Name des Unternehmens',
+};
+
 /* PLATZHALTER: durch echte Kundennamen ersetzen, sobald die Freigaben da sind.
    Optional mit Logo: Datei in public/kunden/ ablegen und als `logo` eintragen. */
 export const kunden: { name: string; logo?: string }[] = [

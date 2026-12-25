@@ -1,0 +1,19 @@
+---
+import Bild from './Bild.astro';
+import { stimme } from '../daten';
+/** Referenz eines Kunden: links Foto, rechts Zitat mit Name und Unternehmen. Inhalt steht in daten.ts. */
+---
+
+<section class="wrap pt-24 md:pt-36" aria-label="Das sagt ein Kunde">
+	<figure class="grid items-center gap-8 md:grid-cols-[1fr_1.35fr] md:gap-12 lg:gap-20">
+		<div data-auf><Bild id="kundenstimme" alt={`${stimme.name}, ${stimme.firma}`} mass="4:5, echtes Foto des Kunden" farbe="var(--color-gruen-hell)" class="relative aspect-[4/5] rounded-2xl" sizes="(min-width: 768px) 42vw, 92vw" /></div>
+		<div data-auf>
+			<blockquote><p class="zitat font-medium">„{stimme.text}“</p></blockquote>
+			<figcaption class="mt-8 text-lg leading-snug md:mt-10 md:text-xl"><b class="block">{stimme.name}</b><span class="text-muted">{stimme.firma}</span></figcaption>
+		</div>
+	</figure>
+</section>
+
+<style>
+	.zitat { font-size: clamp(1.5rem, 1.05rem + 1.9vw, 2.75rem); line-height: 1.22; letter-spacing: -0.02em; }
+</style>
