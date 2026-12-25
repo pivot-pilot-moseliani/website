@@ -27,7 +27,7 @@ const stationen = [
 		<div class="fenster">
 			<ol>
 				{stationen.map(([farbe, titel, text], i) => (
-					<li style={`--farbe:var(--color-${farbe})`}>
+					<li style={`--farbe:var(--color-${farbe});--stand:${i / (stationen.length - 1)}`}>
 						<Bild id={`geschichte-${i + 1}`} alt={titel} mass="Motion Design" farbe={`var(--color-${farbe}-hell)`} class="flaeche relative rounded-2xl" sizes="(min-width: 1024px) 56vw, 92vw" />
 						<div class="linie" aria-hidden="true"></div>
 						<div>
@@ -45,22 +45,23 @@ const stationen = [
 </Unterseite>
 
 <style>
-	ol { display: grid; gap: 4rem; padding-inline: 1.25rem; }
+	ol { --rand: 1.25rem; display: grid; gap: 4rem; padding-inline: var(--rand); }
 	.spur { margin-bottom: 6rem; }
 	li :global(.flaeche) { aspect-ratio: 16 / 10; }
-	/* Ring aus dem Logo auf der Zeitlinie */
+	/* Zeitlinie über die ganze Breite. Der Ring aus dem Logo rückt mit jeder Station weiter nach rechts (--stand: 0 bis 1). */
 	.linie { position: relative; height: 2.5rem; margin-block: 1.25rem; }
-	.linie::before { content: ''; position: absolute; left: 0; right: -1.25rem; top: 50%; height: 0.25rem; margin-top: -0.125rem; background: var(--color-line); }
-	li:last-child .linie::before { right: 0; }
-	.linie::after { content: ''; position: absolute; left: 0; top: 0; width: 2.5rem; height: 2.5rem; border: 0.5rem solid var(--farbe); border-radius: 50%; background: var(--color-paper); }
-	@media (min-width: 768px) { ol { padding-inline: 2.5rem; } .linie::before { right: -2.5rem; } }
+	.linie::before { content: ''; position: absolute; inset-inline: calc(var(--rand) * -1); top: 50%; height: 0.25rem; margin-top: -0.125rem; background: var(--color-line); }
+	.linie::after { content: ''; position: absolute; left: calc((100% - 2.5rem) * var(--stand)); top: 0; width: 2.5rem; height: 2.5rem; border: 0.5rem solid var(--farbe); border-radius: 50%; background: var(--color-paper); }
+	@media (min-width: 768px) { ol { --rand: 2.5rem; } }
 	/* Großer Schirm: Die Zeitlinie bleibt stehen und fährt beim Scrollen seitlich durch. Gleiche Bedingung in motion.ts */
 	@media (min-width: 1024px) and (min-height: 640px) {
 		:global(.motion) .fenster { position: sticky; top: 0; display: flex; align-items: center; height: 100svh; padding-top: 5rem; overflow: clip; }
-		:global(.motion) ol { display: flex; width: max-content; gap: 1.5rem; padding-inline: max(2.5rem, calc(50vw - 640px + 2.5rem)); }
+		:global(.motion) ol { display: flex; width: max-content; gap: 1.5rem; --rand: max(2.5rem, calc(50vw - 640px + 2.5rem)); }
 		:global(.motion) li { width: min(58vw, 56rem); }
 		:global(.motion) li :global(.flaeche) { aspect-ratio: auto; height: min(44svh, 30rem); }
-		:global(.motion) .linie::before { right: -1.5rem; }
-		:global(.motion) li:last-child .linie::before { right: 0; }
+		/* Hier fährt die Linie selbst weiter, deshalb sitzt jeder Ring am Anfang seiner Station */
+		:global(.motion) .linie::after { left: 0; }
+		:global(.motion) li:not(:first-child) .linie::before { left: 0; }
+		:global(.motion) li:not(:last-child) .linie::before { right: -1.5rem; }
 	}
 </style>
