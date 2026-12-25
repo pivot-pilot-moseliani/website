@@ -1,7 +1,34 @@
 ---
 import Unterseite from '../components/Unterseite.astro';
 import Zeichen from '@phosphor-icons/core/bold/currency-eur-bold.svg';
-import Kapitel from '../components/Kapitel.astro';
+import Haken from '@phosphor-icons/core/bold/check-bold.svg';
+import Kreuz from '@phosphor-icons/core/bold/x-bold.svg';
+const inklusive = ['Konzept für Ihre Abläufe', 'Bau des Assistenten', 'Anbindung an Ihre Software', 'Testphase', 'Alle Zugänge und eine Anleitung'];
+const zeitpunkte = [
+	['Erstgespräch', 'Wir klären, was der Assistent können soll.'],
+	['Fester Preis', 'Sie kennen den Betrag, bevor es losgeht.'],
+	['Bau und Test', 'Wir bauen, Sie testen mit. Ohne Anzahlung.'],
+	['Bezahlen', 'Erst jetzt, wenn der fertige Assistent vor Ihnen steht.'],
+];
+/** Was den Preis bestimmt, weniger Aufwand, mehr Aufwand */
+const faktoren = [
+	['Aufgaben', 'Ein Assistent mit wenigen Anliegen', 'Mehrere Assistenten oder viele verschiedene Anliegen'],
+	['Programme', 'Ein Programm mit guter Schnittstelle', 'Mehrere Programme oder schwierige Schnittstellen'],
+	['Ihr Büro', 'Ein Standort, klare Zuständigkeiten', 'Mehrere Standorte, viele Sonderfälle'],
+];
+const lohnt = [
+	['Lohnt sich meistens', 'bg-gruen', Haken, [
+		'Sie verpassen regelmäßig Anrufe, weil Sie unterwegs sind.',
+		'Rückrufe und Standardmails kosten Sie jede Woche Stunden.',
+		'Im Maklerbüro: Interessenten oder Eigentümer springen ab, weil niemand rechtzeitig antwortet.',
+		'Im Sachverständigenbüro: Für das Gutachten fehlt Zeit, weil Sie Unterlagen hinterherlaufen.',
+	]],
+	['Lohnt sich eher nicht', 'bg-surface-alt', Kreuz, [
+		'Sie bekommen wenige Anfragen und beantworten alle am selben Tag.',
+		'Die Aufgabe fällt nur selten an.',
+		'Die Aufgabe braucht Fingerspitzengefühl.',
+	]],
+] as const;
 ---
 
 <Unterseite
@@ -18,28 +45,95 @@ import Kapitel from '../components/Kapitel.astro';
 	]}
 	weiter={[['ablauf', 'So läuft ein Projekt ab'], ['loesungen', 'Alle Lösungen im Vergleich']]}
 >
-	<Kapitel titel="Was einmalig und was laufend anfällt">
-		<dl>
-			<div><dt>Aufbau, einmalig</dt><dd>Konzept, Bau, Anbindung an Ihre Software und Testphase. Dafür bekommen Sie vorab einen festen Preis.</dd></div>
-			<div><dt>Dienste, laufend</dt><dd>Zum Beispiel Telefonminuten der Sprachplattform. Sie zahlen direkt beim Anbieter, ohne Aufschlag von uns.</dd></div>
-			<div><dt>Wartung, freiwillig</dt><dd>Wir überwachen und pflegen den Assistenten gegen eine monatliche Gebühr. Oder Sie übernehmen das selbst. <a class="link" href="/betreuung/">Mehr zur Betreuung</a></dd></div>
-			<div><dt>Übergabe, inklusive</dt><dd>Alle Zugänge und eine Anleitung zur Bedienung gehören immer dazu.</dd></div>
-		</dl>
-	</Kapitel>
-	<Kapitel titel="Wovon der Preis abhängt">
-		<ul>
-			<li>Welcher Assistent es wird und wie viele Anliegen er bearbeiten soll</li>
-			<li>Wie viele Programme angebunden werden und wie gut deren Schnittstellen sind</li>
-			<li>Wie viele Zuständigkeiten, Standorte und Sonderfälle es gibt</li>
-		</ul>
-		<p>Deshalb nennen wir hier keine Pauschale. Nach dem Erstgespräch können wir den Umfang einschätzen und Ihnen einen Preis nennen.</p>
-	</Kapitel>
-	<Kapitel titel="Wann es sich lohnt und wann nicht">
-		<p>Rechnen Sie mit Ihren eigenen Zahlen: Wie viele Anrufe verpassen Sie pro Woche? Wie viele Stunden gehen für Rückrufe und Standardmails drauf? Und was ist Ihnen ein zusätzlicher Auftrag wert?</p>
-		<dl>
-			<div><dt>Für Immobilienmakler</dt><dd>Es zählt vor allem, wie viele Interessenten und Eigentümer Sie nicht erreichen. Schon ein Verkaufsauftrag, der sonst woanders landet, verändert die Rechnung.</dd></div>
-			<div><dt>Für Sachverständige</dt><dd>Es zählt vor allem die Zeit für Anfragen, die nie ein Auftrag werden, und für das Nachfassen bei Unterlagen. Diese Stunden fehlen beim Gutachten.</dd></div>
-		</dl>
-		<p>Bekommen Sie nur wenige Anfragen und beantworten alle am selben Tag, brauchen Sie vermutlich keinen Assistenten. Das sagen wir Ihnen dann auch.</p>
-	</Kapitel>
+	<section aria-labelledby="was">
+		<div class="wrap mb-10 md:mb-14"><h2 id="was" class="h2" data-auf>Was Sie <b>bezahlen</b></h2></div>
+		<div class="grid gap-2 px-2 md:gap-3 md:px-3 lg:grid-cols-2 lg:grid-rows-2">
+			<article class="posten bg-gruen lg:row-span-2" data-auf>
+				<div><h3 class="gross">Aufbau</h3><p class="art">Einmalig, zum festen Preis</p></div>
+				<div>
+					<p class="font-semibold">Alles drin:</p>
+					<ul class="mt-4 grid gap-3">
+						{inklusive.map((x) => <li class="flex items-start gap-3"><Haken width="22" height="22" fill="currentColor" aria-hidden="true" class="mt-1 shrink-0" />{x}</li>)}
+					</ul>
+				</div>
+			</article>
+			<article class="posten bg-gruen-hell" data-auf>
+				<div><h3 class="mittel">Genutzte Dienste</h3><p class="art">Laufend, nach Verbrauch</p></div>
+				<p>Zum Beispiel Telefonminuten. Sie zahlen direkt beim Anbieter, ohne Aufschlag von uns.</p>
+			</article>
+			<article class="posten bg-surface-alt" data-auf>
+				<div><h3 class="mittel">Wartung</h3><p class="art">Monatlich, nur wenn Sie möchten</p></div>
+				<p>Wir überwachen und pflegen den Assistenten. Oder Sie machen das selbst, dann zahlen Sie dafür nichts. <a class="link whitespace-nowrap" href="/betreuung/">Mehr zur Betreuung</a></p>
+			</article>
+		</div>
+	</section>
+
+	<section class="wrap pt-24 md:pt-36" aria-labelledby="wann">
+		<h2 id="wann" class="h2 mb-10 md:mb-16" data-auf>Wann Sie <b>bezahlen</b></h2>
+		<ol class="zeit" data-auf>
+			{zeitpunkte.map(([titel, text]) => <li><h3 class="text-2xl font-bold leading-tight tracking-[-0.02em]">{titel}</h3><p class="mt-2 max-w-[28ch] text-lg leading-normal text-muted">{text}</p></li>)}
+		</ol>
+	</section>
+
+	<section class="wrap pt-24 md:pt-36" aria-labelledby="wovon">
+		<h2 id="wovon" class="h2" data-auf>Wovon der <b>Preis abhängt</b></h2>
+		<p class="mt-5 max-w-[56ch] text-lg leading-normal text-muted md:text-xl md:leading-normal" data-auf>Jedes Büro arbeitet anders, deshalb nennen wir hier keine Pauschale. Nach dem Erstgespräch können wir den Umfang einschätzen und Ihnen einen Preis nennen.</p>
+		<div class="mt-10 md:mt-14" data-auf>
+			<div class="zeile mb-3 hidden text-lg font-semibold md:grid" aria-hidden="true"><span></span><span class="px-6">Weniger Aufwand</span><span class="px-6">Mehr Aufwand</span></div>
+			<ul class="grid gap-8 md:gap-3">
+				{faktoren.map(([titel, wenig, viel]) => (
+					<li class="zeile">
+						<h3 class="self-center text-2xl font-bold leading-tight tracking-[-0.02em]">{titel}</h3>
+						<p class="feld bg-gruen-hell"><b class="md:sr-only">Weniger Aufwand: </b>{wenig}</p>
+						<p class="feld bg-surface-alt"><b class="md:sr-only">Mehr Aufwand: </b>{viel}</p>
+					</li>
+				))}
+			</ul>
+		</div>
+	</section>
+
+	<section class="pt-24 md:pt-36" aria-labelledby="lohnt">
+		<div class="wrap mb-10 md:mb-14">
+			<h2 id="lohnt" class="h2" data-auf>Wann es sich <b>lohnt</b></h2>
+		</div>
+		<div class="grid gap-2 px-2 md:gap-3 md:px-3 lg:grid-cols-[1.3fr_1fr]">
+			{lohnt.map(([titel, flaeche, Icon, liste]) => (
+				<div class:list={['rounded-2xl p-6 md:p-10 lg:p-14', flaeche]} data-auf>
+					<h3 class="mittel">{titel}</h3>
+					<ul class="mt-8 grid gap-5 text-lg leading-normal md:mt-12 md:text-xl md:leading-normal">
+						{liste.map((x) => <li class="flex items-start gap-4"><Icon width="24" height="24" fill="currentColor" aria-hidden="true" class="mt-1 shrink-0" /><span class="max-w-[44ch]">{x}</span></li>)}
+					</ul>
+				</div>
+			))}
+		</div>
+		<p class="wrap mt-8 text-lg leading-normal text-muted md:mt-10 md:text-xl" data-auf>Passt es bei Ihnen nicht, sagen wir Ihnen das im Erstgespräch.</p>
+	</section>
 </Unterseite>
+
+<style>
+	.posten { display: flex; flex-direction: column; justify-content: space-between; gap: 2.5rem; border-radius: var(--radius-2xl); padding: 1.5rem; font-size: 1.125rem; line-height: 1.5; }
+	.posten p { max-width: 44ch; }
+	.gross { font-size: clamp(2.75rem, 1.5rem + 5vw, 6rem); font-weight: 700; line-height: 1; letter-spacing: -0.04em; }
+	.mittel { font-size: clamp(1.75rem, 1.4rem + 1.4vw, 2.75rem); font-weight: 700; line-height: 1.08; letter-spacing: -0.03em; }
+	.posten .art { margin-top: 0.75rem; font-weight: 600; }
+	/* Zahlungsablauf: Linie mit Ringen, der gefüllte Ring ist der Moment, in dem bezahlt wird */
+	.zeit > li { position: relative; padding: 0 0 2.5rem 3.5rem; }
+	.zeit > li:last-child { padding-bottom: 0; }
+	.zeit > li::before { content: ''; position: absolute; left: 0; top: 0; z-index: 1; width: 2rem; height: 2rem; border: 0.4rem solid var(--color-gruen); border-radius: 50%; background: var(--color-paper); }
+	.zeit > li:last-child::before { background: var(--color-gruen); }
+	.zeit > li:not(:last-child)::after { content: ''; position: absolute; left: 0.875rem; top: 1rem; bottom: -1rem; width: 0.25rem; background: var(--color-line); }
+	.feld { align-content: center; border-radius: var(--radius-xl); padding: 1.1rem 1.25rem; font-size: 1.125rem; line-height: 1.45; }
+	.zeile { gap: 0.5rem; }
+	li.zeile { display: grid; }
+	@media (min-width: 768px) {
+		.posten { padding: 2.5rem; font-size: 1.25rem; }
+		.feld { padding: 1.5rem; }
+		.zeile { grid-template-columns: 0.7fr 1fr 1fr; gap: 0.75rem; }
+	}
+	@media (min-width: 1024px) {
+		.posten { padding: 3rem; }
+		.zeit { display: grid; grid-template-columns: repeat(4, 1fr); }
+		.zeit > li { padding: 3.5rem 1.5rem 0 0; }
+		.zeit > li:not(:last-child)::after { left: 1rem; right: -1rem; top: 0.875rem; bottom: auto; width: auto; height: 0.25rem; }
+	}
+</style>
