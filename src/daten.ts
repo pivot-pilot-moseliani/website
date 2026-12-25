@@ -141,7 +141,7 @@ export const schritte = [
 	['Bedarfsanalyse', 'Im gemeinsamen Gespräch schauen wir auf wiederkehrende Aufgaben, Anliegen und Systeme. Wir finden heraus, wo Automatisierung am meisten bringt und wann Ihr Team übernimmt.', 'blau'],
 	['Workflow-Design', 'Wir planen den ganzen Ablauf, nicht nur die KI. Regeln, Zuständigkeiten und Eskalationen werden so festgelegt, wie Ihr Büro wirklich arbeitet.', 'gelb'],
 	['Prototyp und Feedback', 'Sie bekommen früh eine lauffähige Version und testen sie mit echten Anfragen. Wir passen sie an, bis sie sich für Ihr Team natürlich und zuverlässig anfühlt.', 'gruen'],
-	['Integration', 'Wir verbinden die KI mit Ihren Systemen: Telefonanlage, E-Mail, CRM, ERP oder Ticketsystem. Per API, Webhook oder vorhandener Schnittstelle.', 'rot'],
+	['Integration', 'Wir verbinden die KI mit Ihren Systemen: E-Mail, Telefonanlage, CRM, ERP oder Ticketsystem. Per API, Webhook oder vorhandener Schnittstelle.', 'rot'],
 	['Tests und Inbetriebnahme', 'Gemeinsam spielen wir realistische Fälle durch: Sonderfälle, Übergaben an Ihr Team, viele Anfragen zugleich. Live geht es erst, wenn alles stabil läuft.', 'blau'],
 	['Laufende Betreuung', 'Auf Wunsch überwachen wir die Abläufe, werten Anfragen aus und setzen neue Ideen um. Eigenes IT-Personal brauchen Sie dafür nicht.', 'gelb'],
 ] as const;

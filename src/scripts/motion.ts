@@ -72,55 +72,6 @@ document.addEventListener('keydown', (e) => {
 	zeige(null);
 });
 
-/* ---------- Ablauf: seitliche Kartenreihe (läuft auch ohne Animationen) ---------- */
-alle('[data-ablauf]').forEach((ablauf) => {
-	const reihe = ablauf.querySelector<HTMLElement>('[data-reihe]')!;
-	const knoepfe = alle<HTMLButtonElement>('.knopf', reihe);
-	// Tippen oder Enter öffnet eine Karte und schließt die anderen. Die Maus braucht das nicht, dort reicht Hover.
-	knoepfe.forEach((k) =>
-		k.addEventListener('click', (e) => {
-			if ((e as PointerEvent).pointerType === 'mouse') return;
-			const auf = k.getAttribute('aria-expanded') !== 'true';
-			knoepfe.forEach((x) => x.setAttribute('aria-expanded', String(x === k && auf)));
-		})
-	);
-
-	const sanft = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
-	const pfeile = alle<HTMLButtonElement>('[data-weiter]', ablauf);
-	const stand = () => {
-		pfeile[0].disabled = reihe.scrollLeft < 4;
-		pfeile[1].disabled = reihe.scrollLeft > reihe.scrollWidth - reihe.clientWidth - 4;
-	};
-	const karte = () => (reihe.children[1] as HTMLElement).offsetLeft - (reihe.children[0] as HTMLElement).offsetLeft;
-	pfeile.forEach((p) => p.addEventListener('click', () => reihe.scrollBy({ left: Number(p.dataset.weiter) * karte() * 2, behavior: sanft })));
-	reihe.addEventListener('scroll', stand, { passive: true });
-	new ResizeObserver(stand).observe(reihe);
-
-	// Ziehen mit der Maus. Touch und Trackpad scrollen nativ.
-	let startX = 0, startLinks = 0, tempo = 0, zuletzt = 0;
-	const ziehen = (e: PointerEvent) => {
-		if (Math.abs(e.clientX - startX) > 4) reihe.classList.add('zieht');
-		tempo = e.clientX - zuletzt;
-		zuletzt = e.clientX;
-		reihe.scrollLeft = startLinks - (e.clientX - startX);
-	};
-	const loslassen = () => {
-		removeEventListener('pointermove', ziehen);
-		if (reihe.classList.contains('zieht') && Math.abs(tempo) > 3) reihe.scrollBy({ left: -tempo * 14, behavior: sanft });
-		reihe.classList.remove('zieht');
-	};
-	reihe.addEventListener('pointerdown', (e) => {
-		if (e.pointerType !== 'mouse' || e.button !== 0) return;
-		if (e.target === reihe && e.offsetY >= reihe.clientHeight) return; // Griff an der Scroll-Leiste
-		startX = zuletzt = e.clientX;
-		startLinks = reihe.scrollLeft;
-		tempo = 0;
-		addEventListener('pointermove', ziehen);
-		addEventListener('pointerup', loslassen, { once: true });
-		addEventListener('pointercancel', loslassen, { once: true });
-	});
-});
-
 if (document.documentElement.classList.contains('motion')) {
 	gsap.registerPlugin(ScrollTrigger);
 	ScrollTrigger.config({ ignoreMobileResize: true });
@@ -172,10 +123,17 @@ if (document.documentElement.classList.contains('motion')) {
 			gsap.to(k.firstElementChild, { scale: 0.93, ease: 'none', scrollTrigger: { trigger: naechste, start: 'top bottom', end: 'top 20%', scrub: true } });
 	});
 
-	/* Ablauf: Karten blenden beim Reinscrollen einmal ein */
-	alle('[data-reihe]').forEach((r) =>
-		gsap.from(alle('[data-karte]', r), { opacity: 0, duration: 0.9, ease: 'power1.out', stagger: 0.1, clearProps: 'opacity', scrollTrigger: { trigger: r, start: 'top 80%' } })
-	);
+	/* Ablauf: jede Phase zeichnet beim Scrollen ihr Teil des Logos */
+	alle('[data-phasen]').forEach((ablauf) => {
+		const teile = alle<SVGElement>('[data-teil]', ablauf);
+		alle('[data-phase]', ablauf).forEach((phase, i) => {
+			const tl = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: phase, start: 'top 70%', end: 'bottom 70%', scrub: 0.4, onEnter: () => phase.classList.add('an'), onLeaveBack: () => phase.classList.remove('an') } });
+			const laenge = teile[i].dataset.teil;
+			if (laenge !== 'maske') return void tl.fromTo(teile[i], { strokeDasharray: '0 1000' }, { strokeDasharray: `${laenge} 1000` });
+			tl.fromTo(teile[i], { opacity: 0, scale: 0.6, svgOrigin: '540 540' }, { opacity: 1, scale: 1, duration: 0.6 });
+			tl.fromTo(ablauf.querySelector('[data-augen]'), { scaleY: 0, svgOrigin: '540 536' }, { scaleY: 1, duration: 0.4 });
+		});
+	});
 
 	/* Kennzahlen zählen beim Reinscrollen hoch (oder runter, je nach data-von) */
 	alle('[data-zahl]').forEach((z) => {
