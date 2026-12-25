@@ -1,7 +1,28 @@
 ---
 import Unterseite from '../components/Unterseite.astro';
 import Zeichen from '@phosphor-icons/core/bold/plugs-connected-bold.svg';
-import Kapitel from '../components/Kapitel.astro';
+import Punkte from '../components/Punkte.astro';
+import Kontakte from '@phosphor-icons/core/bold/address-book-bold.svg';
+import Rechner from '@phosphor-icons/core/bold/calculator-bold.svg';
+import Mail from '@phosphor-icons/core/bold/envelope-simple-bold.svg';
+import Telefon from '@phosphor-icons/core/bold/phone-call-bold.svg';
+import Formular from '@phosphor-icons/core/bold/browser-bold.svg';
+import Ordner from '@phosphor-icons/core/bold/folder-open-bold.svg';
+import Frage from '@phosphor-icons/core/bold/question-bold.svg';
+const programme = [
+	[Kontakte, 'Makler-CRM', 'Zum Beispiel onOffice', 'Aufgaben und Gesprächsnotizen landen am richtigen Kontakt.'],
+	[Telefon, 'Telefon', 'Ihre Nummer bleibt', 'Anrufe gehen immer, bei besetzt oder nur außerhalb der Bürozeiten an den Assistenten.'],
+	[Mail, 'Postfach', 'Zum Beispiel Outlook oder Gmail', 'Entwürfe und Labels erscheinen dort, wo Ihr Team ohnehin arbeitet.'],
+	[Rechner, 'Bewertungssoftware', 'Mit Schnittstelle oder Import', 'Objektdaten können direkt im Programm landen. Das prüfen wir vorab.'],
+	[Formular, 'Webformular', 'Auf Ihrer Webseite', 'Eine neue Anfrage löst direkt einen Rückruf oder eine Antwort aus.'],
+	[Ordner, 'Dateiablage', 'Zum Beispiel OneDrive oder Google Drive', 'Unterlagen aus Mails kommen in den Ordner des passenden Auftrags.'],
+] as const;
+const weg = [
+	['Der Assistent', 'führt das Gespräch oder liest die Mail.', 'blau-hell'],
+	['Die Verbindung', 'nimmt das Ergebnis entgegen und gibt es weiter. Meist nutzen wir dafür n8n.', 'blau'],
+	['Ihre Software', 'zeigt es an der richtigen Stelle.', 'blau-hell'],
+];
+const pruefen = ['Hat Ihr CRM oder Fachprogramm eine Schnittstelle (API), und ist sie in Ihrem Tarif enthalten?', 'Wer verwaltet bei Ihnen die Zugänge zu Telefonanlage und Postfach?', 'Welche Daten sollen nach einem Gespräch wo stehen?'];
 ---
 
 <Unterseite
@@ -19,26 +40,49 @@ import Kapitel from '../components/Kapitel.astro';
 	]}
 	weiter={[['sicherheit', 'KI und Datenschutz'], ['ablauf', 'So läuft ein Projekt ab']]}
 >
-	<Kapitel titel="Was sich anbinden lässt">
-		<dl>
-			<div><dt>Makler-CRM</dt><dd>Zum Beispiel onOffice. Der Assistent legt Aufgaben an und hält Gesprächsnotizen am richtigen Kontakt fest.</dd></div>
-			<div><dt>Bewertungssoftware</dt><dd>Für Sachverständige: Bietet Ihr Programm eine Schnittstelle oder einen Import, können Objektdaten dort landen. Das prüfen wir vorab.</dd></div>
-			<div><dt>Postfach</dt><dd>Zum Beispiel Outlook oder Gmail. Entwürfe und Labels erscheinen dort, wo Ihr Team ohnehin arbeitet.</dd></div>
-			<div><dt>Telefon</dt><dd>Ihre bestehende Nummer bleibt. Anrufe gehen immer, bei besetzt oder nur außerhalb der Bürozeiten an den Assistenten.</dd></div>
-			<div><dt>Webformular</dt><dd>Eine neue Anfrage auf Ihrer Webseite kann direkt einen Rückruf oder eine Antwort auslösen.</dd></div>
-			<div><dt>Dateiablage</dt><dd>Unterlagen aus Mails kommen in den Ordner des passenden Auftrags, zum Beispiel in OneDrive oder Google Drive.</dd></div>
-		</dl>
-	</Kapitel>
-	<Kapitel titel="Wie die Verbindung funktioniert">
-		<p>Zwischen Assistent und Ihrer Software sitzt eine Automatisierungsplattform, meist n8n. Sie nimmt das Ergebnis eines Gesprächs entgegen und trägt es an der richtigen Stelle ein.</p>
-		<p>Das hat einen praktischen Vorteil: Wechseln Sie später ein Programm, wird diese eine Verbindung angepasst. Der Assistent selbst muss nicht neu gebaut werden.</p>
-	</Kapitel>
-	<Kapitel titel="Was Sie vorab prüfen können">
-		<ul>
-			<li>Bietet Ihr CRM oder Fachprogramm eine Schnittstelle (API), und ist sie in Ihrem Tarif enthalten?</li>
-			<li>Wer verwaltet bei Ihnen die Zugänge zu Telefonanlage und Postfach?</li>
-			<li>Welche Daten sollen nach einem Gespräch wo stehen?</li>
+	<section aria-labelledby="programme">
+		<div class="wrap mb-10 md:mb-14"><h2 id="programme" class="h2" data-auf>Was sich <b>anbinden lässt</b></h2></div>
+		<ul class="grid gap-2 px-2 md:grid-cols-2 md:gap-3 md:px-3 xl:grid-cols-3">
+			{programme.map(([Icon, titel, beispiel, text]) => (
+				<li class="flex flex-col gap-10 rounded-2xl bg-surface-alt p-6 md:p-10" data-auf>
+					<span class="grid size-14 place-items-center rounded-full bg-blau md:size-16"><Icon width="28" height="28" fill="currentColor" aria-hidden="true" /></span>
+					<div>
+						<h3 class="text-3xl font-bold leading-[1.08] tracking-[-0.03em]">{titel}</h3>
+						<p class="mt-2 text-lg font-semibold leading-snug">{beispiel}</p>
+						<p class="mt-4 max-w-[36ch] text-lg leading-normal">{text}</p>
+					</div>
+				</li>
+			))}
 		</ul>
-		<p>Wissen Sie es nicht, ist das kein Problem. Wir finden es gemeinsam heraus.</p>
-	</Kapitel>
+	</section>
+
+	<section class="wrap pt-24 md:pt-36" aria-labelledby="verbindung">
+		<h2 id="verbindung" class="h2 mb-10 md:mb-16" data-auf>So kommt das Ergebnis <b>in Ihre Software</b></h2>
+		<ol class="weg" data-auf>
+			{weg.map(([titel, text, farbe]) => <li style={`background:var(--color-${farbe})`}><h3 class="mittel">{titel}</h3><p class="mt-3 max-w-[30ch] text-lg leading-normal">{text}</p></li>)}
+		</ol>
+		<p class="mt-10 max-w-[56ch] text-lg leading-normal text-muted md:mt-14 md:text-xl md:leading-normal" data-auf>Der Vorteil: Wechseln Sie später ein Programm, passen wir nur die Verbindung an. Der Assistent selbst muss nicht neu gebaut werden.</p>
+	</section>
+
+	<section class="px-2 pt-24 md:pt-36 md:px-3" aria-labelledby="pruefen">
+		<div class="rounded-2xl p-6 md:p-10 lg:p-14 grid gap-8 bg-blau-hell lg:grid-cols-2 lg:gap-16" data-auf>
+			<div>
+				<h2 id="pruefen" class="h2">Was Sie <b>vorab prüfen können</b></h2>
+				<p class="mt-5 max-w-[40ch] text-lg leading-normal md:text-xl md:leading-normal">Wissen Sie es nicht, ist das kein Problem. Wir finden es gemeinsam heraus.</p>
+			</div>
+			<Punkte liste={pruefen} icon={Frage} class="self-center" />
+		</div>
+	</section>
 </Unterseite>
+
+<style>
+	/* Drei Stationen, verbunden durch eine kurze Linie: Handy nach unten, Desktop nach rechts */
+	.weg { display: grid; gap: 2.5rem; }
+	.weg > li { position: relative; border-radius: var(--radius-2xl); padding: 1.5rem; }
+	.weg > li + li::before { content: ''; position: absolute; left: 2.5rem; bottom: 100%; width: 0.25rem; height: 2.5rem; background: var(--color-blau); }
+	@media (min-width: 1024px) {
+		.weg { grid-template-columns: repeat(3, 1fr); gap: 3rem; }
+		.weg > li { padding: 2.25rem 2rem; }
+		.weg > li + li::before { left: auto; right: 100%; bottom: auto; top: 50%; width: 3rem; height: 0.25rem; margin-top: -0.125rem; }
+	}
+</style>

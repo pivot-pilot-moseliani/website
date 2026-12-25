@@ -52,6 +52,8 @@ html[data-hero='2'] .hero-1, html:not([data-hero='2']) .hero-2 { display: none; 
 	.abschnitt { @apply py-24 md:py-36; }
 	/* Farbige Kopfkarte der Unterseiten: beginnt unter dem Header, nicht dahinter */
 	.kopf { @apply px-2 md:px-3; padding-top: calc(max(0.75rem, env(safe-area-inset-top)) + 4.25rem); }
+	/* Titel in farbigen Flächen, eine Stufe unter .h2 */
+	.mittel { font-size: clamp(1.75rem, 1.4rem + 1.4vw, 2.75rem); font-weight: 700; line-height: 1.08; letter-spacing: -0.03em; }
 	.h2 { @apply font-normal tracking-[-0.03em]; font-size: clamp(2.1rem, 1.35rem + 3.3vw, 4rem); line-height: 1.04; }
 	.h2 b, .h1 b { @apply font-bold; }
 	.lead { @apply text-muted; font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.3rem); line-height: 1.5; }

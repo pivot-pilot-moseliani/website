@@ -1,0 +1,10 @@
+---
+import Haken from '@phosphor-icons/core/bold/check-bold.svg';
+/** Liste mit Häkchen (oder anderem Icon) statt Aufzählungspunkten. */
+interface Props { liste: readonly string[]; icon?: typeof Haken; class?: string }
+const { liste, icon: Icon = Haken, class: klasse } = Astro.props;
+---
+
+<ul class:list={['grid gap-4 text-lg leading-normal md:gap-5 md:text-xl md:leading-normal', klasse]}>
+	{liste.map((x) => <li class="flex items-start gap-4"><Icon width="24" height="24" fill="currentColor" aria-hidden="true" class="mt-1 shrink-0" /><span class="max-w-[44ch]">{x}</span></li>)}
+</ul>

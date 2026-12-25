@@ -1,8 +1,22 @@
 ---
 import Unterseite from '../components/Unterseite.astro';
 import Zeichen from '@phosphor-icons/core/bold/path-bold.svg';
-import Kapitel from '../components/Kapitel.astro';
 import Schritte from '../components/Schritte.astro';
+import Punkte from '../components/Punkte.astro';
+const wir = ['Konzept und Gesprächsführung', 'Bau des Assistenten', 'Anbindung an Ihre Programme', 'Tests mit schwierigen Fällen', 'Anleitung und Übergabe'];
+const sie = ['Beispiele für typische Anrufe oder Mails und wie Sie darauf reagieren', 'Wer im Büro wofür zuständig ist und wann erreichbar', 'Zugänge zu den Programmen, die angebunden werden', 'Eine Person, die testet und am Ende freigibt'];
+/** Beispielsätze für die Testphase, darunter der Fall dahinter */
+const faelle = [
+	['Ich möchte mit einem Menschen sprechen.', 'Jemand lehnt die KI ab'],
+	['Ich warte seit Tagen auf eine Antwort!', 'Jemand ist verärgert'],
+	['Es geht um die Wohnung, Sie wissen schon.', 'Die Immobilie ist unklar'],
+	['Hallo? Ich höre Sie ganz schlecht.', 'Die Verbindung bricht ab'],
+	['Rufen Sie mich heute Abend um neun zurück.', 'Rückruf außerhalb der Bürozeiten'],
+	['Wir hätten da ein tolles Angebot für Sie.', 'Werbung und Spam'],
+	['Ist die Dreizimmerwohnung noch zu haben?', 'Maklerbüro: Sie ist längst verkauft'],
+	['Was ist mein Haus denn ungefähr wert?', 'Sachverständige: Wertauskunft am Telefon'],
+	['Ich habe eine Frage zum laufenden Verfahren.', 'Sachverständige: Gerichtsauftrag'],
+];
 ---
 
 <Unterseite
@@ -19,30 +33,41 @@ import Schritte from '../components/Schritte.astro';
 	]}
 	weiter={[['kosten', 'Was ein KI-Assistent kostet'], ['team', 'Mit wem Sie arbeiten']]}
 >
-	<section class="wrap mb-20 md:mb-32" aria-labelledby="phasen">
+	<section class="wrap" aria-labelledby="phasen">
 		<Schritte />
 	</section>
-	<Kapitel titel="Was wir von Ihnen brauchen">
-		<ul>
-			<li>Beispiele für typische Anrufe oder Mails und wie Sie darauf reagieren</li>
-			<li>Wer im Büro wofür zuständig ist und wann erreichbar</li>
-			<li>Zugänge zu den Programmen, an die der Assistent angebunden wird</li>
-			<li>Eine Person, die testet und am Ende freigibt</li>
+
+	<section class="pt-24 md:pt-36" aria-labelledby="aufgaben">
+		<div class="wrap mb-10 md:mb-14"><h2 id="aufgaben" class="h2" data-auf>Wer <b>was übernimmt</b></h2></div>
+		<div class="grid gap-2 px-2 md:gap-3 md:px-3 lg:grid-cols-2">
+			<div class="rounded-2xl p-6 md:p-10 lg:p-14 bg-gelb" data-auf><h3 class="mittel">Das machen wir</h3><Punkte liste={wir} class="mt-8 md:mt-12" /></div>
+			<div class="rounded-2xl p-6 md:p-10 lg:p-14 bg-gelb-hell" data-auf><h3 class="mittel">Das brauchen wir von Ihnen</h3><Punkte liste={sie} class="mt-8 md:mt-12" /></div>
+		</div>
+	</section>
+
+	<section class="wrap pt-24 md:pt-36" aria-labelledby="testen">
+		<h2 id="testen" class="h2" data-auf>Womit wir den Assistenten <b>vorher testen</b></h2>
+		<p class="mt-5 max-w-[56ch] text-lg leading-normal text-muted md:text-xl md:leading-normal" data-auf>Den einfachen Fall beherrscht jeder Assistent. Deshalb spielen wir vor dem Start die schwierigen durch. Was er dann sagen soll, legen Sie fest.</p>
+		<ul class="mt-10 grid gap-x-3 gap-y-8 md:mt-14 md:grid-cols-2 md:gap-y-10 lg:grid-cols-3">
+			{faelle.map(([satz, fall]) => (
+				<li class="flex flex-col" data-auf>
+					<p class="blase">„{satz}“</p>
+					<p class="mt-3 pl-6 text-lg leading-snug text-muted">{fall}</p>
+				</li>
+			))}
 		</ul>
-	</Kapitel>
-	<Kapitel titel="Wie wir testen">
-		<p>Ein Telefonassistent, der nur den einfachen Fall beherrscht, hilft niemandem. Deshalb spielen wir vor dem Start die schwierigen Situationen durch:</p>
-		<ul>
-			<li>Anrufer, die verärgert sind oder ausdrücklich keine KI möchten</li>
-			<li>Unklare Anliegen und Immobilien, die sich nicht eindeutig zuordnen lassen</li>
-			<li>Schlechte Verbindungen und Unterbrechungen mitten im Satz</li>
-			<li>Werbe- und Spamanrufe</li>
-			<li>Rückrufwünsche innerhalb und außerhalb der Bürozeiten</li>
-		</ul>
-		<p>Dazu kommen Fälle aus Ihrem Beruf. Beim Makler fragt jemand nach einer Wohnung, die längst verkauft ist. Beim Sachverständigen möchte jemand am Telefon einen Wert hören oder ruft zu einem laufenden Gerichtsverfahren an. Für jeden dieser Fälle legen Sie fest, was der Assistent sagen soll.</p>
-	</Kapitel>
-	<Kapitel titel="Nach dem Livegang">
-		<p>Sie bekommen alle Zugänge und eine Anleitung, wie Sie den Assistenten bedienen und pflegen. In einem gemeinsamen Termin sehen wir uns an, wie er sich im Alltag schlägt.</p>
-		<p>Wer sich nicht selbst um die Pflege kümmern möchte, kann die Wartung an uns abgeben. Pflicht ist das nicht. <a class="link" href="/betreuung/">Mehr zur Betreuung</a></p>
-	</Kapitel>
+	</section>
+
+	<section class="wrap pt-24 md:pt-36" aria-labelledby="danach">
+		<h2 id="danach" class="h2" data-auf>Und <b>nach dem Start?</b></h2>
+		<div class="mt-5 grid max-w-[62ch] gap-5 text-lg leading-normal md:text-xl md:leading-normal" data-auf>
+			<p>Sie bekommen alle Zugänge und eine Anleitung. In einem gemeinsamen Termin sehen wir uns an, wie sich der Assistent im Alltag schlägt.</p>
+			<p>Die Pflege können Sie selbst übernehmen oder an uns abgeben. <a class="link whitespace-nowrap" href="/betreuung/">Mehr zur Betreuung</a></p>
+		</div>
+	</section>
 </Unterseite>
+
+<style>
+	/* Sprechblase: eine Ecke fast eckig, als käme der Satz von links unten */
+	.blase { flex: 1; border-radius: var(--radius-2xl); border-bottom-left-radius: 0.25rem; padding: 1.5rem; background: var(--color-surface-alt); font-size: 1.375rem; font-weight: 600; line-height: 1.3; letter-spacing: -0.015em; }
+</style>
