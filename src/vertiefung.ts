@@ -205,7 +205,7 @@ export const vertiefungen: Record<string, Vertiefung> = {
 		tipp: 'Kann Ihre Software es schon, sagen wir Ihnen das. Dann brauchen Sie uns dafür nicht.',
 	},
 
-	'sachverstaendige/ki-telefonassistent': {
+	'immobiliengutachter/ki-telefonassistent': {
 		kern: {
 			art: 'gespraech',
 			h2: ['Eine Anfrage', 'von Anfang bis Ende'],
@@ -247,7 +247,7 @@ export const vertiefungen: Record<string, Vertiefung> = {
 		tipp: 'Kommen Ihre Aufträge meist schriftlich? Dann passt der KI-E-Mail-Agent vermutlich besser.',
 	},
 
-	'sachverstaendige/ki-rueckruf-assistent': {
+	'immobiliengutachter/ki-rueckruf-assistent': {
 		kern: {
 			art: 'zeitstrahl',
 			h2: ['Ein Auftrag', 'mit weniger Telefonaten'],
@@ -290,7 +290,7 @@ export const vertiefungen: Record<string, Vertiefung> = {
 		tipp: 'Unsicher? Im Erstgespräch gehen wir einen typischen Auftrag durch und zählen die Telefonate.',
 	},
 
-	'sachverstaendige/ki-email-assistent': {
+	'immobiliengutachter/ki-email-assistent': {
 		kern: {
 			art: 'postfach',
 			h2: ['Ein Morgen', 'im sortierten Postfach'],
@@ -333,7 +333,7 @@ export const vertiefungen: Record<string, Vertiefung> = {
 		tipp: 'Noch keine feste Unterlagenliste? Die können wir gemeinsam anlegen, bevor der KI-Agent startet.',
 	},
 
-	'sachverstaendige/individueller-ki-assistent': {
+	'immobiliengutachter/individueller-ki-assistent': {
 		kern: {
 			art: 'baukasten',
 			h2: ['Drei Beispiele', 'aus dem Gutachteralltag'],

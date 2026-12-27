@@ -118,7 +118,7 @@ export type Loesung = (typeof loesungen)[number] | (typeof loesungenSv)[number];
 /** Zielgruppen mit ihren Lösungsseiten: Menü, Footer, Übersicht und llms.txt. */
 export const nischen = [
 	{ name: 'Immobilienmakler', pfad: 'immobilienmakler', text: 'Welche Arbeit KI-Agenten im Maklerbüro erledigen und was beim Menschen bleibt', kosten: 'Was kostet ein KI-Agent für Makler?', liste: loesungen },
-	{ name: 'Immobiliengutachter', pfad: 'sachverstaendige', text: 'Welche Arbeit KI-Agenten für Immobiliengutachter erledigen und was beim Menschen bleibt', kosten: 'Was kostet ein KI-Agent für Immobiliengutachter?', liste: loesungenSv },
+	{ name: 'Immobiliengutachter', pfad: 'immobiliengutachter', text: 'Welche Arbeit KI-Agenten für Immobiliengutachter erledigen und was beim Menschen bleibt', kosten: 'Was kostet ein KI-Agent für Immobiliengutachter?', liste: loesungenSv },
 ] as const;
 
 /** Projektphasen: Titel, Text, Kartenfarbe. */
@@ -206,12 +206,12 @@ export const menue = [
 			},
 			{
 				titel: 'Für Immobiliengutachter',
-				pfad: 'sachverstaendige',
+				pfad: 'immobiliengutachter',
 				links: [
-					['sachverstaendige/ki-telefonassistent', 'KI-Telefonagent', 'Nimmt Gutachtenanfragen auf'],
-					['sachverstaendige/ki-rueckruf-assistent', 'KI-Rückrufagent', 'Bestätigt Ortstermine'],
-					['sachverstaendige/ki-email-assistent', 'KI-E-Mail-Agent', 'Ordnet Mails und Unterlagen'],
-					['sachverstaendige/individueller-ki-assistent', 'Individueller KI-Agent', 'Für alles rund ums Gutachten'],
+					['immobiliengutachter/ki-telefonassistent', 'KI-Telefonagent', 'Nimmt Gutachtenanfragen auf'],
+					['immobiliengutachter/ki-rueckruf-assistent', 'KI-Rückrufagent', 'Bestätigt Ortstermine'],
+					['immobiliengutachter/ki-email-assistent', 'KI-E-Mail-Agent', 'Ordnet Mails und Unterlagen'],
+					['immobiliengutachter/individueller-ki-assistent', 'Individueller KI-Agent', 'Für alles rund ums Gutachten'],
 				],
 			},
 		],

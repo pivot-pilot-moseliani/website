@@ -10,6 +10,7 @@ interface Props {
 	text: string;
 	/** Leichte und fette Hälfte der Überschrift. */
 	h1: [string, string];
+	/** Darf HTML enthalten, z. B. <em> */
 	lead: string;
 	farbe: 'blau' | 'gelb' | 'gruen' | 'rot';
 	/** Phosphor-Icon in der Mitte der Ringe */
@@ -39,7 +40,7 @@ const url = new URL(Astro.url.pathname, Astro.site).href;
 			</div>
 			<div class="wrap relative flex min-h-[56svh] flex-col items-start justify-end pb-10 pt-44 md:min-h-[62svh] md:pb-16 xl:pt-20">
 				<h1 class="h1"><span class="block">{h1[0]}</span><b class="block">{h1[1]}</b></h1>
-				<p class="mt-6 max-w-[48ch] whitespace-pre-line text-lg leading-normal md:text-xl">{lead}</p>
+				<p class="mt-6 max-w-[48ch] whitespace-pre-line text-lg leading-normal md:text-xl" set:html={lead} />
 				<div class="mt-8"><Knopf weisserKreis /></div>
 			</div>
 		</div>

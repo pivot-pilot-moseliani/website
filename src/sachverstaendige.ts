@@ -3,7 +3,7 @@ import type { Frage } from './daten';
 /** Lösungsseiten für Immobiliengutachter (Immobilienbewertung). Gleicher Aufbau wie `loesungen` in daten.ts. */
 export const loesungenSv = [
 	{
-		slug: 'sachverstaendige/ki-telefonassistent',
+		slug: 'immobiliengutachter/ki-telefonassistent',
 		demo: 'anruf',
 		farbe: 'blau',
 		kurz: 'KI-Telefonagent',
@@ -26,7 +26,7 @@ export const loesungenSv = [
 		] as Frage[],
 	},
 	{
-		slug: 'sachverstaendige/ki-rueckruf-assistent',
+		slug: 'immobiliengutachter/ki-rueckruf-assistent',
 		demo: 'rueckruf',
 		farbe: 'gelb',
 		kurz: 'KI-Rückrufagent',
@@ -49,7 +49,7 @@ export const loesungenSv = [
 		] as Frage[],
 	},
 	{
-		slug: 'sachverstaendige/ki-email-assistent',
+		slug: 'immobiliengutachter/ki-email-assistent',
 		demo: 'post',
 		farbe: 'gruen',
 		kurz: 'KI-E-Mail-Agent',
@@ -72,7 +72,7 @@ export const loesungenSv = [
 		] as Frage[],
 	},
 	{
-		slug: 'sachverstaendige/individueller-ki-assistent',
+		slug: 'immobiliengutachter/individueller-ki-assistent',
 		demo: 'eigen',
 		farbe: 'rot',
 		kurz: 'Individueller KI-Agent',

@@ -1,0 +1,25 @@
+---
+/** Ausgerissener Zeitungsartikel. Den Riss macht ein SVG-Filter, daher keine Bilddatei nötig. */
+---
+
+<div class="zettel" data-auf>
+	<svg class="papier" aria-hidden="true">
+		<filter id="riss" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.028" numOctaves="5" seed="4" /><feDisplacementMap in="SourceGraphic" scale="26" xChannelSelector="R" yChannelSelector="G" /></filter>
+		<filter id="faser" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.036" numOctaves="5" seed="9" /><feDisplacementMap in="SourceGraphic" scale="30" xChannelSelector="R" yChannelSelector="G" /></filter>
+		<rect class="rand" x="10" y="10" filter="url(#faser)" /><rect class="blatt" x="17" y="17" filter="url(#riss)" />
+	</svg>
+	<div class="satzspiegel"><slot /></div>
+</div>
+
+<style>
+	.zettel { position: relative; max-width: 66rem; margin-inline: auto; rotate: -1.2deg; font-family: 'Times New Roman', Times, serif; }
+	.papier { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 3px 4px rgb(30 30 30 / 0.18)) drop-shadow(0 18px 30px rgb(30 30 30 / 0.2)); }
+	.rand { width: calc(100% - 20px); height: calc(100% - 20px); fill: var(--color-paper); }
+	.blatt { width: calc(100% - 34px); height: calc(100% - 34px); fill: var(--color-surface-alt); }
+	.satzspiegel { position: relative; padding: 3.25rem 2.25rem; }
+	.satzspiegel :global(h2) { font-weight: 700; line-height: 1.02; letter-spacing: -0.02em; text-wrap: balance; }
+	.satzspiegel :global(p) { font-size: 1.125rem; line-height: 1.42; hyphens: auto; }
+	.satzspiegel :global(p + p) { text-indent: 1.4em; }
+	@media (min-width: 640px) { .satzspiegel :global(p) { text-align: justify; } }
+	@media (min-width: 768px) { .satzspiegel { padding: 4.5rem 4.25rem; } }
+</style>
