@@ -2,7 +2,7 @@
 import Pfeil from '@phosphor-icons/core/bold/arrow-up-right-bold.svg';
 import { firma } from '../daten';
 /** Der eine Call-to-Action der Seite. Ziel steht in daten.ts (`firma.termin`). */
-const { hell = false, klein = false } = Astro.props;
+const { hell = false, klein = false, text = 'Erstgespräch buchen' } = Astro.props;
 ---
 
 <a
@@ -15,7 +15,7 @@ const { hell = false, klein = false } = Astro.props;
 		hell ? 'bg-blau text-ink' : 'bg-ink text-paper',
 	]}
 >
-	Erstgespräch buchen
+	{text}
 	<span class:list={['place-items-center rounded-full transition-transform duration-500 ease-sanft group-hover:rotate-45', klein ? 'hidden size-7 sm:grid' : 'grid size-10', hell ? 'bg-ink text-paper' : 'bg-blau text-ink']}>
 		<Pfeil width={klein ? 13 : 17} height={klein ? 13 : 17} fill="currentColor" aria-hidden="true" />
 	</span>

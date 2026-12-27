@@ -128,7 +128,7 @@ export const schritte = [
 	['Prototyp und Feedback', 'Sie bekommen früh einen ersten lauffähigen Prototyp Ihrer Workflows. Sie testen ihn mit echten Anfragen und sehen sofort, wie der Agent reagiert und dokumentiert. Wir passen die Abläufe so lange an, bis sie sich für Sie und Ihr Team natürlich und zuverlässig anfühlen.', 'gruen'],
 	['Integration', 'Wir verbinden Ihre Agenten mit den Systemen, die Sie bereits nutzen. Telefonanlage, E-Mail, CRM, ERP und Ticketsystem werden per API, Webhook oder nativer Schnittstelle angebunden.', 'rot'],
 	['Finale Tests & Inbetriebnahme', 'Bevor wir live gehen, testen wir gemeinsam realitätsnahe Szenarien. Wir prüfen Edge Cases, Übergaben an Ihr Team und das Verhalten unter Last. Erst wenn alles stabil und nachvollziehbar ist, schalten wir den Live-Betrieb frei.', 'blau'],
-	['Laufende Betreuung', 'Nach der Inbetriebnahme lassen wir Sie nicht allein. Wir überwachen die Workflows, analysieren Anfragen und erkennen Verbesserungspotenziale. Neue Use Cases und angepasste Regeln setzen wir für Sie um, ohne dass Sie internes IT-Personal binden müssen.', 'gelb'],
+	['Laufende Betreuung', 'Nach der Inbetriebnahme lassen wir Sie nicht allein. Auf Wunsch überwachen wir die Workflows, analysieren Anfragen und erkennen Verbesserungspotenziale. Neue Use Cases und angepasste Regeln setzen wir für Sie um, ohne dass Sie internes IT-Personal binden müssen.', 'gelb'],
 ] as const;
 
 export const fragen: Frage[] = [
