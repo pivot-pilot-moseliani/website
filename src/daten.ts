@@ -123,12 +123,12 @@ export const nischen = [
 
 /** Projektphasen: Titel, Text, Kartenfarbe. */
 export const schritte = [
-	['Aufgaben finden', 'Wir gehen mit Ihnen durch, was jede Woche Zeit kostet. Danach steht fest, welche Arbeit Sie zuerst abgeben und wo Ihr Team weiter selbst übernimmt.', 'blau'],
-	['Ablauf festlegen', 'Was soll der KI-Agent sagen, wen darf er weiterleiten, wann holt er einen Menschen dazu? Das legen wir so fest, wie Ihr Büro wirklich arbeitet.', 'gelb'],
-	['Früh ausprobieren', 'Sie bekommen bald eine erste Version und testen sie mit echten Anfragen. Wir passen sie an, bis sie für Ihr Team passt.', 'gruen'],
-	['Mit Ihren Programmen verbinden', 'Ergebnisse landen dort, wo Sie ohnehin nachsehen: im CRM, im Postfach oder im Kalender. Um die Technik dahinter kümmern wir uns.', 'rot'],
-	['Gemeinsam testen', 'Wir spielen schwierige Fälle durch, vom verärgerten Anrufer bis zur unklaren Anfrage. Live geht es erst, wenn Sie den KI-Agenten freigeben.', 'blau'],
-	['Im Alltag begleiten', 'Auf Wunsch behalten wir im Blick, wie es läuft, und bessern nach, wenn sich bei Ihnen etwas ändert. Eigenes IT-Personal brauchen Sie dafür nicht.', 'gelb'],
+	['Bedarfsanalyse', 'In einem gemeinsamen Gespräch schauen wir, was Sie die meiste Zeit kostet: wiederkehrende Prozesse, Anliegen und Systeme. Wir identifizieren, wo Agenten den größten Hebel haben, und definieren klare Übergabepunkte an Ihr Team.', 'blau'],
+	['Workflow-Design', 'Wir modellieren Ihre Workflows, nicht nur einen Agenten. Regeln, Verantwortlichkeiten und Eskalationen werden festgelegt. Sie bekommen keine One-size-fits-all-Lösung, sondern Infrastruktur, die zu Ihrem Unternehmen passt.', 'gelb'],
+	['Prototyp und Feedback', 'Sie bekommen früh einen ersten lauffähigen Prototyp Ihrer Workflows. Sie testen ihn mit echten Anfragen und sehen sofort, wie der Agent reagiert und dokumentiert. Wir passen die Abläufe so lange an, bis sie sich für Sie und Ihr Team natürlich und zuverlässig anfühlen.', 'gruen'],
+	['Integration', 'Wir verbinden Ihre Agenten mit den Systemen, die Sie bereits nutzen. Telefonanlage, E-Mail, CRM, ERP und Ticketsystem werden per API, Webhook oder nativer Schnittstelle angebunden.', 'rot'],
+	['Finale Tests & Inbetriebnahme', 'Bevor wir live gehen, testen wir gemeinsam realitätsnahe Szenarien. Wir prüfen Edge Cases, Übergaben an Ihr Team und das Verhalten unter Last. Erst wenn alles stabil und nachvollziehbar ist, schalten wir den Live-Betrieb frei.', 'blau'],
+	['Laufende Betreuung', 'Nach der Inbetriebnahme lassen wir Sie nicht allein. Wir überwachen die Workflows, analysieren Anfragen und erkennen Verbesserungspotenziale. Neue Use Cases und angepasste Regeln setzen wir für Sie um, ohne dass Sie internes IT-Personal binden müssen.', 'gelb'],
 ] as const;
 
 export const fragen: Frage[] = [
@@ -150,7 +150,7 @@ export const faqSchema = (liste: readonly Frage[]) => ({
 /** Unterseiten für llms.txt: Pfad, Linktext, ein Satz zum Inhalt. */
 export const seiten = [
 	['loesungen', 'Alle Lösungen', 'Telefon-, Rückruf-, E-Mail- und individueller Agent im Vergleich'],
-	['ablauf', 'Ablauf', 'Sechs Phasen vom ersten Gespräch bis zur Betreuung im Alltag'],
+	['ablauf', 'Ablauf', 'Sechs Phasen von der Bedarfsanalyse bis zur laufenden Betreuung'],
 	['betreuung', 'Betreuung', 'Auswertung, Änderungen, Hilfe bei Störungen und freiwillige Wartung'],
 	['kosten', 'Kosten', 'Woraus sich der Preis zusammensetzt und wann bezahlt wird'],
 	['integrationen', 'Integrationen', 'Anbindung an onOffice, Outlook, Gmail und weitere Software'],

@@ -5,7 +5,7 @@ import TonAus from '@phosphor-icons/core/bold/speaker-slash-bold.svg';
 import TonAn from '@phosphor-icons/core/bold/speaker-high-bold.svg';
 import Nochmal from '@phosphor-icons/core/bold/arrow-counter-clockwise-bold.svg';
 import Start from '@phosphor-icons/core/bold/play-bold.svg';
-/** Hero-Version 2: Video füllt den ersten Bildschirm, Text liegt darauf. Umschalter: Fuss.astro */
+/** Hero-Version 2 (derzeit nicht eingebunden): Video füllt den ersten Bildschirm, Text liegt darauf. */
 interface Props { video?: string; poster?: string }
 const { video, poster } = Astro.props;
 ---
@@ -35,7 +35,7 @@ const { video, poster } = Astro.props;
 <script>
 	const hero = document.querySelector<HTMLElement>('[data-hero-2]');
 	const video = hero?.querySelector('video');
-	if (hero && video && document.documentElement.dataset.hero === '2') {
+	if (hero && video) {
 		const knopf = hero.querySelector<HTMLButtonElement>('[data-ton]')!;
 		const texte = { stumm: 'Ton einschalten', laut: 'Ton ausschalten', ende: 'Video nochmal abspielen', start: 'Video abspielen' };
 		const zeige = (stand: keyof typeof texte) => {

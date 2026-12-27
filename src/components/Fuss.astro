@@ -26,8 +26,8 @@ const spalten: Gruppe[][] = [
 			<div class="ringe" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 			<div class="relative">
 				<Logo class="mx-auto mb-10 size-24 md:size-32" auge="var(--color-ink)" />
-				<h2 class="h2" data-auf>Was soll Ihnen die KI <b class="block">zuerst abnehmen?</b></h2>
-				<p class="mx-auto mt-6 max-w-[34ch] text-lg text-line" data-auf>30 Minuten am Bildschirm. Danach wissen Sie, welche Arbeit Sie abgeben können.</p>
+				<h2 class="h2" data-auf>Wo können wir Ihnen <b class="block">zuerst helfen?</b></h2>
+				<p class="mx-auto mt-6 max-w-[38ch] text-xl text-line" style="font-family:'Times New Roman',Times,serif" data-auf>Kostenloses KI-Audit für Ihr Unternehmen. Nach 30 Minuten wissen Sie, welche Arbeit ein Agent übernehmen kann.</p>
 				<div class="mt-9" data-auf><Knopf hell /></div>
 			</div>
 		</section>
@@ -47,19 +47,10 @@ const spalten: Gruppe[][] = [
 			))}
 			<div class="flex flex-wrap items-center justify-between gap-4 text-sm text-line sm:col-span-2 lg:col-span-4 xl:col-span-5">
 				<p>© {new Date().getFullYear()} {firma.name}</p>
-				{/* Nur zum Vergleichen. Vor dem Livegang samt der nicht gewählten Hero-Version entfernen. */}
-				{Astro.url.pathname === '/' && <button type="button" data-hero-wechsel class="h-11 cursor-pointer rounded-full border border-paper/30 px-5 font-semibold text-paper transition-colors hover:bg-paper/12">Andere Startansicht zeigen</button>}
 			</div>
 		</div>
 	</div>
 </footer>
-
-<script>
-	document.querySelector('[data-hero-wechsel]')?.addEventListener('click', () => {
-		localStorage.setItem('hero', document.documentElement.dataset.hero === '2' ? '1' : '2');
-		location.assign('/'); // lädt neu und beginnt oben, anders als reload()
-	});
-</script>
 
 <style>
 	.ringe { --d: max(120vw, 120vh); }

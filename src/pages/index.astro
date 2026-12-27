@@ -2,7 +2,6 @@
 import Layout from '../layouts/Layout.astro';
 import Knopf from '../components/Knopf.astro';
 import Bild from '../components/Bild.astro';
-import HeroVideo from '../components/HeroVideo.astro';
 import Beweis from '../components/Beweis.astro';
 import Stapel from '../components/Stapel.astro';
 import Schritte from '../components/Schritte.astro';
@@ -27,9 +26,7 @@ const video = Object.values(videos)[0];
 	text="KI-Agenten für Immobilienmakler, Sachverständige und Gutachter: Anrufe, Rückrufe, Mails und Unterlagen sind erledigt, während Sie Kunden betreuen."
 	schema={[faqSchema(fragen)]}
 >
-	<HeroVideo video={video} poster={Object.values(poster)[0]} />
-
-	<section class="hero-1 overflow-x-clip pt-28 text-center md:pt-36">
+	<section class="overflow-x-clip pt-28 text-center md:pt-36">
 		<div class="wrap">
 			<h1 class="h1 held">
 				<span class="block">Mehr geschafft.</span>
@@ -113,7 +110,7 @@ const video = Object.values(videos)[0];
 	</section>
 
 	<section id="team" class="abschnitt wrap">
-		<h2 class="h2" data-auf>Zwei Gründer, <b>kein Callcenter</b></h2>
+		<h2 class="h2" data-auf>Wir wollen uns <b>kurz vorstellen</b></h2>
 		<div class="mt-12 md:mt-16"><Team /></div>
 		<p class="mt-12 md:mt-16" data-auf><a class="link text-lg" href="/team/">Mehr zum Team</a></p>
 	</section>
