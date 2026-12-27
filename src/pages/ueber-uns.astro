@@ -10,35 +10,18 @@ import Ordner from '@phosphor-icons/core/bold/folder-open-bold.svg';
 import Haus from '@phosphor-icons/core/bold/house-line-bold.svg';
 import Lineal from '@phosphor-icons/core/bold/ruler-bold.svg';
 import Ort from '@phosphor-icons/core/bold/map-pin-bold.svg';
-import Pfeil from '@phosphor-icons/core/bold/arrow-right-bold.svg';
-const bereiche = [
-	['team', 'Team', 'Milo Landgraf ist Ihr Ansprechpartner, Alexander Moseliani baut Ihre KI-Agenten.', 'gelb-hell'],
-	['philosophie', 'Philosophie', 'Wofür wir KI einsetzen, wofür nicht, und woran wir uns halten.', 'gruen-hell'],
-];
 ---
 
 <Unterseite
 	titel="Über uns: Die Menschen hinter den KI-Agenten"
-	text="CoSystems baut KI-Agenten für Immobilienmakler und Immobiliengutachter. Lernen Sie das Team und die Philosophie dahinter kennen."
+	text="CoSystems baut KI-Agenten für Immobilienmakler und Immobiliengutachter. Dahinter stehen Milo Landgraf und Alexander Moseliani aus Leipzig."
 	h1={['Damit Feierabend', 'Feierabend bleibt.']}
 	lead="CoSystems baut KI-Agenten für Immobilienmakler und Immobiliengutachter. Mit uns kommen Sie pünktlich in den Feierabend."
 	farbe="rot"
 	icon={Zeichen}
-	weiter={[['loesungen', 'Was wir bauen'], ['kontakt', 'So erreichen Sie uns']]}
+	weiter={[['loesungen', 'Was wir bauen'], ['team', 'Mit wem Sie arbeiten']]}
 >
 	<Heimweg slot="kopfbild" />
-	<nav class="mb-20 px-2 md:mb-32 md:px-3" aria-label="Mehr über CoSystems">
-		<ul class="grid gap-2 md:gap-3 lg:grid-cols-2">
-			{bereiche.map(([pfad, titel, text, farbe]) => (
-				<li data-auf>
-					<a href={`/${pfad}/`} class="group flex h-full min-h-72 flex-col justify-between gap-10 rounded-2xl p-6 md:min-h-96 md:p-10" style={`background:var(--color-${farbe})`}>
-						<span class="flex items-center justify-between gap-4"><b class="text-4xl font-bold leading-none tracking-[-0.03em] md:text-5xl">{titel}</b><Pfeil width="28" height="28" fill="currentColor" aria-hidden="true" class="shrink-0 transition-transform duration-500 ease-sanft group-hover:translate-x-2" /></span>
-						<span class="max-w-[34ch] text-lg leading-normal md:text-xl md:leading-normal">{text}</span>
-					</a>
-				</li>
-			))}
-		</ul>
-	</nav>
 	<section class="wrap mb-24 md:mb-36" aria-labelledby="blick">
 		<h2 id="blick" class="sr-only">CoSystems auf einen Blick</h2>
 		<p class="satz" data-auf>
