@@ -2,7 +2,7 @@
 import Buero from '@phosphor-icons/core/bold/buildings-bold.svg';
 import Auto from '@phosphor-icons/core/bold/car-profile-bold.svg';
 import Haus from '@phosphor-icons/core/bold/house-line-bold.svg';
-/** Kopfbild von /ueber-uns/: Ein Auto fährt vom Büro nach Hause. Ohne Animationen steht es auf halbem Weg. */
+/** Kopfbild von /ueber-uns/: Ein Auto fährt einmal vom Büro nach Hause und bleibt dort stehen. */
 ---
 
 <div class="heimweg">
@@ -15,14 +15,13 @@ import Haus from '@phosphor-icons/core/bold/house-line-bold.svg';
 	/* Handy und Tablet: oben rechts in der Karte. Ab 1280px mittig im Ring. */
 	.heimweg { position: absolute; right: 6.5rem; top: 7.75rem; display: grid; width: 18.75rem; grid-template-columns: 22% 1fr 22%; }
 	.heimweg :global(.ort) { width: 100%; height: auto; }
-	/* Der Weg schneidet das Auto an beiden Enden ab: Es kommt aus dem Büro und verschwindet im Haus. */
-	.weg { position: relative; container-type: inline-size; overflow: hidden; margin-inline: -4.7% -6.7%; }
+	.weg { position: relative; container-type: inline-size; margin-inline: -4.7% -6.7%; }
 	/* 84,4 % = Höhe der Bodenlinie in den Icons, 9,4 % = Strichstärke */
 	.weg::after { content: ''; position: absolute; inset-inline: 0; top: 79.7%; height: 9.4%; background: currentColor; }
-	.weg :global(.auto) { position: absolute; left: 0; bottom: calc(20.3% - 4.8cqi); width: 28cqi; height: auto; transform: translateX(36cqi); }
-	:global(.motion) .weg :global(.auto) { animation: fahrt 7s 0.8s cubic-bezier(0.55, 0.05, 0.4, 1) infinite both; }
-	:global(.motion) .heimweg :global(.haus) { transform-origin: 50% 84%; animation: ankunft 7s 0.8s infinite both; }
-	@keyframes fahrt { 0% { transform: translateX(-100%); } 60%, 100% { transform: translateX(100cqi); } }
-	@keyframes ankunft { 0%, 55% { transform: none; } 61% { transform: scale(1.09); } 68%, 100% { transform: none; } }
+	.weg :global(.auto) { position: absolute; left: 0; bottom: calc(20.3% - 4.8cqi); width: 28cqi; height: auto; transform: translateX(64cqi); }
+	:global(.motion) .weg :global(.auto) { animation: fahrt 3.6s 1.2s cubic-bezier(0.55, 0.05, 0.3, 1) backwards; }
+	:global(.motion) .heimweg :global(.haus) { transform-origin: 50% 84%; animation: ankunft 0.5s 4.4s; }
+	@keyframes fahrt { from { transform: translateX(4cqi); } }
+	@keyframes ankunft { 40% { transform: scale(1.07); } }
 	@media (min-width: 1280px) { .heimweg { top: 50%; right: 10.75rem; width: 66.4%; translate: 0 -50%; } }
 </style>
