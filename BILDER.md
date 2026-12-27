@@ -65,6 +65,10 @@ werben, fällt ein KI-Porträt negativ auf.
 - Einfarbiger, heller Hintergrund, Kamera auf Augenhöhe, Ausschnitt ab Hüfte
 - Handy im Porträtmodus mit 2x oder 3x reicht
 
+### `gruender-zeitung` (Zeitungsartikel auf der Teamseite, Querformat 4:3, 1600 × 1200)
+Echtes Foto von euch beiden zusammen, nicht generieren. Beide nah beieinander, Ausschnitt ab Brust, ruhiger Hintergrund.
+Farbe ist egal, die Webseite macht das Bild schwarz-weiß. Kräftige Kontraste wirken in der Zeitung am besten.
+
 ## Referenzen (Querformat 4:3, 1600 × 1200)
 
 `referenz-1`, `referenz-2`, `referenz-3`: echte Fotos aus den Büros der Kunden, mit deren Freigabe. Bitte nicht
