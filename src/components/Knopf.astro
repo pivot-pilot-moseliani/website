@@ -16,7 +16,7 @@ const { hell = false, klein = false, weisserKreis = false, text = 'Erstgespräch
 	]}
 >
 	{text}
-	<span class:list={['place-items-center rounded-full transition-transform duration-500 ease-sanft group-hover:rotate-45', klein ? 'hidden size-7 sm:grid' : 'grid size-10', hell ? 'bg-ink text-paper' : weisserKreis ? 'bg-paper text-ink' : 'bg-blau text-ink']}>
+	<span class:list={['place-items-center rounded-full transition-transform duration-500 ease-sanft group-hover:rotate-45', klein ? 'hidden size-7 sm:grid' : 'grid size-10', weisserKreis ? 'bg-paper text-ink' : hell ? 'bg-ink text-paper' : 'bg-blau text-ink']}>
 		<Pfeil width={klein ? 13 : 17} height={klein ? 13 : 17} fill="currentColor" aria-hidden="true" />
 	</span>
 </a>
