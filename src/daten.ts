@@ -157,7 +157,6 @@ export const seiten = [
 	['sicherheit', 'KI und Datenschutz', 'Auftragsverarbeitung, Speicherort, KI-Hinweis im Gespräch'],
 	['ueber-uns', 'Über uns', 'CoSystems auf einen Blick'],
 	['team', 'Team', 'Milo Landgraf und Alexander Moseliani, die Gründer von CoSystems'],
-	['geschichte', 'Geschichte', 'Wie CoSystems entstanden ist'],
 	['philosophie', 'Philosophie', 'Wofür wir KI einsetzen, wofür nicht, und sechs Grundsätze'],
 	['referenzen', 'Referenzen', 'Projekte mit Maklern'],
 	['kontakt', 'Kontakt', 'E-Mail, Telefon und Anschrift'],
@@ -233,7 +232,6 @@ export const menue = [
 		spalten: [{ titel: '', links: [
 			['ueber-uns', 'Über uns', 'CoSystems auf einen Blick'],
 			['team', 'Team', 'Mit wem Sie sprechen'],
-			['geschichte', 'Geschichte', 'Woher wir kommen'],
 			['philosophie', 'Philosophie', 'Woran wir uns halten'],
 			// Wieder aufnehmen, sobald die erste echte Fallstudie steht:
 			// ['referenzen', 'Referenzen', 'Projekte mit Maklern'],

@@ -79,10 +79,6 @@ generieren, die Seite soll ja etwas belegen.
 `kundenstimme`: echtes Foto des Kunden, der zitiert wird, mit dessen Freigabe. Nicht generieren. Am besten im eigenen
 Büro, Blick in die Kamera, Tageslicht, Kopf und Schultern, quadratisch (1000 × 1000), Gesicht in der Bildmitte. Zitat, Name und Unternehmen stehen in `src/daten.ts` unter `stimme`.
 
-## Geschichte (ungefähr quadratisch, 1400 × 1400, am Handy oben und unten beschnitten)
-
-`geschichte-1` bis `geschichte-6`: Flächen in den Karten der Zeitlinie, vorgesehen für Motion Designs. Bis dahin Platzhalter.
-
 ## Hero-Video
 
 Dateien in `src/assets/video/` ablegen:

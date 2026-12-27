@@ -13,14 +13,13 @@ import Ort from '@phosphor-icons/core/bold/map-pin-bold.svg';
 import Pfeil from '@phosphor-icons/core/bold/arrow-right-bold.svg';
 const bereiche = [
 	['team', 'Team', 'Milo Landgraf ist Ihr Ansprechpartner, Alexander Moseliani baut Ihre KI-Agenten.', 'gelb-hell'],
-	['geschichte', 'Geschichte', 'Wie CoSystems entstanden ist und warum wir für die Immobilienbranche bauen.', 'blau-hell'],
 	['philosophie', 'Philosophie', 'Wofür wir KI einsetzen, wofür nicht, und woran wir uns halten.', 'gruen-hell'],
 ];
 ---
 
 <Unterseite
 	titel="Über uns: Die Menschen hinter den KI-Agenten"
-	text="CoSystems baut KI-Agenten für Immobilienmakler und Immobiliengutachter. Lernen Sie das Team, die Geschichte und die Philosophie dahinter kennen."
+	text="CoSystems baut KI-Agenten für Immobilienmakler und Immobiliengutachter. Lernen Sie das Team und die Philosophie dahinter kennen."
 	h1={['Damit Feierabend', 'Feierabend bleibt.']}
 	lead="CoSystems baut KI-Agenten für Immobilienmakler und Immobiliengutachter. Mit uns kommen Sie pünktlich in den Feierabend."
 	farbe="rot"
@@ -29,7 +28,7 @@ const bereiche = [
 >
 	<Heimweg slot="kopfbild" />
 	<nav class="mb-20 px-2 md:mb-32 md:px-3" aria-label="Mehr über CoSystems">
-		<ul class="grid gap-2 md:gap-3 lg:grid-cols-3">
+		<ul class="grid gap-2 md:gap-3 lg:grid-cols-2">
 			{bereiche.map(([pfad, titel, text, farbe]) => (
 				<li data-auf>
 					<a href={`/${pfad}/`} class="group flex h-full min-h-72 flex-col justify-between gap-10 rounded-2xl p-6 md:min-h-96 md:p-10" style={`background:var(--color-${farbe})`}>
