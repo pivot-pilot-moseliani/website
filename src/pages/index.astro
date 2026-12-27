@@ -57,7 +57,7 @@ const video = Object.values(videos)[0];
 	<Beweis />
 
 	<section class="wrap pb-4 pt-16 md:pb-8 md:pt-24">
-		<p class="satz mx-auto max-w-[24ch] font-medium tracking-[-0.02em] md:max-w-[30ch]" data-satz>
+		<p class="satz mx-auto max-w-[28ch] tracking-[-0.015em] md:max-w-[36ch]" data-satz>
 			{leitsatz.map((teil) => <span class="block text-pretty">{teil.split(' ').map((w) => <><span class="wort">{w}</span>{' '}</>)}</span>)}
 		</p>
 	</section>
@@ -129,7 +129,7 @@ const video = Object.values(videos)[0];
 	/* Ab Tablet steht jeder Satz des Slogans auf einer Zeile */
 	@media (min-width: 768px) { .h1 { font-size: min(6.2vw, 5rem); white-space: nowrap; } }
 	.wort { white-space: nowrap; }
-	.satz { font-size: clamp(1.7rem, 1.1rem + 2.6vw, 3.4rem); line-height: 1.18; }
+	.satz { font-family: 'Times New Roman', Times, serif; font-size: clamp(1.7rem, 1.1rem + 2.6vw, 3.4rem); line-height: 1.18; }
 	.titel { font-size: clamp(1.65rem, 1.3rem + 1.5vw, 2.75rem); line-height: 1.08; letter-spacing: -0.025em; }
 	.kachel { display: flex; flex-direction: column; justify-content: space-between; gap: 2.5rem; border-radius: var(--radius-2xl); padding: 1.5rem; min-height: 17rem; }
 	.seite > div:first-child { display: flex; flex: 1; flex-direction: column; justify-content: space-between; gap: 2.5rem; }
