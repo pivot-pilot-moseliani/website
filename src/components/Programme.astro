@@ -1,7 +1,6 @@
 ---
-import Rechner from '@phosphor-icons/core/bold/calculator-bold.svg';
 /** Laufbänder mit Programmen aus dem Büroalltag: Name, Art, Logo in `public/logos/`, Farbe aus dem Logo (die Fläche nimmt sie hell auf).
- *  Logos sind Marken der Hersteller: unverändert lassen. Ohne Logo steht der Taschenrechner. */
+ *  Logos sind Marken der Hersteller: unverändert lassen. */
 const baender = [
 	['Für Immobilienmakler', [
 		['onOffice', 'Makler-CRM', 'onoffice.png', '#6aaee0'], ['FLOWFACT', 'Makler-CRM', 'flowfact.png', '#1e1e1e'], ['Propstack', 'Makler-CRM', 'propstack.png', '#1e1e1e'], ['FIO Webmakler', 'Makler-CRM', 'fio.png', '#14148c'],
@@ -9,7 +8,7 @@ const baender = [
 		['Matterport', '3D-Rundgang', 'matterport.svg', '#ff3158'], ['Ogulo', '3D-Rundgang', 'ogulo.png', '#1b4b66'],
 	]],
 	['Für Immobiliengutachter', [
-		['Sprengnetter ProSa', 'Bewertungssoftware', 'sprengnetter.png', '#1f4e8c'], ['LORA von on-geo', 'Bewertungssoftware', 'ongeo.png', '#6b1a8c'], ['WinWERT', 'Bewertungssoftware', '', '#1e1e1e'],
+		['Sprengnetter ProSa', 'Bewertungssoftware', 'sprengnetter.png', '#1f4e8c'], ['LORA von on-geo', 'Bewertungssoftware', 'ongeo.png', '#6b1a8c'],
 		['BORIS-D', 'Bodenrichtwerte', 'boris.png', '#00b4d8'], ['Microsoft Word', 'Gutachtenvorlage', 'word.svg', '#1b5ebe'], ['Microsoft Excel', 'Berechnungen', 'excel.svg', '#107c41'], ['Adobe Acrobat', 'PDF-Unterlagen', 'acrobat.svg', '#fa0f00'],
 	]],
 	['Für beide', [
@@ -31,7 +30,7 @@ const baender = [
 					<ul aria-hidden={kopie ? 'true' : undefined}>
 						{liste.map(([name, art, logo, farbe]) => (
 								<li style={`--marke:${farbe}`}>
-									<span class="logo">{logo ? <img src={`/logos/${logo}`} alt="" width="32" height="32" loading="lazy" decoding="async" /> : <Rechner width="26" height="26" fill="currentColor" aria-hidden="true" />}</span>
+									<span class="logo"><img src={`/logos/${logo}`} alt="" width="32" height="32" loading="lazy" decoding="async" /></span>
 									<span><b>{name}</b><span class="art">{art}</span></span>
 								</li>
 						))}

@@ -4,8 +4,8 @@ import { loesungenSv } from './sachverstaendige';
 export const firma = {
 	name: 'CoSystems',
 	mail: 'landgraf@pivot-pilot.com',
-	/** Öffentliche Nummer, z. B. '+49 34633 000000'. Leer: Kontakt-Seite zeigt „Nummer folgt“. */
-	telefon: '',
+	/** Öffentliche Nummer: Kontakt, Impressum und JSON-LD */
+	telefon: '+49 1516 1858793',
 	termin: 'https://cal.com/milo-landgraf-ukae2u/discovery-call-pivot-pilot',
 	strasse: 'Karl-Marx-Platz 9',
 	plz: '06242',
