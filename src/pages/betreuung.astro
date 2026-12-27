@@ -9,7 +9,7 @@ import Tausch from '@phosphor-icons/core/bold/arrows-left-right-bold.svg';
 import Frage from '@phosphor-icons/core/bold/question-bold.svg';
 const wege = [
 	['Sie pflegen selbst', 'Keine laufenden Kosten bei uns', 'bg-rot-hell', ['Sie ändern Texte, Zeiten und Zuständigkeiten.', 'Die Anleitung kommt ohne Technikwissen aus.', 'Die Wartung können Sie später dazubuchen.']],
-	['Wir übernehmen das', 'Monatliche Gebühr', 'bg-rot', ['Wir überwachen die Abläufe.', 'Wir werten Anfragen aus und setzen Änderungen um.', 'Kündigen können Sie mit einer Frist von 60 Tagen, aus wichtigem Grund sofort.']],
+	['Wir übernehmen das', 'Monatliche Gebühr', 'bg-rot', ['Wir überwachen die Abläufe.', 'Wir werten Anfragen aus und setzen Änderungen um.', 'Kündigen können Sie mit einer Frist von 30 Tagen, aus wichtigem Grund sofort.']],
 ] as const;
 const rueckblick = ['Welche Anliegen löst der KI-Agent, und wo gibt er an Ihr Team ab?', 'Welche Fragen kommen oft, auf die er noch keine gute Antwort hat?', 'Was wünschen sich die Menschen, die täglich mit ihm arbeiten?'];
 const aenderungen = [
@@ -29,7 +29,7 @@ const aenderungen = [
 	icon={Zeichen}
 	fragen={[
 		{ f: 'Wie schnell bekomme ich Hilfe?', a: 'Sie bekommen innerhalb von 12 Stunden eine Antwort, per Telefon oder E-Mail. Wie lange die Lösung dauert, hängt von der Ursache ab. Das sagen wir Ihnen, sobald wir sie kennen.' },
-		{ f: 'Muss ich einen Wartungsvertrag abschließen?', a: 'Nein. Die Wartung ist freiwillig. Sie bekommen in jedem Fall alle Zugänge und eine Anleitung und können den KI-Agenten selbst pflegen. Eine gebuchte Wartung können Sie mit einer Frist von 60 Tagen kündigen.' },
+		{ f: 'Muss ich einen Wartungsvertrag abschließen?', a: 'Nein. Die Wartung ist freiwillig. Sie bekommen in jedem Fall alle Zugänge und eine Anleitung und können den KI-Agenten selbst pflegen. Eine gebuchte Wartung können Sie mit einer Frist von 30 Tagen kündigen.' },
 		{ f: 'Was passiert, wenn der KI-Agent ausfällt?', a: 'Beim Telefon schalten Sie die Rufumleitung ab, dann klingelt es wieder direkt bei Ihnen. Das geht jederzeit und ohne uns. Danach suchen wir die Ursache.' },
 		{ f: 'Kann ich später weitere Aufgaben ergänzen?', a: 'Ja. Kleine Anpassungen wie neue Öffnungszeiten gehören zur Pflege. Für neue Funktionen oder weitere KI-Agenten nennen wir Ihnen vorab einen festen Preis.' },
 		{ f: 'Brauche ich eigenes IT-Personal?', a: 'Nein. Die Anleitung ist für Menschen ohne technisches Vorwissen geschrieben. Wer sich gar nicht darum kümmern möchte, gibt die Wartung an uns ab.' },
@@ -50,7 +50,7 @@ const aenderungen = [
 	</section>
 
 	<section class="wrap pt-24 md:pt-36" aria-labelledby="hilfe">
-		<h2 id="hilfe" class="h2" data-auf>Wenn etwas <b>nicht funktioniert</b></h2>
+		<h2 id="hilfe" class="h2" data-auf>Wenn mal <b>was bricht</b></h2>
 		<div class="mt-10 grid gap-10 md:mt-14 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
 			<div data-auf>
 				<p class="stunden">12 Stunden</p>
