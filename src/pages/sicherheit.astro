@@ -10,10 +10,10 @@ import Schluessel from '@phosphor-icons/core/bold/key-bold.svg';
 import Auge from '@phosphor-icons/core/bold/eye-bold.svg';
 import Nein from '@phosphor-icons/core/bold/prohibit-bold.svg';
 const vertrag = ['Welche Daten verarbeitet werden', 'Zu welchem Zweck', 'Mit welchen Schutzmaßnahmen', 'Wer bei Ihnen Weisungen geben darf'];
-const gespraech = [
-	[Roboter, 'Er stellt sich vor', 'Der KI-Agent sagt, dass er eine KI ist und das Gespräch transkribiert wird.'],
-	[Wechsel, 'Man kann ablehnen', 'Wer keine KI möchte, wird weitergeleitet oder bekommt einen Rückruf.'],
-	[Filter, 'Er fragt nur das Nötige', 'Abgefragt wird nur, was für das Anliegen gebraucht wird.'],
+const grundregeln = [
+	[Roboter, 'Er gibt sich zu erkennen', 'Wer mit dem KI-Agenten spricht, erfährt gleich zu Beginn, dass es eine KI ist.'],
+	[Wechsel, 'Ein Mensch bleibt erreichbar', 'Wer keine KI möchte, wird an Ihr Team weitergegeben.'],
+	[Filter, 'Er nutzt nur das Nötige', 'Er arbeitet nur mit den Daten, die er für seine Aufgabe braucht.'],
 	[Ablage, 'Das Ergebnis kommt zu Ihnen', 'Es landet in Ihrem System, bei den zuständigen Personen.'],
 ] as const;
 const berufe = [
@@ -31,7 +31,7 @@ const kontrolle = [
 	titel="KI und Datenschutz: So schützen wir Daten"
 	text="Datenschutz bei KI-Agenten für Makler und Immobiliengutachter: Vertrag zur Auftragsverarbeitung, Transkripte in der EU und klarer KI-Hinweis im Gespräch."
 	h1={['KI und Datenschutz', 'in Ihrem Büro']}
-	lead="Menschen vertrauen Ihnen Name, Nummer und oft auch Einblick in ihre Finanzen an. Deshalb klären wir den Umgang mit Daten vor dem ersten Anruf."
+	lead="Menschen vertrauen Ihnen Name, Nummer und oft auch Einblick in ihre Finanzen an. Deshalb klären wir den Umgang mit Daten bevor der KI-Agent startet."
 	farbe="gruen"
 	icon={Zeichen}
 	fragen={[
@@ -51,10 +51,10 @@ const kontrolle = [
 		</div>
 	</section>
 
-	<section class="wrap grid gap-10 pt-24 md:pt-36 lg:grid-cols-2 lg:gap-16" aria-labelledby="gespraech">
-		<h2 id="gespraech" class="h2 self-start lg:sticky lg:top-32" data-auf>Was in jedem <b>Gespräch gilt</b></h2>
+	<section class="wrap grid gap-10 pt-24 md:pt-36 lg:grid-cols-2 lg:gap-16" aria-labelledby="regeln">
+		<h2 id="regeln" class="h2 self-start lg:sticky lg:top-32" data-auf>Was für jeden <b>KI-Agenten gilt</b></h2>
 		<ol class="grid gap-9 md:gap-12">
-			{gespraech.map(([Icon, titel, text]) => (
+			{grundregeln.map(([Icon, titel, text]) => (
 				<li class="flex items-start gap-5 md:gap-7" data-auf>
 					<span class="grid size-14 shrink-0 place-items-center rounded-full bg-gruen-hell md:size-16"><Icon width="28" height="28" fill="currentColor" aria-hidden="true" /></span>
 					<div><h3 class="pt-1 text-2xl font-bold leading-tight tracking-[-0.02em] md:text-3xl">{titel}</h3><p class="mt-3 max-w-[42ch] text-lg leading-normal text-muted">{text}</p></div>
