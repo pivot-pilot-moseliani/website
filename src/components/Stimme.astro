@@ -1,13 +1,21 @@
 ---
 import Bild from './Bild.astro';
 import { stimme } from '../daten';
-/** Referenz eines Kunden als flaches Banner: Foto, Zitat, Name. Inhalt steht in daten.ts. */
+/** Referenz eines Kunden als weißes, abgehobenes Band über die ganze Breite: Foto, daneben Zitat und Name. Inhalt steht in daten.ts. */
 ---
 
-<section class="px-2 pb-24 md:px-3 md:pb-36" aria-label="Das sagt ein Kunde">
-	<figure class="grid items-center gap-6 rounded-2xl bg-rot-hell p-3 md:grid-cols-[13rem_1fr] md:gap-10 lg:grid-cols-[13rem_1fr_auto] lg:gap-14 lg:pr-14" data-auf>
-		<Bild id="kundenstimme" alt={`${stimme.name}, ${stimme.firma}`} mass="Foto des Kunden, 1:1" farbe="var(--color-rot)" class="relative aspect-[2/1] rounded-xl md:row-span-2 md:aspect-square lg:row-span-1" sizes="(min-width: 768px) 13rem, 92vw" />
-		<blockquote class="px-3 md:self-end md:px-0 md:pr-6 lg:self-center lg:pr-0"><p class="max-w-[62ch] text-xl font-medium leading-snug tracking-[-0.01em] lg:text-2xl lg:leading-snug">„{stimme.text}“</p></blockquote>
-		<figcaption class="px-3 pb-3 text-lg leading-snug md:self-start md:px-0 md:pb-0 lg:self-center"><b class="block">{stimme.name}</b>{stimme.firma}</figcaption>
-	</figure>
+<section class="pb-24 md:pb-36" aria-label="Das sagt ein Kunde">
+	<div class="band-stimme bg-paper py-8 md:py-10">
+		<figure class="wrap grid items-center gap-6 md:grid-cols-[13rem_1fr] md:gap-12 lg:gap-16" data-auf>
+			<Bild id="kundenstimme" alt={`${stimme.name}, ${stimme.firma}`} mass="Foto des Kunden, 1:1" farbe="var(--color-rot-hell)" class="relative aspect-[2/1] rounded-xl md:aspect-square" sizes="(min-width: 768px) 13rem, 92vw" />
+			<div>
+				<blockquote><p class="max-w-[62ch] text-xl font-medium italic leading-snug tracking-[-0.01em] lg:text-2xl lg:leading-snug">„{stimme.text}“</p></blockquote>
+				<figcaption class="mt-5 text-lg leading-snug"><b class="block">{stimme.name}</b><span class="text-muted">{stimme.firma}</span></figcaption>
+			</div>
+		</figure>
+	</div>
 </section>
+
+<style>
+	.band-stimme { box-shadow: 0 0 3px rgb(30 30 30 / 0.08), 0 10px 48px rgb(30 30 30 / 0.13); }
+</style>
