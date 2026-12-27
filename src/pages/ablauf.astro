@@ -5,18 +5,18 @@ import Schritte from '../components/Schritte.astro';
 import Punkte from '../components/Punkte.astro';
 const wir = ['Konzept und Gesprächsführung', 'Bau des KI-Agenten', 'Anbindung an Ihre Programme', 'Tests mit schwierigen Fällen', 'Anleitung und Übergabe'];
 const sie = ['Beispiele für typische Anrufe oder Mails und wie Sie darauf reagieren', 'Wer im Büro wofür zuständig ist und wann erreichbar', 'Zugänge zu den Programmen, die angebunden werden', 'Eine Person, die testet und am Ende freigibt'];
-/** Beispielsätze für die Testphase, als Stimmengewirr: vorn groß und gelb, hinten klein und grau.
-    Satz, Fall dahinter, Größe, Spalten ab 1024px, Spalten ab 768px, Versatz nach unten (rem), Zipfel rechts */
+/** Beispielsätze für die Testphase, als Stimmengewirr: vorn groß und dunkler, hinten klein und hell.
+    Satz, Fall dahinter, Größe, Spalten ab 1024px, Spalten ab 768px, Versatz nach unten (rem), Zipfel rechts, Grauton (Prozent Schwarz) */
 const faelle = [
-	['Ich möchte mit einem Menschen sprechen.', 'Jemand lehnt die KI ab', 'gross', '1 / span 5', '1 / span 7', 0, false],
-	['Hallo? Ich höre Sie ganz schlecht.', 'Die Verbindung bricht ab', 'klein', '6 / span 3', '9 / span 4', 4, true],
-	['Ist die Dreizimmerwohnung noch zu haben?', 'Maklerbüro: Sie ist längst verkauft', 'mittelgross', '9 / span 4', '1 / span 6', 0, false],
-	['Wir hätten da ein tolles Angebot für Sie.', 'Werbung und Spam', 'klein', '2 / span 3', '8 / span 4', 3, false],
-	['Ich warte seit Tagen auf eine Antwort!', 'Jemand ist verärgert', 'gross', '5 / span 5', '1 / span 7', 0, true],
-	['Ich habe eine Frage zum laufenden Verfahren.', 'Immobiliengutachter: Gerichtsauftrag', 'klein', '10 / span 3', '8 / span 5', 5, false],
-	['Was ist mein Haus denn ungefähr wert?', 'Immobiliengutachter: Wertauskunft am Telefon', 'mittelgross', '1 / span 4', '2 / span 6', 0, true],
-	['Rufen Sie mich heute Abend um neun zurück.', 'Rückruf außerhalb der Bürozeiten', 'klein', '5 / span 3', '9 / span 4', 5, false],
-	['Es geht um die Wohnung, Sie wissen schon.', 'Die Immobilie ist unklar', 'gross', '8 / span 5', '4 / span 8', 1, true],
+	['Ich möchte mit einem Menschen sprechen.', 'Jemand lehnt die KI ab', 'gross', '1 / span 4', '1 / span 7', 0, false, 16],
+	['Hallo? Ich höre Sie ganz schlecht.', 'Die Verbindung bricht ab', 'klein', '5 / span 3', '9 / span 4', 3, true, 5],
+	['Ist die Dreizimmerwohnung noch zu haben?', 'Maklerbüro: Sie ist längst verkauft', 'mittelgross', '9 / span 4', '1 / span 6', 0, false, 11],
+	['Wir hätten da ein tolles Angebot für Sie.', 'Werbung und Spam', 'klein', '2 / span 3', '8 / span 4', 2, false, 8],
+	['Ich warte seit Tagen auf eine Antwort!', 'Jemand ist verärgert', 'gross', '6 / span 4', '1 / span 7', 0, true, 20],
+	['Ich habe eine Frage zum laufenden Verfahren.', 'Immobiliengutachter: Gerichtsauftrag', 'klein', '10 / span 3', '8 / span 5', 4, false, 5],
+	['Was ist mein Haus denn ungefähr wert?', 'Immobiliengutachter: Wertauskunft am Telefon', 'mittelgross', '1 / span 3', '2 / span 6', 0, true, 12],
+	['Rufen Sie mich heute Abend um neun zurück.', 'Rückruf außerhalb der Bürozeiten', 'klein', '5 / span 3', '9 / span 4', 3, false, 7],
+	['Es geht um die Wohnung, Sie wissen schon.', 'Die Immobilie ist unklar', 'gross', '9 / span 4', '4 / span 8', 1, true, 14],
 ] as const;
 ---
 
@@ -50,8 +50,8 @@ const faelle = [
 		<h2 id="testen" class="h2" data-auf>Womit wir den KI-Agenten <b>vorher testen</b></h2>
 		<p class="mt-5 max-w-[56ch] text-lg leading-normal text-muted md:text-xl md:leading-normal" data-auf>Den einfachen Fall beherrscht jeder KI-Agent. Deshalb spielen wir vor dem Start die schwierigen durch. Was er dann sagen soll, legen Sie fest.</p>
 		<ul class="stimmen mt-10 md:mt-14">
-				{faelle.map(([satz, fall, groesse, breit, schmal, versatz, rechts]) => (
-					<li class:list={[groesse, rechts && 'rechts']} style={`--breit:${breit};--schmal:${schmal};--versatz:${versatz}rem`} data-auf>
+				{faelle.map(([satz, fall, groesse, breit, schmal, versatz, rechts, ton]) => (
+					<li class:list={[groesse, rechts && 'rechts']} style={`--breit:${breit};--schmal:${schmal};--versatz:${versatz}rem;--ton:${ton}%`} data-auf>
 						<p class="blase">„{satz}“</p>
 						<p class="fall">{fall}</p>
 					</li>
@@ -71,16 +71,14 @@ const faelle = [
 <style>
 	.stimmen { display: grid; gap: 1.75rem 1rem; align-items: start; }
 	/* Sprechblase: eine Ecke fast eckig, als käme der Satz von links oder rechts unten */
-	.blase { border-radius: var(--radius-2xl); border-bottom-left-radius: 0.25rem; padding: 1.1em; background: var(--color-surface-alt); font-size: var(--schrift); font-weight: 600; line-height: 1.2; letter-spacing: -0.02em; }
+	.blase { border-radius: var(--radius-2xl); border-bottom-left-radius: 0.25rem; padding: 1.1em; background: color-mix(in srgb, var(--color-ink) var(--ton), var(--color-paper)); font-size: var(--schrift); font-weight: 600; line-height: 1.2; letter-spacing: -0.02em; }
 	.fall { margin-top: 0.6rem; padding-inline: 1.25rem; font-size: 1.0625rem; line-height: 1.35; color: var(--color-muted); }
 	.rechts { justify-self: end; }
 	.rechts .blase { border-bottom-left-radius: var(--radius-2xl); border-bottom-right-radius: 0.25rem; }
 	.rechts .fall { text-align: right; }
-	.gross { --schrift: clamp(1.75rem, 1.1rem + 1.9vw, 2.75rem); max-width: 92%; }
-	.gross .blase { background: var(--color-gelb); letter-spacing: -0.03em; }
-	.mittelgross { --schrift: clamp(1.375rem, 1.1rem + 0.6vw, 1.625rem); max-width: 80%; }
-	.mittelgross .blase { background: var(--color-gelb-hell); }
-	.klein { --schrift: 1.125rem; max-width: 68%; }
+	.gross { --schrift: clamp(1.4375rem, 1.2rem + 0.65vw, 1.75rem); max-width: 84%; }
+	.mittelgross { --schrift: clamp(1.25rem, 1.15rem + 0.3vw, 1.375rem); max-width: 76%; }
+	.klein { --schrift: 1.0625rem; max-width: 66%; }
 	@media (min-width: 768px) {
 		.stimmen { grid-template-columns: repeat(12, 1fr); }
 		.stimmen > li { grid-column: var(--schmal); max-width: none; justify-self: stretch; margin-top: var(--versatz); }
