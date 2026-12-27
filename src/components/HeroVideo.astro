@@ -24,7 +24,7 @@ const { video, poster } = Astro.props;
 				<p class="ein max-w-[46ch] text-lg leading-normal md:text-xl">CoSystems bringt KI-Agenten für Immobilienmakler und Sachverständige, die Ihre mühsame Arbeit erledigen, während Sie Kunden betreuen.</p>
 				<h1 class="h1 ein mt-4 md:mt-5"><span class="block">Mehr geschafft.</span><b class="block">Und trotzdem pünktlich Schluss.</b></h1>
 			</div>
-			<div class="ein flex shrink-0 flex-wrap gap-3 lg:flex-col lg:items-end xl:flex-row">
+			<div class="ein flex shrink-0 flex-wrap gap-3 lg:flex-col lg:items-end">
 				<Knopf hell />
 				<a href="/loesungen/" class="inline-flex h-14 shrink-0 items-center whitespace-nowrap rounded-full px-7 text-lg font-semibold text-ink transition duration-300 ease-sanft active:scale-[0.97] bg-paper hover:bg-surface-alt">Lösungen ansehen</a>
 			</div>
@@ -67,6 +67,9 @@ const { video, poster } = Astro.props;
 	.buehne { height: calc(100svh - max(0.75rem, env(safe-area-inset-top)) - 5rem); min-height: 34rem; }
 	.dunkel { background: linear-gradient(to top, rgb(30 30 30 / 0.72), rgb(30 30 30 / 0.55) 45%, rgb(30 30 30 / 0.28)); }
 	.h1 { font-size: clamp(2.05rem, 1.1rem + 3.9vw, 4.75rem); line-height: 1.03; letter-spacing: -0.035em; font-weight: 400; }
+	/* Ab Tablet steht jeder Satz des Slogans auf einer Zeile */
+	@media (min-width: 768px) { .h1 { font-size: 5.8vw; white-space: nowrap; } }
+	@media (min-width: 1024px) { .h1 { font-size: min(4.3vw, 4.75rem); } }
 	[data-ton] > :global(svg) { grid-area: 1 / 1; opacity: 0; transform: scale(0.5); transition: opacity 0.25s, transform 0.4s var(--ease-sanft); }
 	[data-stand='stumm'] > :global([data-bei='stumm']), [data-stand='laut'] > :global([data-bei='laut']), [data-stand='ende'] > :global([data-bei='ende']), [data-stand='start'] > :global([data-bei='start']) { opacity: 1; transform: none; }
 	:global(.motion) .ein { animation: ein 1s var(--ease-sanft) both; }
