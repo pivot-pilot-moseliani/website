@@ -1,0 +1,28 @@
+---
+import Buero from '@phosphor-icons/core/bold/buildings-bold.svg';
+import Auto from '@phosphor-icons/core/bold/car-profile-bold.svg';
+import Haus from '@phosphor-icons/core/bold/house-line-bold.svg';
+/** Kopfbild von /ueber-uns/: Ein Auto fährt vom Büro nach Hause. Ohne Animationen steht es auf halbem Weg. */
+---
+
+<div class="heimweg">
+	<Buero class="ort" fill="currentColor" />
+	<div class="weg"><Auto class="auto" fill="currentColor" /></div>
+	<Haus class="ort haus" fill="currentColor" />
+</div>
+
+<style>
+	/* Handy und Tablet: oben rechts in der Karte. Ab 1280px mittig im Ring. */
+	.heimweg { position: absolute; right: 6.5rem; top: 7.75rem; display: grid; width: 15.5rem; grid-template-columns: 27% 1fr 27%; }
+	.heimweg :global(.ort) { width: 100%; height: auto; }
+	/* Der Weg schneidet das Auto an beiden Enden ab: Es kommt aus dem Büro und verschwindet im Haus. */
+	.weg { position: relative; container-type: inline-size; overflow: hidden; margin-inline: -7% -10%; }
+	/* 84,4 % = Höhe der Bodenlinie in den Icons, 9,4 % = Strichstärke */
+	.weg::after { content: ''; position: absolute; inset-inline: 0; top: 79.7%; height: 9.4%; background: currentColor; }
+	.weg :global(.auto) { position: absolute; left: 0; bottom: calc(20.3% - 7.2cqi); width: 42cqi; height: auto; transform: translateX(28cqi); }
+	:global(.motion) .weg :global(.auto) { animation: fahrt 6s 0.8s cubic-bezier(0.55, 0.05, 0.4, 1) infinite both; }
+	:global(.motion) .heimweg :global(.haus) { transform-origin: 50% 84%; animation: ankunft 6s 0.8s infinite both; }
+	@keyframes fahrt { 0% { transform: translateX(-100%); } 60%, 100% { transform: translateX(100cqi); } }
+	@keyframes ankunft { 0%, 55% { transform: none; } 61% { transform: scale(1.09); } 68%, 100% { transform: none; } }
+	@media (min-width: 1280px) { .heimweg { right: auto; left: 23%; top: 50%; width: 54%; translate: 0 -50%; } }
+</style>
