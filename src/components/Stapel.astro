@@ -11,10 +11,10 @@ const { beide = false, sv = false } = Astro.props;
 const liste = sv ? loesungenSv : loesungen;
 const fuerSv = (i: number) => sv || (beide && i % 2 === 1);
 const teaserBeide = {
-	anruf: 'Nimmt jeden Anruf in zwei bis drei Sekunden an und klärt das Anliegen, ob Wohnung, Besichtigung oder Gutachten. Alles Wichtige steht danach in Ihrem System.',
-	rueckruf: 'Meldet sich sofort bei neuen Anfragen, erinnert an Besichtigungen und Ortstermine und fragt nach, wenn noch etwas fehlt.',
-	post: 'Sortiert neue Mails, ordnet sie richtig zu und legt fertige Antwortentwürfe bereit. Abgeschickt wird erst, wenn Sie es sagen.',
-	eigen: 'Sie schauen zuerst selbst, was sich in Ihrem Unternehmen automatisieren lässt. Dann sprechen wir Ihre Liste durch und bauen daraus Ihren eigenen Assistenten.',
+	anruf: 'Sie sind im Termin, und wer anruft, bekommt trotzdem eine Antwort. Danach lesen Sie in Ruhe, wer etwas wollte und was zu tun ist.',
+	rueckruf: 'Neue Anfragen bekommen einen Rückruf, solange sie frisch sind. Auch an Termine und fehlende Unterlagen erinnert er, damit Sie nicht hinterhertelefonieren.',
+	post: 'Morgens sehen Sie zuerst, was wichtig ist. Für die üblichen Fragen liegt die Antwort schon bereit. Sie lesen kurz drüber und senden.',
+	eigen: 'In jedem Büro gibt es Arbeit, die alle vor sich herschieben. Zeigen Sie uns Ihre, und wir bauen einen KI-Agenten, der sie erledigt.',
 };
 const farben = { blau: 'var(--color-blau-hell)', gelb: 'var(--color-gelb-hell)', gruen: 'var(--color-gruen-hell)', rot: 'var(--color-rot-hell)' };
 ---

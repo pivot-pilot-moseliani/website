@@ -22,18 +22,20 @@ interface Props {
 const { nr, text, lead, farbe, icon, alltag, situationen, ki, mensch, regeln, fragen: eigene } = Astro.props;
 const nische = nischen[nr];
 const andere = nischen[1 - nr];
+// „Gutachter“ ist das Alltagswort, „Sachverständige“ die Berufsbezeichnung. Gesucht wird nach beidem.
+const beruf = nr ? 'Sachverständige und Gutachter' : nische.name;
 const kosten = fragen.find((x) => /kostet/.test(x.f))!;
 ---
 
 <Unterseite
-	titel={`KI für ${nische.name}`}
+	titel={`KI-Agenten für ${beruf}`}
 	text={text}
-	h1={['KI für', nische.name]}
+	h1={['KI-Agenten für', beruf]}
 	lead={lead}
 	farbe={farbe}
 	icon={icon}
 	fragen={[...eigene, { ...kosten, f: nische.kosten }]}
-	weiter={[['kosten', 'Was ein KI-Assistent kostet'], [andere.pfad, `KI für ${andere.name}`]]}
+	weiter={[['kosten', 'Was ein KI-Agent kostet'], [andere.pfad, `KI-Agenten für ${andere.name}`]]}
 >
 	<section aria-labelledby="alltag">
 		<div class="wrap mb-10 md:mb-14"><h2 id="alltag" class="h2" data-auf>{alltag} <b>kennen Sie das?</b></h2></div>
@@ -53,9 +55,9 @@ const kosten = fragen.find((x) => /kostet/.test(x.f))!;
 	</section>
 
 	<section class="pt-24 md:pt-36" aria-labelledby="teilung">
-		<div class="wrap mb-10 md:mb-14"><h2 id="teilung" class="h2" data-auf>Die Routine geht, <b>Ihr Beruf bleibt</b></h2></div>
+		<div class="wrap mb-10 md:mb-14"><h2 id="teilung" class="h2" data-auf>Mehr Zeit für das, <b>was nur Sie können</b></h2></div>
 		<div class="grid gap-2 px-2 md:gap-3 md:px-3 lg:grid-cols-2">
-			<div class="rounded-2xl p-6 md:p-10 lg:p-14" style={`background:var(--color-${farbe})`} data-auf><h3 class="mittel">Das übernimmt die KI</h3><Punkte liste={ki} class="mt-8 md:mt-12" /></div>
+			<div class="rounded-2xl p-6 md:p-10 lg:p-14" style={`background:var(--color-${farbe})`} data-auf><h3 class="mittel">Das erledigen die KI-Agenten</h3><Punkte liste={ki} class="mt-8 md:mt-12" /></div>
 			<div class="rounded-2xl bg-surface-alt p-6 md:p-10 lg:p-14" data-auf><h3 class="mittel">Das bleibt bei Ihnen</h3><Punkte liste={mensch} class="mt-8 md:mt-12" /></div>
 		</div>
 	</section>

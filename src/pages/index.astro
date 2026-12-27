@@ -13,7 +13,7 @@ import Fragen from '../components/Fragen.astro';
 import Haken from '@phosphor-icons/core/bold/check-bold.svg';
 import { faqSchema, fragen } from '../daten';
 
-const leitsatz = 'Ihre Arbeit passiert vor Ort: bei der Besichtigung, beim Ortstermin, im Gespräch. Trotzdem gehen jeden Tag Stunden für Verwaltung, Abstimmung und immer gleiche Aufgaben drauf. CoSystems baut KI, die genau das übernimmt. Ihr Team bleibt und hat wieder Zeit für Kunden.';
+const leitsatz = 'Tagsüber sind Sie bei Besichtigungen und Ortsterminen. Die Rückrufe, Mails und fehlenden Unterlagen holen Sie abends nach. Unsere KI-Agenten kümmern sich darum, während Sie noch unterwegs sind. Wenn Sie zurückkommen, prüfen Sie kurz und machen Feierabend.';
 const meldungen = ['Anfrage beantwortet', 'Unterlagen sortiert', 'Termin bestätigt'];
 
 // Hero-Video: Datei als src/assets/video/hero.mp4 ablegen, fertig. Standbild: src/assets/video/hero.jpg
@@ -23,8 +23,8 @@ const video = Object.values(videos)[0];
 ---
 
 <Layout
-	titel="KI für Immobilienmakler und Sachverständige | CoSystems"
-	text="CoSystems baut KI für Immobilienmakler und Sachverständige. Sie übernimmt Routinearbeit und passt zu Ihrer Software. Bezahlt wird erst, wenn alles fertig ist."
+	titel="KI-Agenten für Immobilienmakler und Sachverständige | CoSystems"
+	text="KI-Agenten für Immobilienmakler, Sachverständige und Gutachter: Anrufe, Rückrufe, Mails und Unterlagen sind erledigt, während Sie Kunden betreuen."
 	schema={[faqSchema(fragen)]}
 >
 	<HeroVideo video={video} poster={Object.values(poster)[0]} />
@@ -32,10 +32,10 @@ const video = Object.values(videos)[0];
 	<section class="hero-1 overflow-x-clip pt-28 text-center md:pt-36">
 		<div class="wrap">
 			<h1 class="h1 held">
-				<span class="block">Sie sind beim Termin.</span>
-				<b class="block">Ihre KI macht das Büro.</b>
+				<span class="block">Mehr geschafft.</span>
+				<b class="block">Und trotzdem pünktlich Schluss.</b>
 			</h1>
-			<p class="lead held-2 mx-auto mt-6 max-w-[36ch] md:max-w-[52ch]">CoSystems baut KI für Immobilienmakler und Sachverständige. Sie übernimmt die Routine, damit Ihr Team Zeit für Kunden hat.</p>
+			<p class="lead held-2 mx-auto mt-6 max-w-[36ch] md:max-w-[52ch]">CoSystems bringt KI-Agenten für Immobilienmakler und Sachverständige, die Ihre mühsame Arbeit erledigen, während Sie Kunden betreuen.</p>
 			<div class="held-3 mt-8 flex flex-wrap justify-center gap-3">
 				<Knopf />
 				<a href="/loesungen/" class="inline-flex h-14 shrink-0 items-center whitespace-nowrap rounded-full px-7 text-lg font-semibold text-ink transition duration-300 ease-sanft active:scale-[0.97] bg-surface-alt hover:bg-line">Lösungen ansehen</a>
@@ -67,7 +67,7 @@ const video = Object.values(videos)[0];
 
 	<section id="loesungen" class="abschnitt">
 		<div class="wrap">
-			<h2 class="h2 max-w-[16ch]" data-auf>KI-Assistenten, <b>gebaut für Ihr Büro</b></h2>
+			<h2 class="h2" data-auf>Was Ihnen unsere <b class="block">KI-Agenten abnehmen</b></h2>
 		</div>
 		<div class="mt-12 md:mt-16"><Stapel beide /></div>
 		<div class="wrap"><p class="mt-12 md:mt-16" data-auf><a class="link text-lg" href="/loesungen/">Alle Lösungen im Vergleich</a></p></div>
@@ -86,19 +86,19 @@ const video = Object.values(videos)[0];
 				<Bild id="zusage-preis" alt="Übergabe der fertigen KI-Lösung im Büro" mass="1600 × 1600 px" farbe="var(--color-blau-hell)" class="relative min-h-60 rounded-xl" sizes="(min-width: 1024px) 32vw, 92vw" />
 			</div>
 			<div class="kachel bg-surface-alt" data-auf>
-				<h3 class="titel font-bold">Passt an Ihre Software</h3>
+				<h3 class="titel font-bold">Alles bleibt, wo Sie es kennen</h3>
 				<Bild id="zusage-software" alt="Arbeitsplatz im Büro" mass="1600 × 900 px" farbe="var(--color-line)" class="relative min-h-48 flex-1 rounded-xl" sizes="(min-width: 1024px) 30vw, 92vw" />
-				<p class="text-lg">Zum Beispiel onOffice, Outlook oder Gmail. Umlernen muss niemand. <a class="link kachel-link" href="/integrationen/">Zu den Integrationen</a></p>
+				<p class="text-lg">Die KI-Agenten arbeiten in Ihren Programmen, zum Beispiel onOffice, Outlook oder Gmail. Umlernen muss niemand. <a class="link kachel-link" href="/integrationen/">Zu den Integrationen</a></p>
 			</div>
 			<div class="kachel bg-gelb-hell" data-auf>
 				<h3 class="titel font-bold">Das letzte Wort hat Ihr Team</h3>
 				<Bild id="zusage-mensch" alt="Mitarbeiter im persönlichen Telefonat" mass="1600 × 900 px" farbe="var(--color-gelb)" class="relative min-h-48 flex-1 rounded-xl" sizes="(min-width: 1024px) 30vw, 92vw" />
-				<p class="text-lg">Die KI bereitet vor und erledigt Routine. Beratung, Bewertung und Zusagen bleiben bei Ihnen.</p>
+				<p class="text-lg">Die KI-Agenten erledigen die Vorarbeit. Beraten, bewerten und zusagen können nur Sie.</p>
 			</div>
 			<div class="kachel seite bg-gruen-hell lg:col-span-2" data-auf>
 				<div>
-				<h3 class="titel max-w-[22ch] font-bold">Datenschutz von Anfang an geregelt</h3>
-				<p class="max-w-[52ch] text-lg">Vertrag zur Auftragsverarbeitung vor dem Start, klare Regeln, welche Daten die KI sehen darf, und ein offener Hinweis, wo sie mit Ihren Kunden spricht. <a class="link kachel-link" href="/sicherheit/">So schützen wir Daten</a></p>
+				<h3 class="titel max-w-[22ch] font-bold">Die Daten Ihrer Kunden sind geschützt</h3>
+				<p class="max-w-[52ch] text-lg">Vor dem Start schließen wir einen Vertrag zur Auftragsverarbeitung. Sie legen fest, was die KI sehen darf. Spricht sie mit Ihren Kunden, sagt sie, dass sie eine KI ist. <a class="link kachel-link" href="/sicherheit/">So schützen wir Daten</a></p>
 				</div>
 				<Bild id="zusage-datenschutz" alt="Verschlossener Aktenschrank im Büro" mass="1600 × 1600 px" farbe="var(--color-gruen)" class="relative min-h-60 rounded-xl" sizes="(min-width: 1024px) 32vw, 92vw" />
 			</div>
@@ -128,7 +128,7 @@ const video = Object.values(videos)[0];
 </Layout>
 
 <style>
-	.h1 { font-size: clamp(2.3rem, 0.9rem + 6vw, 5.6rem); line-height: 1.02; letter-spacing: -0.035em; font-weight: 400; }
+	.h1 { font-size: clamp(2.3rem, 0.9rem + 6vw, 5rem); line-height: 1.02; letter-spacing: -0.035em; font-weight: 400; }
 	.wort { white-space: nowrap; }
 	.satz { font-size: clamp(1.7rem, 1.1rem + 2.6vw, 3.4rem); line-height: 1.18; }
 	.titel { font-size: clamp(1.65rem, 1.3rem + 1.5vw, 2.75rem); line-height: 1.08; letter-spacing: -0.025em; }

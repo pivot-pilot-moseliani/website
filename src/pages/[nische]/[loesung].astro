@@ -23,7 +23,7 @@ const alleFragen = [...l.fragen, ...fragen.filter((x) => /kostet|Datenschutz/.te
 	text={l.seoText}
 	schema={[
 		{ '@type': 'Service', '@id': `${url}#service`, name: l.seoTitel, serviceType: l.kurz, description: l.was, url, areaServed: 'DE', provider: { '@id': `${site}#firma` }, audience: { '@type': 'BusinessAudience', name: nische.name } },
-		{ '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Startseite', item: site }, { '@type': 'ListItem', position: 2, name: `KI für ${nische.name}`, item: `${site}${nische.pfad}/` }, { '@type': 'ListItem', position: 3, name: l.seoTitel, item: url }] },
+		{ '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Startseite', item: site }, { '@type': 'ListItem', position: 2, name: `KI-Agenten für ${nische.name}`, item: `${site}${nische.pfad}/` }, { '@type': 'ListItem', position: 3, name: l.seoTitel, item: url }] },
 		faqSchema(alleFragen),
 	]}
 >

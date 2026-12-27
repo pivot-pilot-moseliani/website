@@ -10,7 +10,7 @@ export const firma = {
 	strasse: 'Karl-Marx-Platz 9',
 	plz: '06242',
 	ort: 'Braunsbedra OT Roßbach',
-	kurz: 'CoSystems baut KI für Immobilienmakler und Sachverständige in Deutschland. Sie übernimmt Routinearbeit am Telefon, im Postfach und in der Verwaltung.',
+	kurz: 'CoSystems baut KI-Agenten für Immobilienmakler, Sachverständige und Gutachter in Deutschland. Sie erledigen Anrufe, Rückrufe, Mails und Verwaltung, damit mehr Zeit für Kunden bleibt.',
 };
 
 export type Frage = { f: string; a: string };
@@ -24,11 +24,11 @@ export const loesungen = [
 		zum: 'Telefonassistenten',
 		ein: 'KI-Telefonassistent',
 		titel: 'Geht ran, wenn Sie nicht können',
-		teaser: 'Nimmt jeden Anruf in zwei bis drei Sekunden an, beantwortet Fragen zum Objekt und schreibt alles Wichtige in Ihr CRM.',
+		teaser: 'Sie zeigen eine Wohnung, und Ihre Anrufer bekommen trotzdem sofort Auskunft. Nach dem Termin sehen Sie im CRM, wer etwas wollte.',
 		h1: ['KI-Telefonassistent', 'für Immobilienmakler'],
 		seoTitel: 'KI-Telefonassistent für Immobilienmakler',
-		seoText: 'Der KI-Telefonassistent von CoSystems nimmt jeden Anruf in 2 bis 3 Sekunden an, gibt Auskunft zum Objekt und trägt alles in Ihr Makler-CRM ein.',
-		was: 'Ein KI-Telefonassistent für Immobilienmakler nimmt eingehende Anrufe automatisch an, führt ein natürliches Gespräch und gibt das Ergebnis an die Software des Büros weiter. Er arbeitet rund um die Uhr, auch während Besichtigungen und am Wochenende.',
+		seoText: 'Auskunft auch während der Besichtigung: Der KI-Telefonassistent für Immobilienmakler beantwortet Anrufe, schickt Exposés und notiert Rückrufe.',
+		was: 'Ein KI-Telefonassistent für Immobilienmakler ist ein KI-Agent, der Anrufe entgegennimmt, wenn im Büro niemand rangehen kann. Er beantwortet Fragen zur Immobilie, verschickt das Exposé und notiert den Rückruf im CRM. Interessenten bekommen so auch abends, am Wochenende und während einer Besichtigung eine Antwort.',
 		nicht: 'Er hält niemanden hin. Wer einen Menschen sprechen möchte, wird weitergeleitet oder bekommt einen Rückruf. Verhandlungen und verbindliche Zusagen bleiben bei Ihnen.',
 		fragen: [
 			{ f: 'Merken Anrufer, dass sie mit einer KI sprechen?', a: 'Ja, und das ist Absicht. Zu Beginn jedes Anrufs sagt der Assistent, dass eine KI das Gespräch führt und dass es transkribiert wird. Danach spricht er in natürlichem Ton weiter.' },
@@ -47,11 +47,11 @@ export const loesungen = [
 		zum: 'Rückrufassistenten',
 		ein: 'KI-Rückrufassistent',
 		titel: 'Ruft zurück, bevor es andere tun',
-		teaser: 'Meldet sich sofort bei neuen Anfragen, fragt ältere Kontakte, ob sie noch suchen, und erinnert an Termine.',
+		teaser: 'Wer bei Ihnen anfragt, bekommt gleich einen Anruf. Sie übernehmen, wenn Wunsch, Budget und Zeitplan schon geklärt sind.',
 		h1: ['KI-Rückrufassistent', 'für Immobilienmakler'],
 		seoTitel: 'KI-Rückrufassistent für Immobilienmakler',
-		seoText: 'Der KI-Rückrufassistent von CoSystems ruft neue Interessenten sofort an, qualifiziert Anfragen und erinnert Kunden an Termine. Für Immobilienmakler gebaut.',
-		was: 'Ein KI-Rückrufassistent für Immobilienmakler ruft Interessenten selbstständig an, sobald eine Anfrage eingeht. Er klärt, was gesucht wird, hält die Antworten fest und übergibt vorbereitete Kontakte an das Büro.',
+		seoText: 'Neue Interessenten bekommen sofort einen Rückruf: Der KI-Rückrufassistent für Immobilienmakler klärt Budget, Lage und Zeitplan, bevor Sie übernehmen.',
+		was: 'Ein KI-Rückrufassistent für Immobilienmakler ist ein KI-Agent, der Interessenten anruft, sobald ihre Anfrage eingeht. Er fragt, was gesucht wird, und hält Budget, Lage und Zeitplan fest. Sie sprechen danach mit vorbereiteten Kontakten und müssen keine Liste mehr abtelefonieren.',
 		nicht: 'Er macht keine Kaltakquise. Angerufen werden Menschen, die bei Ihnen angefragt haben oder dem Anruf zugestimmt haben.',
 		fragen: [
 			{ f: 'Wie schnell ruft der Assistent nach einer Anfrage an?', a: 'Der Anruf startet automatisch, sobald die Anfrage in Ihrem System ankommt. Uhrzeiten, zu denen nicht angerufen werden soll, legen wir vorher fest.' },
@@ -69,11 +69,11 @@ export const loesungen = [
 		zum: 'E-Mail-Assistenten',
 		ein: 'KI-E-Mail-Assistent',
 		titel: 'Räumt auf, bevor Sie den Laptop öffnen',
-		teaser: 'Sortiert neue Mails, leitet Irrläufer weiter und legt fertige Antwortentwürfe bereit. Abgeschickt wird erst, wenn Sie es sagen.',
+		teaser: 'Sie öffnen morgens ein aufgeräumtes Postfach. Wichtiges steht oben, und für die üblichen Fragen liegt schon eine Antwort bereit.',
 		h1: ['KI-E-Mail-Assistent', 'für Immobilienmakler'],
 		seoTitel: 'KI-E-Mail-Assistent für Immobilienmakler',
-		seoText: 'Der KI-E-Mail-Assistent von CoSystems sortiert Ihr Postfach, leitet Mails weiter und schreibt Antwortentwürfe. Gebaut für Immobilienmakler.',
-		was: 'Ein KI-E-Mail-Assistent für Immobilienmakler liest eingehende Nachrichten, erkennt das Anliegen und bereitet den nächsten Schritt vor. Er sortiert, leitet weiter, entwirft Antworten und trägt wichtige Angaben ins CRM ein.',
+		seoText: 'Morgens ein aufgeräumtes Postfach: Der KI-E-Mail-Assistent für Immobilienmakler sortiert Mails, leitet sie weiter und bereitet Antworten vor.',
+		was: 'Ein KI-E-Mail-Assistent für Immobilienmakler ist ein KI-Agent, der neue Mails liest, sortiert und Antworten vorbereitet. Rechnungen und Mängelmeldungen gibt er an die zuständige Person weiter. Sie kümmern sich um die Mails, die wirklich Sie brauchen, und senden die übrigen Entwürfe nach einem kurzen Blick ab.',
 		nicht: 'Er verschickt normalerweise keine Antworten von allein. Entwürfe bleiben Entwürfe, bis ein Mensch sie freigibt.',
 		fragen: [
 			{ f: 'Verschickt die KI E-Mails in meinem Namen?', a: 'Nicht ohne Sie. Der Assistent legt Entwürfe in Ihr Postfach. Sie prüfen und senden. Einzelne Standardmails lassen sich auf Wunsch automatisieren.' },
@@ -91,11 +91,11 @@ export const loesungen = [
 		zum: 'individuellen Assistenten',
 		ein: 'individueller KI-Assistent',
 		titel: 'Übernimmt, was nur bei Ihnen anfällt',
-		teaser: 'Sie schauen zuerst selbst, was sich in Ihrem Unternehmen automatisieren lässt. Dann sprechen wir Ihre Liste durch und bauen daraus Ihren eigenen Assistenten.',
+		teaser: 'Exposétexte, Unterlagen, Übersichten: Sagen Sie uns, was in Ihrem Büro ständig liegen bleibt. Wir bauen den KI-Agenten, der es erledigt.',
 		h1: ['Individueller KI-Assistent', 'für Ihr Maklerbüro'],
 		seoTitel: 'Individueller KI-Assistent für Immobilienmakler',
-		seoText: 'CoSystems baut individuelle KI-Assistenten für Maklerbüros. Sie sammeln, was automatisiert werden soll, wir prüfen die Liste und bauen die Lösung.',
-		was: 'Ein individueller KI-Assistent übernimmt Aufgaben, für die es keine fertige Lösung gibt. Er wird für ein einzelnes Unternehmen gebaut, nach dessen Abläufen, Regeln und Software. Den Anfang macht das Büro selbst: Es sammelt, was im Alltag Zeit kostet. Danach prüfen wir gemeinsam, was sich lohnt.',
+		seoText: 'Exposétexte, Unterlagen, Dateneingabe: Wir bauen einen individuellen KI-Agenten für Ihr Maklerbüro, der erledigt, was bei Ihnen ständig liegen bleibt.',
+		was: 'Ein individueller KI-Assistent ist ein KI-Agent, der eine Aufgabe übernimmt, für die es keine fertige Lösung gibt. Er wird für ein einzelnes Maklerbüro gebaut und richtet sich nach dessen Abläufen. Den Anfang machen Sie: Sie sammeln, was im Alltag Zeit kostet. Danach prüfen wir gemeinsam, was sich lohnt.',
 		check: [
 			['Was wiederholt sich jede Woche?', 'Aufgaben, die immer gleich ablaufen, eignen sich am besten.'],
 			['Was tippen Sie doppelt ab?', 'Daten, die von einem Programm ins nächste wandern, kann ein Assistent übertragen.'],
@@ -117,28 +117,29 @@ export type Loesung = (typeof loesungen)[number] | (typeof loesungenSv)[number];
 
 /** Zielgruppen mit ihren Lösungsseiten: Menü, Footer, Übersicht und llms.txt. */
 export const nischen = [
-	{ name: 'Immobilienmakler', pfad: 'immobilienmakler', text: 'Welche Aufgaben KI im Maklerbüro übernimmt und was beim Menschen bleibt', kosten: 'Was kostet ein KI-Assistent für Makler?', liste: loesungen },
-	{ name: 'Sachverständige', pfad: 'sachverstaendige', text: 'Welche Aufgaben KI im Sachverständigenbüro übernimmt und was beim Menschen bleibt', kosten: 'Was kostet ein KI-Assistent für Sachverständige?', liste: loesungenSv },
+	{ name: 'Immobilienmakler', pfad: 'immobilienmakler', text: 'Welche Arbeit KI-Agenten im Maklerbüro erledigen und was beim Menschen bleibt', kosten: 'Was kostet ein KI-Agent für Makler?', liste: loesungen },
+	{ name: 'Sachverständige', pfad: 'sachverstaendige', text: 'Welche Arbeit KI-Agenten für Sachverständige und Gutachter erledigen und was beim Menschen bleibt', kosten: 'Was kostet ein KI-Agent für Sachverständige?', liste: loesungenSv },
 ] as const;
 
 /** Projektphasen: Titel, Text, Kartenfarbe. */
 export const schritte = [
-	['Bedarfsanalyse', 'Im gemeinsamen Gespräch schauen wir auf wiederkehrende Aufgaben, Anliegen und Systeme. Wir finden heraus, wo Automatisierung am meisten bringt und wann Ihr Team übernimmt.', 'blau'],
-	['Workflow-Design', 'Wir planen den ganzen Ablauf, nicht nur die KI. Regeln, Zuständigkeiten und Eskalationen werden so festgelegt, wie Ihr Büro wirklich arbeitet.', 'gelb'],
-	['Prototyp und Feedback', 'Sie bekommen früh eine lauffähige Version und testen sie mit echten Anfragen. Wir passen sie an, bis sie sich für Ihr Team natürlich und zuverlässig anfühlt.', 'gruen'],
-	['Integration', 'Wir verbinden die KI mit Ihren Systemen: E-Mail, Telefonanlage, CRM, ERP oder Ticketsystem. Per API, Webhook oder vorhandener Schnittstelle.', 'rot'],
-	['Tests und Inbetriebnahme', 'Gemeinsam spielen wir realistische Fälle durch: Sonderfälle, Übergaben an Ihr Team, viele Anfragen zugleich. Live geht es erst, wenn alles stabil läuft.', 'blau'],
-	['Laufende Betreuung', 'Auf Wunsch überwachen wir die Abläufe, werten Anfragen aus und setzen neue Ideen um. Eigenes IT-Personal brauchen Sie dafür nicht.', 'gelb'],
+	['Aufgaben finden', 'Wir gehen mit Ihnen durch, was jede Woche Zeit kostet. Danach steht fest, welche Arbeit Sie zuerst abgeben und wo Ihr Team weiter selbst übernimmt.', 'blau'],
+	['Ablauf festlegen', 'Was soll der KI-Agent sagen, wen darf er weiterleiten, wann holt er einen Menschen dazu? Das legen wir so fest, wie Ihr Büro wirklich arbeitet.', 'gelb'],
+	['Früh ausprobieren', 'Sie bekommen bald eine erste Version und testen sie mit echten Anfragen. Wir passen sie an, bis sie für Ihr Team passt.', 'gruen'],
+	['Mit Ihren Programmen verbinden', 'Ergebnisse landen dort, wo Sie ohnehin nachsehen: im CRM, im Postfach oder im Kalender. Um die Technik dahinter kümmern wir uns.', 'rot'],
+	['Gemeinsam testen', 'Wir spielen schwierige Fälle durch, vom verärgerten Anrufer bis zur unklaren Anfrage. Live geht es erst, wenn Sie den KI-Agenten freigeben.', 'blau'],
+	['Im Alltag begleiten', 'Auf Wunsch behalten wir im Blick, wie es läuft, und bessern nach, wenn sich bei Ihnen etwas ändert. Eigenes IT-Personal brauchen Sie dafür nicht.', 'gelb'],
 ] as const;
 
 export const fragen: Frage[] = [
-	{ f: 'Was macht CoSystems?', a: 'CoSystems baut KI-Lösungen für Immobilienmakler und Sachverständige, die Routinearbeit im Büro übernehmen. Dazu gehören fertige Bausteine für Telefon, Rückrufe und E-Mail sowie individuelle Lösungen für Aufgaben, die nur in Ihrem Unternehmen anfallen.' },
-	{ f: 'Für wen baut CoSystems KI-Lösungen?', a: 'Für Immobilienmakler und für Sachverständige, die Immobilien bewerten. Bei Maklern geht es meist um Interessenten, Exposés und Besichtigungen. Bei Sachverständigen geht es um Gutachtenanfragen, Ortstermine und Unterlagen. Beratung und Bewertung bleiben in beiden Fällen beim Menschen.' },
-	{ f: 'Ersetzt die KI meine Mitarbeiter?', a: 'Nein. Sie übernimmt Routine: immer gleiche Fragen, Weiterleitungen, Notizen. Beratung, Verhandlung und Zusagen bleiben bei Ihrem Team, das dafür mehr Zeit hat.' },
-	{ f: 'Mit welcher Software funktioniert das?', a: 'Wir binden die KI an Ihre bestehende Software an, zum Beispiel onOffice, Outlook oder Gmail. Voraussetzung ist eine Schnittstelle. Ob Ihre Software eine hat, klären wir im Erstgespräch.' },
-	{ f: 'Was kostet eine KI-Lösung?', a: 'Sie zahlen einmalig für Aufbau und Anbindung. Der Preis richtet sich nach dem Umfang und steht vor Projektstart fest. Fällig wird er erst, wenn alles fertig vor Ihnen steht. Laufende Kosten der genutzten Dienste zahlen Sie direkt an die Anbieter, Wartung durch uns ist freiwillig.' },
+	{ f: 'Was macht CoSystems?', a: 'CoSystems baut KI-Agenten für Immobilienmakler, Sachverständige und Gutachter in Deutschland. Sie nehmen Anrufe an, rufen Interessenten und Auftraggeber zurück, bereiten Mails vor und erinnern an fehlende Unterlagen. So bleibt mehr Zeit für Kunden, Besichtigungen und Gutachten.' },
+	{ f: 'Was ist ein KI-Agent?', a: 'Ein KI-Agent ist ein Programm, das eine Aufgabe selbstständig erledigt. Im Maklerbüro nimmt er zum Beispiel einen Anruf an, verschickt das Exposé und legt den Rückruf im CRM an. Was er darf, legen Sie vorher fest. Unsere Telefon-, Rückruf- und E-Mail-Assistenten sind solche KI-Agenten.' },
+	{ f: 'Welche Arbeit nehmen KI-Agenten Maklern und Sachverständigen ab?', a: 'Bei Maklern geht es meist um Interessenten, Exposés und Besichtigungen. Bei Sachverständigen und Gutachtern geht es um Anfragen, Ortstermine und Unterlagen. Beratung und Bewertung bleiben in beiden Fällen beim Menschen.' },
+	{ f: 'Ersetzen KI-Agenten meine Mitarbeiter?', a: 'Nein. Sie übernehmen Aufgaben, die sich ständig wiederholen: gleiche Fragen beantworten, Anrufe weiterleiten, Notizen anlegen. Ihr Team hat dadurch mehr Zeit für Beratung und Verhandlung.' },
+	{ f: 'Muss ich meine Software wechseln?', a: 'Nein. Die KI-Agenten arbeiten mit Ihren vorhandenen Programmen, zum Beispiel onOffice, Outlook oder Gmail. Voraussetzung ist eine Schnittstelle. Ob Ihre Software eine hat, klären wir im Erstgespräch.' },
+	{ f: 'Was kostet ein KI-Agent?', a: 'Sie zahlen einmalig für Aufbau und Anbindung. Der Preis richtet sich nach dem Umfang und steht vor Projektstart fest. Fällig wird er erst, wenn alles fertig vor Ihnen steht. Laufende Kosten der genutzten Dienste zahlen Sie direkt an die Anbieter, Wartung durch uns ist freiwillig.' },
 	{ f: 'Wie wird der Datenschutz geregelt?', a: 'Vor dem Start schließen wir einen Vertrag zur Auftragsverarbeitung. Sie legen fest, welche Daten die KI sehen darf. Telefoniert sie für Sie, werden die Transkripte in Datenbanken in der EU gespeichert, und Anrufer erfahren zu Beginn, dass eine KI spricht und das Gespräch transkribiert wird.' },
-	{ f: 'Brauche ich technisches Vorwissen?', a: 'Nein. Aufbau und Anbindung übernehmen wir. Zur Übergabe bekommen Sie alle Zugänge und eine Anleitung, wie Sie Ihre KI bedienen und pflegen.' },
+	{ f: 'Brauche ich technisches Vorwissen?', a: 'Nein. Sie erklären uns, wie Ihr Büro arbeitet, den Rest übernehmen wir. Zur Übergabe bekommen Sie alle Zugänge und eine verständliche Anleitung.' },
 ];
 
 export const faqSchema = (liste: readonly Frage[]) => ({
@@ -149,7 +150,7 @@ export const faqSchema = (liste: readonly Frage[]) => ({
 /** Unterseiten für llms.txt: Pfad, Linktext, ein Satz zum Inhalt. */
 export const seiten = [
 	['loesungen', 'Alle Lösungen', 'Telefon-, Rückruf-, E-Mail- und individueller Assistent im Vergleich'],
-	['ablauf', 'Ablauf', 'Sechs Phasen von der Bedarfsanalyse bis zur laufenden Betreuung'],
+	['ablauf', 'Ablauf', 'Sechs Phasen vom ersten Gespräch bis zur Betreuung im Alltag'],
 	['betreuung', 'Betreuung', 'Auswertung, Änderungen, Hilfe bei Störungen und freiwillige Wartung'],
 	['kosten', 'Kosten', 'Woraus sich der Preis zusammensetzt und wann bezahlt wird'],
 	['integrationen', 'Integrationen', 'Anbindung an onOffice, Outlook, Gmail und weitere Software'],
@@ -184,7 +185,7 @@ export const kunden: { name: string; logo?: string }[] = [
 /** Kennzahlen auf der Startseite. `von` ist der Startwert der Zählanimation. */
 export const zahlen = [
 	{ zahl: 24, von: 72, nach: ' Std.', text: 'höchstens, bis Sie bei Problemen eine Antwort haben' },
-	{ zahl: 365, von: 0, nach: ' Tage', text: 'im Jahr arbeitet Ihre KI, auch am Wochenende' },
+	{ zahl: 365, von: 0, nach: ' Tage', text: 'im Jahr arbeiten Ihre KI-Agenten, auch am Wochenende' },
 	{ zahl: 0, von: 500, nach: ' €', text: 'fällig, bevor alles fertig ist' },
 ];
 

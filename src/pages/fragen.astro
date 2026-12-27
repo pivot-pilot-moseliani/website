@@ -11,13 +11,13 @@ const gruppen = [['Allgemein', neu(fragen)] as const, ...nischen.flatMap((n) => 
 
 <!-- FAQ-Schema steht bewusst auf den Themenseiten, damit dieselben Antworten nicht doppelt ausgezeichnet sind. -->
 <Unterseite
-	titel="Fragen und Antworten zu KI-Assistenten"
-	text="Antworten zu KI-Assistenten für Immobilienmakler und Sachverständige: Kosten, Datenschutz, Software, Telefon und E-Mail."
-	h1={['Fragen zu KI', 'in Ihrem Büro']}
+	titel="Fragen und Antworten zu KI-Agenten"
+	text="Antworten zu KI-Agenten für Immobilienmakler, Sachverständige und Gutachter: Kosten, Datenschutz, Software, Telefon und E-Mail."
+	h1={['Fragen zu KI-Agenten', 'in Ihrem Büro']}
 	lead="Kurze Antworten auf das, was Kunden vor dem Start wissen wollen. Fehlt etwas? Schreiben Sie uns oder fragen Sie im Erstgespräch."
 	farbe="blau"
 	icon={Zeichen}
-	weiter={[['kosten', 'Was ein KI-Assistent kostet'], ['sicherheit', 'KI und Datenschutz']]}
+	weiter={[['kosten', 'Was ein KI-Agent kostet'], ['sicherheit', 'KI und Datenschutz']]}
 >
 	{gruppen.map(([t, liste]) => (
 		<section class="wrap mb-16 last:mb-0 md:mb-24">
