@@ -3,16 +3,16 @@ import Unterseite from '../components/Unterseite.astro';
 import Zeichen from '@phosphor-icons/core/bold/currency-eur-bold.svg';
 import Haken from '@phosphor-icons/core/bold/check-bold.svg';
 import Kreuz from '@phosphor-icons/core/bold/x-bold.svg';
-const inklusive = ['Konzept für Ihre Abläufe', 'Bau des Assistenten', 'Anbindung an Ihre Software', 'Testphase', 'Alle Zugänge und eine Anleitung'];
+const inklusive = ['Konzept für Ihre Abläufe', 'Bau des Agenten', 'Anbindung an Ihre Software', 'Testphase', 'Alle Zugänge und eine Anleitung'];
 const zeitpunkte = [
-	['Erstgespräch', 'Wir klären, was der Assistent können soll.'],
+	['Erstgespräch', 'Wir klären, was der Agent können soll.'],
 	['Fester Preis', 'Sie kennen den Betrag, bevor es losgeht.'],
 	['Bau und Test', 'Wir bauen, Sie testen mit. Ohne Anzahlung.'],
-	['Bezahlen', 'Erst jetzt, wenn der fertige Assistent vor Ihnen steht.'],
+	['Bezahlen', 'Erst jetzt, wenn der fertige Agent vor Ihnen steht.'],
 ];
 /** Was den Preis bestimmt, weniger Aufwand, mehr Aufwand */
 const faktoren = [
-	['Aufgaben', 'Ein Assistent mit wenigen Anliegen', 'Mehrere Assistenten oder viele verschiedene Anliegen'],
+	['Aufgaben', 'Ein Agent mit wenigen Anliegen', 'Mehrere Agenten oder viele verschiedene Anliegen'],
 	['Programme', 'Ein Programm mit guter Schnittstelle', 'Mehrere Programme oder schwierige Schnittstellen'],
 	['Ihr Büro', 'Ein Standort, klare Zuständigkeiten', 'Mehrere Standorte, viele Sonderfälle'],
 ];
@@ -39,7 +39,7 @@ const lohnt = [
 	farbe="gruen"
 	icon={Zeichen}
 	fragen={[
-		{ f: 'Wann muss ich bezahlen?', a: 'Erst wenn der Assistent fertig gebaut ist und Sie ihn vor sich haben. Eine Anzahlung verlangen wir nicht.' },
+		{ f: 'Wann muss ich bezahlen?', a: 'Erst wenn der Agent fertig gebaut ist und Sie ihn vor sich haben. Eine Anzahlung verlangen wir nicht.' },
 		{ f: 'Gibt es ein Abo?', a: 'Für unsere Arbeit nicht. Wartung können Sie monatlich dazubuchen, sie ist aber freiwillig. Die genutzten Dienste rechnen eigene laufende Gebühren ab.' },
 		{ f: 'Kostet die Anbindung an meine Software extra?', a: 'Nein. Die Anbindung an Ihre bestehende Software gehört zum Aufbau, sofern diese eine passende Schnittstelle bietet.' },
 	]}
@@ -63,7 +63,7 @@ const lohnt = [
 			</article>
 			<article class="posten bg-surface-alt" data-auf>
 				<div><h3 class="mittel">Wartung</h3><p class="art">Monatlich, nur wenn Sie möchten</p></div>
-				<p>Wir überwachen und pflegen den Assistenten. Oder Sie machen das selbst, dann zahlen Sie dafür nichts. <a class="link whitespace-nowrap" href="/betreuung/">Mehr zur Betreuung</a></p>
+				<p>Wir überwachen und pflegen den Agenten. Oder Sie machen das selbst, dann zahlen Sie dafür nichts. <a class="link whitespace-nowrap" href="/betreuung/">Mehr zur Betreuung</a></p>
 			</article>
 		</div>
 	</section>

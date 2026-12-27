@@ -3,7 +3,7 @@ import Pfeil from '@phosphor-icons/core/bold/arrow-right-bold.svg';
 import Unterseite from './Unterseite.astro';
 import Punkte from './Punkte.astro';
 import { fragen, nischen, type Frage } from '../daten';
-/** Übersichtsseite einer Zielgruppe: Situationen aus dem Alltag führen zum passenden Assistenten. */
+/** Übersichtsseite einer Zielgruppe: Situationen aus dem Alltag führen zum passenden Agenten. */
 type Icon = typeof import('@phosphor-icons/core/bold/question-bold.svg').default;
 interface Props {
 	nr: 0 | 1;
@@ -12,7 +12,7 @@ interface Props {
 	farbe: 'blau' | 'rot';
 	icon: Icon;
 	alltag: string;
-	/** Situation und was der Assistent dann tut, in der Reihenfolge der Lösungen */
+	/** Situation und was der Agent dann tut, in der Reihenfolge der Lösungen */
 	situationen: readonly (readonly [situation: string, loesung: string])[];
 	ki: readonly string[];
 	mensch: readonly string[];

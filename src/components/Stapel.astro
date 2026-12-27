@@ -1,6 +1,7 @@
 ---
 import Bild from './Bild.astro';
 import Demo from './Demo.astro';
+import Extern from '@phosphor-icons/core/bold/arrow-square-out-bold.svg';
 import { loesungen } from '../daten';
 import { loesungenSv } from '../sachverstaendige';
 /** Die Lösungen als Kartenstapel. Am Desktop wechselt das Bild die Seite: rechts, links, rechts, links. */
@@ -11,9 +12,9 @@ const { beide = false, sv = false } = Astro.props;
 const liste = sv ? loesungenSv : loesungen;
 const fuerSv = (i: number) => sv || (beide && i % 2 === 1);
 const teaserBeide = {
-	anruf: 'Sie sind im Termin, und wer anruft, bekommt trotzdem eine Antwort. Danach lesen Sie in Ruhe, wer etwas wollte und was zu tun ist.',
-	rueckruf: 'Neue Anfragen bekommen einen Rückruf, solange sie frisch sind. Auch an Termine und fehlende Unterlagen erinnert er, damit Sie nicht hinterhertelefonieren.',
-	post: 'Morgens sehen Sie zuerst, was wichtig ist. Für die üblichen Fragen liegt die Antwort schon bereit. Sie lesen kurz drüber und senden.',
+	anruf: 'Sie sind im Termin, und wer anruft, bekommt trotzdem eine Antwort. Der Agent fasst alles zusammen.\nDanach lesen Sie in Ruhe, wer etwas wollte und was zu tun ist.',
+	rueckruf: 'Neue Anfragen bekommen einen Rückruf, solange sie frisch sind.\nAuch an Termine und fehlende Unterlagen erinnert er, damit Sie nicht hinterhertelefonieren müssen.',
+	post: 'Morgens sehen Sie zuerst, was wichtig ist. Für die üblichen Fragen liegt die Antwort schon bereit.\nSie lesen kurz drüber und senden.',
 	eigen: 'In jedem Büro gibt es Arbeit, die alle vor sich herschieben. Zeigen Sie uns Ihre, und wir bauen einen KI-Agenten, der sie erledigt.',
 };
 const farben = { blau: 'var(--color-blau-hell)', gelb: 'var(--color-gelb-hell)', gruen: 'var(--color-gruen-hell)', rot: 'var(--color-rot-hell)' };
@@ -25,14 +26,18 @@ const farben = { blau: 'var(--color-blau-hell)', gelb: 'var(--color-gelb-hell)',
 					<article class="grid origin-top overflow-hidden rounded-2xl lg:min-h-[74svh] lg:grid-cols-2" style={`background:${farben[l.farbe]}`}>
 						<div class="flex flex-col items-start p-6 pb-7 md:p-12 lg:justify-between">
 							<div>
+								<p class="mb-3 text-lg font-semibold text-muted">{l.demo === 'eigen' ? 'Ihr persönlicher Agent' : l.kurz}</p>
 								<h3 class="titel font-bold">{l.titel}</h3>
-								<p class="mt-4 max-w-[40ch] text-lg leading-normal">{beide ? teaserBeide[l.demo] : l.teaser}</p>
+								<p class="mt-4 max-w-[40ch] whitespace-pre-line text-pretty text-lg leading-normal">{beide ? teaserBeide[l.demo] : l.teaser}</p>
 							</div>
 							{beide ? (
-								<p class="mt-6 flex flex-wrap gap-x-7 gap-y-3 text-lg">
+								<div class="mt-6 text-lg">
+								{l.demo === 'post' && <p class="mb-4"><a href="https://showcase.pivot-pilot.com/ems" target="_blank" rel="noopener" class="link inline-flex items-center gap-2">Mehr Details<Extern width="20" height="20" fill="currentColor" aria-hidden="true" /><span class="sr-only">zum E-Mail-Agenten, öffnet in neuem Tab</span></a></p>}
+								<p class="flex flex-wrap gap-x-7 gap-y-3">
 									<a href={`/${l.slug}/`} class="link" aria-label={`Für Immobilienmakler: ${l.kurz}`}>Für Immobilienmakler</a>
 									<a href={`/${loesungenSv[i].slug}/`} class="link" aria-label={`Für Sachverständige: ${l.kurz}`}>Für Sachverständige</a>
 								</p>
+								</div>
 							) : <a href={`/${l.slug}/`} class="link mt-6 text-lg">Zum {l.zum}</a>}
 						</div>
 						<div class:list={['relative grid min-h-[23rem] place-items-center overflow-hidden rounded-t-2xl p-4 md:p-10 lg:my-3 lg:rounded-xl', i % 2 ? 'lg:order-first lg:ml-3' : 'lg:mr-3']}>

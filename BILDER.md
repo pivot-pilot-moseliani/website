@@ -43,14 +43,15 @@ Gleiche Regel wie oben: Die Mitte bleibt ruhig, dort liegt die weiße Karte.
 
 Hier liegt nichts über dem Bild. Je nach Bildschirm wird etwas vom Rand abgeschnitten, das Motiv gehört in die Mitte.
 
-### `zusage-preis` (blaue Karte rechts, quadratisch, 1600 × 1600)
-> Editorial photograph, square 1:1. Two people in a bright, modern German real estate office shake hands across a light-wood table after a finished project, one closed laptop between them, faces only partly visible, hands in the centre of the frame. Calm pale blue wall behind them (#4FAAF5, softened). Natural morning light, 35mm lens, shallow depth of field, realistic skin and materials, no text, no logos, no money, no paperwork with writing.
+### `zusage-preis` (blaue Karte, 16:9, 1600 × 900)
+> Editorial photograph, 16:9 landscape. Two people in a bright, modern German real estate office shake hands across a light-wood table after a finished project, one closed laptop between them, faces only partly visible, hands in the centre of the frame. Calm pale blue wall behind them (#4FAAF5, softened). Natural morning light, 35mm lens, shallow depth of field, realistic skin and materials, no text, no logos, no money, no paperwork with writing.
 
 ### `zusage-software` (graue Karte, 16:9, 1600 × 900)
 > Editorial photograph, 16:9 landscape. A tidy desk in a small German real estate office, seen slightly from above: an open laptop turned away from the camera so its screen is not visible, a desk phone, a set of apartment keys and a coffee cup, all in the centre. Neutral light grey surroundings (#F4F4F5) with one small sky-blue object (#4FAAF5). Soft daylight, 35mm lens, realistic, no text, no logos, no visible screen content.
 
-### `zusage-mensch` (gelbe Karte, 16:9, 1600 × 900)
-> Editorial photograph, 16:9 landscape. A friendly real estate agent in their thirties on a phone call in a sunlit office, smiling and looking out of the window, head and shoulders in the centre of the frame. Softly blurred warm yellow wall (#F8D35C) behind. Natural afternoon light, 50mm lens, shallow depth of field, realistic skin, no headset, no text, no logos.
+### `zusage-team` (gelbe Karte rechts, quadratisch, 1600 × 1600)
+Am besten ein echtes Foto von Milo und Alexander im Kundengespräch, nicht generieren. Quadratisch, Tageslicht, warmer gelber
+Hintergrund oder gelbes Detail (#F8D35C), beide in der Bildmitte.
 
 ### `zusage-datenschutz` (grüne Karte rechts, quadratisch, 1600 × 1600)
 > Editorial photograph, square 1:1. Close view of a person's hand turning a small key in the lock of a clean, pale green office cabinet (#80D68D, softened), key and hand in the centre of the frame. Quiet, tidy office softly blurred behind. Soft daylight, 50mm lens, shallow depth of field, realistic materials, no text, no logos, no digital padlock symbols.
@@ -72,7 +73,7 @@ generieren, die Seite soll ja etwas belegen.
 ## Kundenstimme (Startseite, Hochformat 4:5, 1600 × 2000)
 
 `kundenstimme`: echtes Foto des Kunden, der zitiert wird, mit dessen Freigabe. Nicht generieren. Am besten im eigenen
-Büro, Blick in die Kamera, Tageslicht, ab Hüfte. Zitat, Name und Unternehmen stehen in `src/daten.ts` unter `stimme`.
+Büro, Blick in die Kamera, Tageslicht, Kopf und Schultern, quadratisch (1000 × 1000), Gesicht in der Bildmitte. Zitat, Name und Unternehmen stehen in `src/daten.ts` unter `stimme`.
 
 ## Geschichte (ungefähr quadratisch, 1400 × 1400, am Handy oben und unten beschnitten)
 

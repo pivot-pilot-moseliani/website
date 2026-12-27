@@ -4,7 +4,7 @@ import Pfeil from '@phosphor-icons/core/bold/arrow-right-bold.svg';
 import Punkte from './Punkte.astro';
 import type { Vertiefung } from '../vertiefung';
 import type { Loesung } from '../daten';
-/** Mittelteil der Lösungsseiten. Inhalte stehen in vertiefung.ts, das Herzstück wechselt je Assistent. */
+/** Mittelteil der Lösungsseiten. Inhalte stehen in vertiefung.ts, das Herzstück wechselt je Agent. */
 interface Props { v: Vertiefung; farbe: Loesung['farbe']; nicht: string }
 const { v, farbe, nicht } = Astro.props;
 const { kern, ergebnis, regeln } = v;
@@ -30,7 +30,7 @@ const lauf = 'text-lg leading-normal md:text-xl md:leading-normal';
 									<p class:list={['mt-4 max-w-[42ch]', lauf]}>{s.text}</p>
 								</div>
 								<div class="flex flex-col gap-2.5" data-auf>
-									{s.saetze.map(([wer, t]) => <p class:list={['satz', wer]}><span class="sr-only">{wer === 'ki' ? 'Assistent: ' : 'Anruferin: '}</span>{t}</p>)}
+									{s.saetze.map(([wer, t]) => <p class:list={['satz', wer]}><span class="sr-only">{wer === 'ki' ? 'Agent: ' : 'Anruferin: '}</span>{t}</p>)}
 								</div>
 							</li>
 						))}
@@ -70,7 +70,7 @@ const lauf = 'text-lg leading-normal md:text-xl md:leading-normal';
 								<dl class="grid gap-2 md:gap-3 lg:grid-cols-3">
 									{teile.map((x, i) => (
 										<div class:list={['rounded-xl p-6 md:p-8', i === 1 ? 'bg-(--farbe)' : 'bg-paper']}>
-											<dt class="flex items-center justify-between gap-4 text-lg font-bold">{['Das passiert', 'Das macht der Assistent', 'Das machen Sie'][i]}{i < 2 && <Pfeil width="22" height="22" fill="currentColor" aria-hidden="true" class="shrink-0 max-lg:rotate-90" />}</dt>
+											<dt class="flex items-center justify-between gap-4 text-lg font-bold">{['Das passiert', 'Das macht der Agent', 'Das machen Sie'][i]}{i < 2 && <Pfeil width="22" height="22" fill="currentColor" aria-hidden="true" class="shrink-0 max-lg:rotate-90" />}</dt>
 											<dd class:list={['mt-3 max-w-[40ch]', lauf]}>{x}</dd>
 										</div>
 									))}
@@ -105,7 +105,7 @@ const lauf = 'text-lg leading-normal md:text-xl md:leading-normal';
 						<h3 class="mb-4 text-2xl font-bold leading-tight tracking-[-0.02em] md:mb-5 md:text-3xl">{wann}</h3>
 						<div class="grid gap-2 md:grid-cols-2 md:gap-3">
 							<p class:list={['rounded-2xl bg-surface-alt p-6 md:p-8', lauf]}><b class="mb-2 block text-muted">Bisher</b>{bisher}</p>
-							<p class:list={['rounded-2xl bg-(--farbe) p-6 md:p-8', lauf]}><b class="mb-2 block">Mit Assistent</b>{danach}</p>
+							<p class:list={['rounded-2xl bg-(--farbe) p-6 md:p-8', lauf]}><b class="mb-2 block">Mit Agent</b>{danach}</p>
 						</div>
 					</div>
 				))}
@@ -156,7 +156,7 @@ const lauf = 'text-lg leading-normal md:text-xl md:leading-normal';
 </div>
 
 <style>
-	/* Sprechblasen: links der Assistent, rechts die Anruferin */
+	/* Sprechblasen: links der Agent, rechts die Anruferin */
 	.satz { width: fit-content; max-width: 88%; border-radius: var(--radius-2xl); padding: 1rem 1.35rem; font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem); font-weight: 500; line-height: 1.4; text-wrap: pretty; }
 	.ki { border-bottom-left-radius: 0.25rem; background: var(--color-paper); }
 	.du { align-self: flex-end; border-bottom-right-radius: 0.25rem; background: var(--color-ink); color: var(--color-paper); }

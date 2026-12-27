@@ -12,14 +12,14 @@ import Ordner from '@phosphor-icons/core/bold/folder-open-bold.svg';
 import Frage from '@phosphor-icons/core/bold/question-bold.svg';
 const programme = [
 	[Kontakte, 'Makler-CRM', 'Zum Beispiel onOffice', 'Aufgaben und Gesprächsnotizen landen am richtigen Kontakt.'],
-	[Telefon, 'Telefon', 'Ihre Nummer bleibt', 'Anrufe gehen immer, bei besetzt oder nur außerhalb der Bürozeiten an den Assistenten.'],
+	[Telefon, 'Telefon', 'Ihre Nummer bleibt', 'Anrufe gehen immer, bei besetzt oder nur außerhalb der Bürozeiten an den Agenten.'],
 	[Mail, 'Postfach', 'Zum Beispiel Outlook oder Gmail', 'Entwürfe und Labels erscheinen dort, wo Ihr Team ohnehin arbeitet.'],
 	[Rechner, 'Bewertungssoftware', 'Mit Schnittstelle oder Import', 'Objektdaten können direkt im Programm landen. Das prüfen wir vorab.'],
 	[Formular, 'Webformular', 'Auf Ihrer Webseite', 'Eine neue Anfrage löst direkt einen Rückruf oder eine Antwort aus.'],
 	[Ordner, 'Dateiablage', 'Zum Beispiel OneDrive oder Google Drive', 'Unterlagen aus Mails kommen in den Ordner des passenden Auftrags.'],
 ] as const;
 const weg = [
-	['Der Assistent', 'führt das Gespräch oder liest die Mail.', 'blau-hell'],
+	['Der Agent', 'führt das Gespräch oder liest die Mail.', 'blau-hell'],
 	['Die Verbindung', 'nimmt das Ergebnis entgegen und gibt es weiter. Meist nutzen wir dafür n8n.', 'blau'],
 	['Ihre Software', 'zeigt es an der richtigen Stelle.', 'blau-hell'],
 ];
@@ -34,11 +34,11 @@ const pruefen = ['Hat Ihr CRM oder Fachprogramm eine Schnittstelle (API), und is
 	farbe="blau"
 	icon={Zeichen}
 	fragen={[
-		{ f: 'Lässt sich meine Bewertungssoftware anbinden?', a: 'Das hängt davon ab, ob das Programm, zum Beispiel Sprengnetter ProSa oder LORA, eine Schnittstelle oder einen Import anbietet. Wir prüfen es vor dem Angebot. Geht es nicht direkt, kann der Assistent die Daten so aufbereiten, dass Sie sie nur noch übernehmen.' },
-		{ f: 'Funktioniert der KI-Assistent mit FLOWFACT oder Propstack?', a: 'Beide Programme bieten eine Schnittstelle. Bei Propstack wird dafür ein API-Schlüssel angelegt, bei FLOWFACT muss der Hersteller den Zugang freischalten. Was sich in Ihrem Konto damit machen lässt, prüfen wir vor dem Angebot.' },
-		{ f: 'Funktioniert der KI-Assistent mit onOffice?', a: 'Ja, wenn der Zugriff auf die Schnittstelle in Ihrem Vertrag verfügbar ist. Der Assistent kann dann zum Beispiel Aufgaben für Rückrufe anlegen und Kontakte zuordnen.' },
+		{ f: 'Lässt sich meine Bewertungssoftware anbinden?', a: 'Das hängt davon ab, ob das Programm, zum Beispiel Sprengnetter ProSa oder LORA, eine Schnittstelle oder einen Import anbietet. Wir prüfen es vor dem Angebot. Geht es nicht direkt, kann der Agent die Daten so aufbereiten, dass Sie sie nur noch übernehmen.' },
+		{ f: 'Funktioniert der KI-Agent mit FLOWFACT oder Propstack?', a: 'Beide Programme bieten eine Schnittstelle. Bei Propstack wird dafür ein API-Schlüssel angelegt, bei FLOWFACT muss der Hersteller den Zugang freischalten. Was sich in Ihrem Konto damit machen lässt, prüfen wir vor dem Angebot.' },
+		{ f: 'Funktioniert der KI-Agent mit onOffice?', a: 'Ja, wenn der Zugriff auf die Schnittstelle in Ihrem Vertrag verfügbar ist. Der Agent kann dann zum Beispiel Aufgaben für Rückrufe anlegen und Kontakte zuordnen.' },
 		{ f: 'Was ist, wenn meine Software keine Schnittstelle hat?', a: 'Dann prüfen wir Umwege, etwa über E-Mail oder einen Datenexport. Gibt es keinen sauberen Weg, sagen wir das vor Projektstart.' },
-		{ f: 'Muss ich meine Telefonanlage austauschen?', a: 'In der Regel nicht. Meist genügt eine Rufumleitung auf den Assistenten. Welche Lösung bei Ihnen passt, klären wir vorab.' },
+		{ f: 'Muss ich meine Telefonanlage austauschen?', a: 'In der Regel nicht. Meist genügt eine Rufumleitung auf den Agenten. Welche Lösung bei Ihnen passt, klären wir vorab.' },
 	]}
 	weiter={[['sicherheit', 'KI und Datenschutz'], ['ablauf', 'So läuft ein Projekt ab']]}
 >
@@ -72,7 +72,7 @@ const pruefen = ['Hat Ihr CRM oder Fachprogramm eine Schnittstelle (API), und is
 		<ol class="weg" data-auf>
 			{weg.map(([titel, text, farbe]) => <li style={`background:var(--color-${farbe})`}><h3 class="mittel">{titel}</h3><p class="mt-3 max-w-[30ch] text-lg leading-normal">{text}</p></li>)}
 		</ol>
-		<p class="mt-10 max-w-[56ch] text-lg leading-normal text-muted md:mt-14 md:text-xl md:leading-normal" data-auf>Der Vorteil: Wechseln Sie später ein Programm, passen wir nur die Verbindung an. Der Assistent selbst muss nicht neu gebaut werden.</p>
+		<p class="mt-10 max-w-[56ch] text-lg leading-normal text-muted md:mt-14 md:text-xl md:leading-normal" data-auf>Der Vorteil: Wechseln Sie später ein Programm, passen wir nur die Verbindung an. Der Agent selbst muss nicht neu gebaut werden.</p>
 	</section>
 
 	<section class="px-2 pt-24 md:pt-36 md:px-3" aria-labelledby="pruefen">

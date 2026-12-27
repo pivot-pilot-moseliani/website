@@ -3,17 +3,17 @@ import Telefon from '@phosphor-icons/core/fill/phone-fill.svg';
 import Brief from '@phosphor-icons/core/fill/envelope-simple-fill.svg';
 import Liste from '@phosphor-icons/core/fill/list-checks-fill.svg';
 import Haken from '@phosphor-icons/core/bold/check-bold.svg';
-/** Kleine, animierte Beispiele der Assistenten im Look der Dashboard-Karten. Alle Namen sind erfunden. */
+/** Kleine, animierte Beispiele der Agenten im Look der Dashboard-Karten. Alle Namen sind erfunden. */
 interface Props { art: 'anruf' | 'rueckruf' | 'post' | 'eigen'; /** Beispiele für Sachverständige statt für Makler */ sv?: boolean }
 const { art, sv = false } = Astro.props;
 const titel = { anruf: 'Eingehender Anruf', rueckruf: 'Rückrufe heute', post: 'Posteingang', eigen: 'Ihre Ideenliste' }[art];
 const Zeichen = { anruf: Telefon, rueckruf: Telefon, post: Brief, eigen: Liste }[art];
 const gespraech = sv ? [
-	['ki', 'Sachverständigenbüro Hoffmann, guten Tag. Sie sprechen mit dem KI-Assistenten, das Gespräch wird transkribiert. Worum geht es?'],
+	['ki', 'Sachverständigenbüro Hoffmann, guten Tag. Sie sprechen mit dem KI-Agenten, das Gespräch wird transkribiert. Worum geht es?'],
 	['du', 'Ich brauche ein Gutachten für ein geerbtes Haus.'],
 	['ki', 'Gern. Wo liegt das Haus, und bis wann brauchen Sie das Gutachten?'],
 ] : [
-	['ki', 'Hoffmann Immobilien, guten Tag. Sie sprechen mit dem KI-Assistenten, das Gespräch wird transkribiert. Worum geht es?'],
+	['ki', 'Hoffmann Immobilien, guten Tag. Sie sprechen mit dem KI-Agenten, das Gespräch wird transkribiert. Worum geht es?'],
 	['du', 'Um die Wohnung in der Südvorstadt.'],
 	['ki', 'Gern. An welche E-Mail-Adresse darf ich Ihnen das Exposé schicken?'],
 ];
@@ -60,7 +60,7 @@ const liste = sv ? listeSv : art === 'rueckruf' ? [
 	</figcaption>
 	{art === 'anruf' ? (
 		<div class="flex flex-col gap-2">
-			{gespraech.map(([wer, t]) => <p data-zeile class:list={['max-w-[88%] rounded-lg px-3.5 py-2.5', wer === 'ki' ? 'rounded-bl-sm bg-surface-alt' : 'self-end rounded-br-sm bg-ink text-paper']}><span class="sr-only">{wer === 'ki' ? 'Assistent: ' : 'Anrufer: '}</span>{t}</p>)}
+			{gespraech.map(([wer, t]) => <p data-zeile class:list={['max-w-[88%] rounded-lg px-3.5 py-2.5', wer === 'ki' ? 'rounded-bl-sm bg-surface-alt' : 'self-end rounded-br-sm bg-ink text-paper']}><span class="sr-only">{wer === 'ki' ? 'Agent: ' : 'Anrufer: '}</span>{t}</p>)}
 			<p data-zeile class="mt-1 flex items-center gap-2.5 rounded-lg bg-gruen-hell px-3.5 py-2.5 font-medium"><Haken width="16" height="16" fill="currentColor" aria-hidden="true" />{sv ? 'Anfrage notiert, Rückruf angelegt' : 'Exposé verschickt, Notiz im CRM'}</p>
 		</div>
 	) : (

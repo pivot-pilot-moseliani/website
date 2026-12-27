@@ -11,7 +11,7 @@ const wege = [
 	['Sie pflegen selbst', 'Keine laufenden Kosten bei uns', 'bg-rot-hell', ['Sie ändern Texte, Zeiten und Zuständigkeiten.', 'Die Anleitung kommt ohne Technikwissen aus.', 'Die Wartung können Sie später dazubuchen.']],
 	['Wir übernehmen das', 'Monatliche Gebühr', 'bg-rot', ['Wir überwachen die Abläufe.', 'Wir werten Anfragen aus und setzen Änderungen um.', 'Kündigen können Sie mit einer Frist von 60 Tagen, aus wichtigem Grund sofort.']],
 ] as const;
-const rueckblick = ['Welche Anliegen löst der Assistent, und wo gibt er an Ihr Team ab?', 'Welche Fragen kommen oft, auf die er noch keine gute Antwort hat?', 'Was wünschen sich die Menschen, die täglich mit ihm arbeiten?'];
+const rueckblick = ['Welche Anliegen löst der Agent, und wo gibt er an Ihr Team ab?', 'Welche Fragen kommen oft, auf die er noch keine gute Antwort hat?', 'Was wünschen sich die Menschen, die täglich mit ihm arbeiten?'];
 const aenderungen = [
 	[Team, 'Ihr Team', 'Neue Kolleginnen und Kollegen, andere Zuständigkeiten, Urlaub'],
 	[Ort, 'Ihr Angebot', 'Neue Leistungen, Regionen oder Standorte'],
@@ -24,14 +24,14 @@ const aenderungen = [
 	titel="Betreuung: Wartung für Ihren KI-Agenten"
 	text="Was nach dem Start Ihres KI-Agenten passiert: Auswertung im Alltag, Änderungen, Hilfe bei Störungen und freiwillige Wartung durch CoSystems."
 	h1={['Betreuung', 'nach dem Start']}
-	lead="Ihr Büro verändert sich, Ihr Assistent zieht mit. Sie entscheiden, ob Sie ihn selbst pflegen oder die Wartung uns überlassen."
+	lead="Ihr Büro verändert sich, Ihr Agent zieht mit. Sie entscheiden, ob Sie ihn selbst pflegen oder die Wartung uns überlassen."
 	farbe="rot"
 	icon={Zeichen}
 	fragen={[
-		{ f: 'Wie schnell bekomme ich Hilfe?', a: 'Sie bekommen innerhalb von 24 Stunden eine Antwort, per Telefon oder E-Mail. Wie lange die Lösung dauert, hängt von der Ursache ab. Das sagen wir Ihnen, sobald wir sie kennen.' },
-		{ f: 'Muss ich einen Wartungsvertrag abschließen?', a: 'Nein. Die Wartung ist freiwillig. Sie bekommen in jedem Fall alle Zugänge und eine Anleitung und können den Assistenten selbst pflegen. Eine gebuchte Wartung können Sie mit einer Frist von 60 Tagen kündigen.' },
-		{ f: 'Was passiert, wenn der Assistent ausfällt?', a: 'Beim Telefon schalten Sie die Rufumleitung ab, dann klingelt es wieder direkt bei Ihnen. Das geht jederzeit und ohne uns. Danach suchen wir die Ursache.' },
-		{ f: 'Kann ich später weitere Aufgaben ergänzen?', a: 'Ja. Kleine Anpassungen wie neue Öffnungszeiten gehören zur Pflege. Für neue Funktionen oder weitere Assistenten nennen wir Ihnen vorab einen festen Preis.' },
+		{ f: 'Wie schnell bekomme ich Hilfe?', a: 'Sie bekommen innerhalb von 12 Stunden eine Antwort, per Telefon oder E-Mail. Wie lange die Lösung dauert, hängt von der Ursache ab. Das sagen wir Ihnen, sobald wir sie kennen.' },
+		{ f: 'Muss ich einen Wartungsvertrag abschließen?', a: 'Nein. Die Wartung ist freiwillig. Sie bekommen in jedem Fall alle Zugänge und eine Anleitung und können den Agenten selbst pflegen. Eine gebuchte Wartung können Sie mit einer Frist von 60 Tagen kündigen.' },
+		{ f: 'Was passiert, wenn der Agent ausfällt?', a: 'Beim Telefon schalten Sie die Rufumleitung ab, dann klingelt es wieder direkt bei Ihnen. Das geht jederzeit und ohne uns. Danach suchen wir die Ursache.' },
+		{ f: 'Kann ich später weitere Aufgaben ergänzen?', a: 'Ja. Kleine Anpassungen wie neue Öffnungszeiten gehören zur Pflege. Für neue Funktionen oder weitere Agenten nennen wir Ihnen vorab einen festen Preis.' },
 		{ f: 'Brauche ich eigenes IT-Personal?', a: 'Nein. Die Anleitung ist für Menschen ohne technisches Vorwissen geschrieben. Wer sich gar nicht darum kümmern möchte, gibt die Wartung an uns ab.' },
 	]}
 	weiter={[['kosten', 'Was ein KI-Agent kostet'], ['ablauf', 'So läuft ein Projekt ab']]}
@@ -53,12 +53,12 @@ const aenderungen = [
 		<h2 id="hilfe" class="h2" data-auf>Wenn etwas <b>nicht funktioniert</b></h2>
 		<div class="mt-10 grid gap-10 md:mt-14 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
 			<div data-auf>
-				<p class="stunden">24 Stunden</p>
-				<p class="mt-4 max-w-[36ch] text-lg leading-normal md:text-xl md:leading-normal">So lange warten Sie höchstens auf eine Antwort, per Telefon oder E-Mail. Sie kommt von den Menschen, die Ihren Assistenten gebaut haben.</p>
+				<p class="stunden">12 Stunden</p>
+				<p class="mt-4 max-w-[36ch] text-lg leading-normal md:text-xl md:leading-normal">So lange warten Sie höchstens auf eine Antwort, per Telefon oder E-Mail. Sie kommt von den Menschen, die Ihren Agenten gebaut haben.</p>
 			</div>
 			<ul class="grid gap-8 self-end">
 				<li data-auf><h3 class="text-2xl font-bold leading-tight tracking-[-0.02em]">Das Telefon läuft weiter</h3><p class="mt-2 max-w-[44ch] text-lg leading-normal text-muted">Sie schalten die Rufumleitung ab, dann klingelt es wieder direkt bei Ihnen. Das geht jederzeit und ohne uns.</p></li>
-				<li data-auf><h3 class="text-2xl font-bold leading-tight tracking-[-0.02em]">Wir bessern nach</h3><p class="mt-2 max-w-[44ch] text-lg leading-normal text-muted">Arbeitet der Assistent nicht wie vereinbart, bringen wir das in Ordnung. Auch ohne Wartung, denn die gesetzliche Gewährleistung haben Sie immer.</p></li>
+				<li data-auf><h3 class="text-2xl font-bold leading-tight tracking-[-0.02em]">Wir bessern nach</h3><p class="mt-2 max-w-[44ch] text-lg leading-normal text-muted">Arbeitet der Agent nicht wie vereinbart, bringen wir das in Ordnung. Auch ohne Wartung, denn die gesetzliche Gewährleistung haben Sie immer.</p></li>
 			</ul>
 		</div>
 	</section>
@@ -83,7 +83,7 @@ const aenderungen = [
 				</li>
 			))}
 		</ul>
-		<p class="mt-12 max-w-[62ch] text-lg leading-normal md:mt-16 md:text-xl md:leading-normal" data-auf><b>Sie bleiben unabhängig.</b> Die Konten laufen auf Ihren Namen, und Sie haben alle Zugänge. Den fertigen Assistenten dürfen Sie in Ihrem Unternehmen zeitlich unbegrenzt nutzen, auch wenn Sie nicht weiter mit uns arbeiten.</p>
+		<p class="mt-12 max-w-[62ch] text-lg leading-normal md:mt-16 md:text-xl md:leading-normal" data-auf><b>Sie bleiben unabhängig.</b> Die Konten laufen auf Ihren Namen, und Sie haben alle Zugänge. Den fertigen Agenten dürfen Sie in Ihrem Unternehmen zeitlich unbegrenzt nutzen, auch wenn Sie nicht weiter mit uns arbeiten.</p>
 	</section>
 </Unterseite>
 
