@@ -1,7 +1,8 @@
 ---
 import Unterseite from '../components/Unterseite.astro';
 import Zeichen from '@phosphor-icons/core/bold/buildings-bold.svg';
-import Kapitel from '../components/Kapitel.astro';
+import Roboter from '@phosphor-icons/core/bold/robot-bold.svg';
+import Hand from '@phosphor-icons/core/bold/handshake-bold.svg';
 import Telefon from '@phosphor-icons/core/bold/phone-call-bold.svg';
 import Mail from '@phosphor-icons/core/bold/envelope-simple-bold.svg';
 import Ordner from '@phosphor-icons/core/bold/folder-open-bold.svg';
@@ -9,9 +10,8 @@ import Haus from '@phosphor-icons/core/bold/house-line-bold.svg';
 import Lineal from '@phosphor-icons/core/bold/ruler-bold.svg';
 import Ort from '@phosphor-icons/core/bold/map-pin-bold.svg';
 import Pfeil from '@phosphor-icons/core/bold/arrow-right-bold.svg';
-import { firma } from '../daten';
 const bereiche = [
-	['team', 'Team', 'Milo Landgraf ist Ihr Ansprechpartner, Alexander Moseliani baut Ihre KI.', 'gelb-hell'],
+	['team', 'Team', 'Milo Landgraf ist Ihr Ansprechpartner, Alexander Moseliani baut Ihre KI-Agenten.', 'gelb-hell'],
 	['geschichte', 'Geschichte', 'Wie CoSystems entstanden ist und warum wir für die Immobilienbranche bauen.', 'blau-hell'],
 	['philosophie', 'Philosophie', 'Wofür wir KI einsetzen, wofür nicht, und woran wir uns halten.', 'gruen-hell'],
 ];
@@ -19,9 +19,9 @@ const bereiche = [
 
 <Unterseite
 	titel="Über uns: Die Menschen hinter den KI-Agenten"
-	text="CoSystems baut KI-Agenten für Immobilienmakler und Sachverständige. Lernen Sie das Team, die Geschichte und die Philosophie dahinter kennen."
-	h1={['Routine abgeben.', 'Zeit für Kunden haben.']}
-	lead="CoSystems baut KI-Agenten für Immobilienmakler und Sachverständige. Dahinter stehen zwei Gründer, mit denen Sie direkt sprechen."
+	text="CoSystems baut KI-Agenten für Immobilienmakler und Immobiliengutachter. Lernen Sie das Team, die Geschichte und die Philosophie dahinter kennen."
+	h1={['Damit Feierabend', 'Feierabend bleibt.']}
+	lead="CoSystems baut KI-Agenten für Immobilienmakler und Immobiliengutachter. Mit uns kommen Sie pünktlich in den Feierabend."
 	farbe="rot"
 	icon={Zeichen}
 	weiter={[['loesungen', 'Was wir bauen'], ['kontakt', 'So erreichen Sie uns']]}
@@ -44,28 +44,51 @@ const bereiche = [
 			Wir bauen KI-Agenten für <span class="pille bg-blau"><Telefon />Anrufe</span>, <span class="pille bg-gelb"><Mail />Mails</span> und <span class="pille bg-gruen"><Ordner />Verwaltung</span>.
 		</p>
 		<p class="satz" data-auf>
-			Für <a href="/immobilienmakler/" class="pille bg-rot-hell"><Haus />Immobilienmakler</a> und <a href="/sachverstaendige/" class="pille bg-blau-hell"><Lineal />Sachverständige</a> in ganz Deutschland.
+			Für <a href="/immobilienmakler/" class="pille bg-rot-hell"><Haus />Immobilienmakler</a> und <a href="/sachverstaendige/" class="pille bg-blau-hell"><Lineal />Immobiliengutachter</a> in ganz Deutschland.
 		</p>
 		<p class="satz" data-auf>
-			Dahinter stehen <a href="/team/" class="pille bg-surface-alt">Milo Landgraf</a> und <a href="/team/" class="pille bg-surface-alt">Alexander Moseliani</a> aus <span class="pille bg-gelb-hell"><Ort />{firma.ort.split(' ')[0]}</span> in Sachsen-Anhalt.
+			Dahinter stehen <a href="/team/" class="pille bg-surface-alt">Milo Landgraf</a> und <a href="/team/" class="pille bg-surface-alt">Alexander Moseliani</a> aus <span class="pille bg-gelb-hell"><Ort />Leipzig</span>.
 		</p>
 	</section>
-	<Kapitel titel="Was wir machen">
-		<p>In vielen Büros gehen Anrufe ins Leere, weil gerade niemand am Platz ist. Mails bleiben liegen, und Unterlagen müssen mehrmals angefragt werden. Wir bauen KI-Agenten, die sich darum kümmern.</p>
-		<p>Fertige Pakete von der Stange gibt es bei uns nicht. Wir schauen uns zuerst an, wie Ihr Büro arbeitet, und bauen dann den Agenten dazu. Er nutzt die Programme, die Sie schon haben.</p>
-	</Kapitel>
-	<Kapitel titel="Wie wir arbeiten">
-		<p>Den Preis kennen Sie vor dem Start. Bezahlt wird, wenn alles gebaut und getestet ist. Die Konten laufen auf Ihren Namen, damit Sie unabhängig bleiben.</p>
-		<p>Nach dem Start entscheiden Sie: Sie pflegen den Agenten selbst oder überlassen uns die Wartung. In beiden Fällen sprechen Sie mit denselben zwei Leuten wie am ersten Tag.</p>
-	</Kapitel>
+	<section class="grid gap-2 px-2 md:gap-3 md:px-3 lg:grid-cols-3" aria-label="Was wir machen und wie wir arbeiten">
+		<div class="feld bg-blau-hell lg:col-span-2" data-auf>
+			<h2 class="h2">Was wir <b>machen</b></h2>
+			<div>
+				<p class="gross">In vielen Büros verbringen Mitarbeiter zu viel Zeit mit Routineaufgaben und zu wenig mit <em>essentiellen Tasks</em>. Wir bauen KI-Agenten, die diese mühseligen Aufgaben übernehmen und Ihnen Zeit für Ihre Kunden zurückgeben.</p>
+				<p class="klein">Fertige Pakete von der Stange gibt es bei uns nicht. Wir schauen uns zuerst an, wie Ihr Büro arbeitet, und bauen dann den KI-Agenten dazu. Er nutzt die Programme, die Sie schon haben.</p>
+			</div>
+		</div>
+		<div class="motiv bg-blau" aria-hidden="true"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" pathLength="1" /><circle cx="50" cy="50" r="27" pathLength="1" /></svg><Roboter class="zeichen" fill="currentColor" /></div>
+		<div class="motiv bg-gelb max-lg:order-last" aria-hidden="true"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" pathLength="1" /><circle cx="50" cy="50" r="27" pathLength="1" /></svg><Hand class="zeichen" fill="currentColor" /></div>
+		<div class="feld bg-gelb-hell lg:col-span-2" data-auf>
+			<h2 class="h2">Wie wir <b>arbeiten</b></h2>
+			<div>
+				<p class="gross">Preise kommunizieren wir von Anfang an transparent. Mit uns bleiben Sie unabhängig, da alle Systeme in Ihrem Namen aufgesetzt werden.</p>
+				<p class="klein">Nach dem Start entscheiden Sie.<br />Sie pflegen den KI-Agenten selbst oder überlassen uns die Wartung. In beiden Fällen sprechen Sie mit denselben zwei Leuten wie am ersten Tag.</p>
+			</div>
+		</div>
+	</section>
 </Unterseite>
 
 <style>
-	.satz { font-size: clamp(1.75rem, 1rem + 3.2vw, 4rem); font-weight: 500; line-height: 1.42; letter-spacing: -0.03em; }
+	.satz { font-size: clamp(1.35rem, 0.75rem + 2.4vw, 3rem); font-weight: 500; line-height: 1.42; letter-spacing: -0.03em; }
 	.satz + .satz { margin-top: 0.9em; }
 	/* Hervorgehobenes Wort mit Icon, bricht nie um */
 	.pille { display: inline-flex; align-items: center; gap: 0.3em; border-radius: 9em; padding: 0.02em 0.45em 0.06em; font-weight: 700; line-height: 1.2; white-space: nowrap; }
 	.pille :global(svg) { width: 0.72em; height: 0.72em; fill: currentColor; }
 	a.pille { transition: background 0.3s; }
 	a.pille:hover { background: var(--color-line); }
+	.feld { display: flex; min-height: 26rem; flex-direction: column; justify-content: space-between; gap: 3rem; border-radius: var(--radius-2xl); padding: 1.5rem; }
+	.gross { max-width: 38ch; font-size: clamp(1.3rem, 1.05rem + 1vw, 1.9rem); font-weight: 500; line-height: 1.3; letter-spacing: -0.015em; }
+	.klein { margin-top: 1.5rem; max-width: 58ch; font-size: 1.125rem; line-height: 1.55; }
+	.motiv { position: relative; display: grid; min-height: 16rem; place-items: center; overflow: hidden; border-radius: var(--radius-2xl); }
+	.motiv > svg:first-child { position: absolute; width: max(118%, 26rem); fill: none; stroke: var(--color-ink); stroke-width: 4.6; opacity: 0.12; transform: rotate(-90deg); }
+	.motiv > :global(.zeichen) { width: 6.5rem; height: 6.5rem; }
+	@media (min-width: 768px) { .feld { padding: 2.5rem; } }
+	@media (min-width: 1024px) { .feld { min-height: 34rem; padding: 3.5rem; } }
+	/* Ringe zeichnen sich beim Scrollen. Ohne Browser-Unterstützung sind sie einfach fertig. */
+	@supports (animation-timeline: view()) {
+		:global(.motion) .motiv circle { stroke-dasharray: 1.02 1.1; animation: ring linear both; animation-timeline: view(); animation-range: entry 10% cover 50%; }
+		@keyframes ring { from { stroke-dashoffset: 1.05; } to { stroke-dashoffset: 0; } }
+	}
 </style>

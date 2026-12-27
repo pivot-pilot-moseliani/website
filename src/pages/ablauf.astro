@@ -3,7 +3,7 @@ import Unterseite from '../components/Unterseite.astro';
 import Zeichen from '@phosphor-icons/core/bold/path-bold.svg';
 import Schritte from '../components/Schritte.astro';
 import Punkte from '../components/Punkte.astro';
-const wir = ['Konzept und Gesprächsführung', 'Bau des Agenten', 'Anbindung an Ihre Programme', 'Tests mit schwierigen Fällen', 'Anleitung und Übergabe'];
+const wir = ['Konzept und Gesprächsführung', 'Bau des KI-Agenten', 'Anbindung an Ihre Programme', 'Tests mit schwierigen Fällen', 'Anleitung und Übergabe'];
 const sie = ['Beispiele für typische Anrufe oder Mails und wie Sie darauf reagieren', 'Wer im Büro wofür zuständig ist und wann erreichbar', 'Zugänge zu den Programmen, die angebunden werden', 'Eine Person, die testet und am Ende freigibt'];
 /** Beispielsätze für die Testphase, darunter der Fall dahinter */
 const faelle = [
@@ -14,8 +14,8 @@ const faelle = [
 	['Rufen Sie mich heute Abend um neun zurück.', 'Rückruf außerhalb der Bürozeiten'],
 	['Wir hätten da ein tolles Angebot für Sie.', 'Werbung und Spam'],
 	['Ist die Dreizimmerwohnung noch zu haben?', 'Maklerbüro: Sie ist längst verkauft'],
-	['Was ist mein Haus denn ungefähr wert?', 'Sachverständige: Wertauskunft am Telefon'],
-	['Ich habe eine Frage zum laufenden Verfahren.', 'Sachverständige: Gerichtsauftrag'],
+	['Was ist mein Haus denn ungefähr wert?', 'Immobiliengutachter: Wertauskunft am Telefon'],
+	['Ich habe eine Frage zum laufenden Verfahren.', 'Immobiliengutachter: Gerichtsauftrag'],
 ];
 ---
 
@@ -29,7 +29,7 @@ const faelle = [
 	fragen={[
 		{ f: 'Wie viel Zeit muss ich selbst einplanen?', a: 'Vor allem für die gemeinsamen Gespräche, die Bereitstellung der Zugänge und das Testen. Den Bau und die Anbindung übernehmen wir.' },
 		{ f: 'Wie lange dauert es bis zum Livegang?', a: 'Das hängt vom Umfang und von den Schnittstellen Ihrer Software ab. Den Zeitplan legen wir nach der Bedarfsanalyse gemeinsam fest, mit Terminen für Fertigstellung, Testphase und Livegang.' },
-		{ f: 'Was passiert, wenn in der Testphase etwas nicht passt?', a: 'Dann bessern wir nach und testen erneut. Der Agent geht erst live, wenn Sie ihn freigeben.' },
+		{ f: 'Was passiert, wenn in der Testphase etwas nicht passt?', a: 'Dann bessern wir nach und testen erneut. Der KI-Agent geht erst live, wenn Sie ihn freigeben.' },
 	]}
 	weiter={[['kosten', 'Was ein KI-Agent kostet'], ['team', 'Mit wem Sie arbeiten']]}
 >
@@ -46,8 +46,8 @@ const faelle = [
 	</section>
 
 	<section class="wrap pt-24 md:pt-36" aria-labelledby="testen">
-		<h2 id="testen" class="h2" data-auf>Womit wir den Agenten <b>vorher testen</b></h2>
-		<p class="mt-5 max-w-[56ch] text-lg leading-normal text-muted md:text-xl md:leading-normal" data-auf>Den einfachen Fall beherrscht jeder Agent. Deshalb spielen wir vor dem Start die schwierigen durch. Was er dann sagen soll, legen Sie fest.</p>
+		<h2 id="testen" class="h2" data-auf>Womit wir den KI-Agenten <b>vorher testen</b></h2>
+		<p class="mt-5 max-w-[56ch] text-lg leading-normal text-muted md:text-xl md:leading-normal" data-auf>Den einfachen Fall beherrscht jeder KI-Agent. Deshalb spielen wir vor dem Start die schwierigen durch. Was er dann sagen soll, legen Sie fest.</p>
 		<ul class="mt-10 grid gap-x-3 gap-y-8 md:mt-14 md:grid-cols-2 md:gap-y-10 lg:grid-cols-3">
 			{faelle.map(([satz, fall]) => (
 				<li class="flex flex-col" data-auf>
@@ -61,7 +61,7 @@ const faelle = [
 	<section class="wrap pt-24 md:pt-36" aria-labelledby="danach">
 		<h2 id="danach" class="h2" data-auf>Und <b>nach dem Start?</b></h2>
 		<div class="mt-5 grid max-w-[62ch] gap-5 text-lg leading-normal md:text-xl md:leading-normal" data-auf>
-			<p>Sie bekommen alle Zugänge und eine Anleitung. In einem gemeinsamen Termin sehen wir uns an, wie sich der Agent im Alltag schlägt.</p>
+			<p>Sie bekommen alle Zugänge und eine Anleitung. In einem gemeinsamen Termin sehen wir uns an, wie sich der KI-Agent im Alltag schlägt.</p>
 			<p>Die Pflege können Sie selbst übernehmen oder an uns abgeben. <a class="link whitespace-nowrap" href="/betreuung/">Mehr zur Betreuung</a></p>
 		</div>
 	</section>

@@ -3,7 +3,7 @@ import Pfeil from '@phosphor-icons/core/bold/arrow-right-bold.svg';
 import Unterseite from './Unterseite.astro';
 import Punkte from './Punkte.astro';
 import { fragen, nischen, type Frage } from '../daten';
-/** Übersichtsseite einer Zielgruppe: Situationen aus dem Alltag führen zum passenden Agenten. */
+/** Übersichtsseite einer Zielgruppe: Situationen aus dem Alltag führen zum passenden KI-Agenten. */
 type Icon = typeof import('@phosphor-icons/core/bold/question-bold.svg').default;
 interface Props {
 	nr: 0 | 1;
@@ -12,7 +12,7 @@ interface Props {
 	farbe: 'blau' | 'rot';
 	icon: Icon;
 	alltag: string;
-	/** Situation und was der Agent dann tut, in der Reihenfolge der Lösungen */
+	/** Situation und was der KI-Agent dann tut, in der Reihenfolge der Lösungen */
 	situationen: readonly (readonly [situation: string, loesung: string])[];
 	ki: readonly string[];
 	mensch: readonly string[];
@@ -22,8 +22,7 @@ interface Props {
 const { nr, text, lead, farbe, icon, alltag, situationen, ki, mensch, regeln, fragen: eigene } = Astro.props;
 const nische = nischen[nr];
 const andere = nischen[1 - nr];
-// „Gutachter“ ist das Alltagswort, „Sachverständige“ die Berufsbezeichnung. Gesucht wird nach beidem.
-const beruf = nr ? 'Sachverständige und Gutachter' : nische.name;
+const beruf = nische.name;
 const kosten = fragen.find((x) => /kostet/.test(x.f))!;
 ---
 

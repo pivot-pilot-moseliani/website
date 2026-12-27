@@ -3,16 +3,16 @@ import Unterseite from '../components/Unterseite.astro';
 import Zeichen from '@phosphor-icons/core/bold/currency-eur-bold.svg';
 import Haken from '@phosphor-icons/core/bold/check-bold.svg';
 import Kreuz from '@phosphor-icons/core/bold/x-bold.svg';
-const inklusive = ['Konzept für Ihre Abläufe', 'Bau des Agenten', 'Anbindung an Ihre Software', 'Testphase', 'Alle Zugänge und eine Anleitung'];
+const inklusive = ['Konzept für Ihre Abläufe', 'Bau des KI-Agenten', 'Anbindung an Ihre Software', 'Testphase', 'Alle Zugänge und eine Anleitung'];
 const zeitpunkte = [
-	['Erstgespräch', 'Wir klären, was der Agent können soll.'],
+	['Erstgespräch', 'Wir klären, was der KI-Agent können soll.'],
 	['Fester Preis', 'Sie kennen den Betrag, bevor es losgeht.'],
 	['Bau und Test', 'Wir bauen, Sie testen mit. Ohne Anzahlung.'],
-	['Bezahlen', 'Erst jetzt, wenn der fertige Agent vor Ihnen steht.'],
+	['Bezahlen', 'Erst jetzt, wenn der fertige KI-Agent vor Ihnen steht.'],
 ];
 /** Was den Preis bestimmt, weniger Aufwand, mehr Aufwand */
 const faktoren = [
-	['Aufgaben', 'Ein Agent mit wenigen Anliegen', 'Mehrere Agenten oder viele verschiedene Anliegen'],
+	['Aufgaben', 'Ein KI-Agent mit wenigen Anliegen', 'Mehrere KI-Agenten oder viele verschiedene Anliegen'],
 	['Programme', 'Ein Programm mit guter Schnittstelle', 'Mehrere Programme oder schwierige Schnittstellen'],
 	['Ihr Büro', 'Ein Standort, klare Zuständigkeiten', 'Mehrere Standorte, viele Sonderfälle'],
 ];
@@ -21,7 +21,7 @@ const lohnt = [
 		'Sie verpassen regelmäßig Anrufe, weil Sie unterwegs sind.',
 		'Rückrufe und Standardmails kosten Sie jede Woche Stunden.',
 		'Im Maklerbüro: Interessenten oder Eigentümer springen ab, weil niemand rechtzeitig antwortet.',
-		'Im Sachverständigenbüro: Für das Gutachten fehlt Zeit, weil Sie Unterlagen hinterherlaufen.',
+		'Im Gutachterbüro: Für das Gutachten fehlt Zeit, weil Sie Unterlagen hinterherlaufen.',
 	]],
 	['Lohnt sich eher nicht', 'bg-surface-alt', Kreuz, [
 		'Sie bekommen wenige Anfragen und beantworten alle am selben Tag.',
@@ -33,13 +33,13 @@ const lohnt = [
 
 <Unterseite
 	titel="Was kostet ein KI-Agent? Preis und laufende Kosten"
-	text="Was ein KI-Agent für Makler und Sachverständige kostet: ein fester Preis für den Aufbau, fällig nach Fertigstellung, dazu Dienste und freiwillige Wartung."
+	text="Was ein KI-Agent für Makler und Immobiliengutachter kostet: ein fester Preis für den Aufbau, fällig nach Fertigstellung, dazu Dienste und freiwillige Wartung."
 	h1={['Was kostet ein', 'KI-Agent?']}
 	lead="Sie zahlen einmalig für den Aufbau. Der Preis steht vor dem Start fest und wird erst fällig, wenn der fertige KI-Agent vor Ihnen steht."
 	farbe="gruen"
 	icon={Zeichen}
 	fragen={[
-		{ f: 'Wann muss ich bezahlen?', a: 'Erst wenn der Agent fertig gebaut ist und Sie ihn vor sich haben. Eine Anzahlung verlangen wir nicht.' },
+		{ f: 'Wann muss ich bezahlen?', a: 'Erst wenn der KI-Agent fertig gebaut ist und Sie ihn vor sich haben. Eine Anzahlung verlangen wir nicht.' },
 		{ f: 'Gibt es ein Abo?', a: 'Für unsere Arbeit nicht. Wartung können Sie monatlich dazubuchen, sie ist aber freiwillig. Die genutzten Dienste rechnen eigene laufende Gebühren ab.' },
 		{ f: 'Kostet die Anbindung an meine Software extra?', a: 'Nein. Die Anbindung an Ihre bestehende Software gehört zum Aufbau, sofern diese eine passende Schnittstelle bietet.' },
 	]}
@@ -63,7 +63,7 @@ const lohnt = [
 			</article>
 			<article class="posten bg-surface-alt" data-auf>
 				<div><h3 class="mittel">Wartung</h3><p class="art">Monatlich, nur wenn Sie möchten</p></div>
-				<p>Wir überwachen und pflegen den Agenten. Oder Sie machen das selbst, dann zahlen Sie dafür nichts. <a class="link whitespace-nowrap" href="/betreuung/">Mehr zur Betreuung</a></p>
+				<p>Wir überwachen und pflegen den KI-Agenten. Oder Sie machen das selbst, dann zahlen Sie dafür nichts. <a class="link whitespace-nowrap" href="/betreuung/">Mehr zur Betreuung</a></p>
 			</article>
 		</div>
 	</section>

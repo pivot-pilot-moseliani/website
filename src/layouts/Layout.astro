@@ -31,7 +31,7 @@ const graph = {
 			description: firma.kurz,
 			address: { '@type': 'PostalAddress', streetAddress: firma.strasse, postalCode: firma.plz, addressLocality: firma.ort, addressCountry: 'DE' },
 			areaServed: 'DE',
-			knowsAbout: ['KI-Agenten', 'KI-Telefonagent', 'E-Mail-Automatisierung', 'Immobilienmakler', 'Sachverständige', 'Prozessautomatisierung'],
+			knowsAbout: ['KI-Agenten', 'KI-Telefonagent', 'E-Mail-Automatisierung', 'Immobilienmakler', 'Immobiliengutachter', 'Prozessautomatisierung'],
 			founder: [
 				{ '@type': 'Person', name: 'Milo Landgraf', jobTitle: 'Founder' },
 				{ '@type': 'Person', name: 'Alexander Moseliani', jobTitle: 'Co-Founder' },
@@ -77,6 +77,11 @@ const graph = {
 		<Nav />
 		<main id="inhalt" class="overflow-x-clip"><slot /></main>
 		<Fuss />
+		<script is:inline>
+			// „KI-Agent“ nie nach dem Bindestrich umbrechen. Erst im Browser, damit der Text im HTML sauber bleibt.
+			for (let n, w = document.createTreeWalker(document.body, 4); (n = w.nextNode()); )
+				if (n.data.includes('KI-') && n.parentNode.nodeName !== 'SCRIPT') n.data = n.data.replace(/KI-(?=[A-ZÄÖÜ])/g, 'KI-\u2060');
+		</script>
 		<script>
 			import '../scripts/motion.ts';
 		</script>

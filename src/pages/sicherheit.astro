@@ -11,14 +11,14 @@ import Auge from '@phosphor-icons/core/bold/eye-bold.svg';
 import Nein from '@phosphor-icons/core/bold/prohibit-bold.svg';
 const vertrag = ['Welche Daten verarbeitet werden', 'Zu welchem Zweck', 'Mit welchen Schutzmaßnahmen', 'Wer bei Ihnen Weisungen geben darf'];
 const gespraech = [
-	[Roboter, 'Er stellt sich vor', 'Der Agent sagt, dass er eine KI ist und das Gespräch transkribiert wird.'],
+	[Roboter, 'Er stellt sich vor', 'Der KI-Agent sagt, dass er eine KI ist und das Gespräch transkribiert wird.'],
 	[Wechsel, 'Man kann ablehnen', 'Wer keine KI möchte, wird weitergeleitet oder bekommt einen Rückruf.'],
 	[Filter, 'Er fragt nur das Nötige', 'Abgefragt wird nur, was für das Anliegen gebraucht wird.'],
 	[Ablage, 'Das Ergebnis kommt zu Ihnen', 'Es landet in Ihrem System, bei den zuständigen Personen.'],
 ] as const;
 const berufe = [
 	['Immobilienmakler', 'Interessenten nennen Budget, Einkommen und Familienstand oft ungefragt.', ['Er fragt nur ab, was Sie vorher festgelegt haben.', 'Er gibt nichts über andere Interessenten oder Eigentümer preis.']],
-	['Sachverständige', 'Grundbuchauszüge, Mietverträge und Gerichtsakten sind vertraulich.', ['Sie bestimmen, welche Ordner und Postfächer er sehen darf.', 'Zu laufenden Verfahren gibt er keine Auskunft.']],
+	['Immobiliengutachter', 'Grundbuchauszüge, Mietverträge und Gerichtsakten sind vertraulich.', ['Sie bestimmen, welche Ordner und Postfächer er sehen darf.', 'Zu laufenden Verfahren gibt er keine Auskunft.']],
 ] as const;
 const kontrolle = [
 	[Schluessel, 'Ihre Konten', 'Die Konten bei den genutzten Diensten laufen auf Ihren Namen.'],
@@ -29,14 +29,14 @@ const kontrolle = [
 
 <Unterseite
 	titel="KI und Datenschutz: So schützen wir Daten"
-	text="Datenschutz bei KI-Agenten für Makler und Sachverständige: Vertrag zur Auftragsverarbeitung, Transkripte in der EU und klarer KI-Hinweis im Gespräch."
+	text="Datenschutz bei KI-Agenten für Makler und Immobiliengutachter: Vertrag zur Auftragsverarbeitung, Transkripte in der EU und klarer KI-Hinweis im Gespräch."
 	h1={['KI und Datenschutz', 'in Ihrem Büro']}
 	lead="Menschen vertrauen Ihnen Name, Nummer und oft auch Einblick in ihre Finanzen an. Deshalb klären wir den Umgang mit Daten vor dem ersten Anruf."
 	farbe="gruen"
 	icon={Zeichen}
 	fragen={[
-		{ f: 'Wo werden die Gespräche gespeichert?', a: 'Die Transkripte werden in Datenbanken in der EU gespeichert. Welche Dienste an Ihrem Agenten beteiligt sind, steht in der Anlage zum Vertrag über die Auftragsverarbeitung.' },
-		{ f: 'Müssen Anrufer wissen, dass eine KI spricht?', a: 'Unsere Agenten sagen es zu Beginn jedes Anrufs, ebenso, dass das Gespräch transkribiert wird. Das ist fester Bestandteil und lässt sich nicht abwählen.' },
+		{ f: 'Wo werden die Gespräche gespeichert?', a: 'Die Transkripte werden in Datenbanken in der EU gespeichert. Welche Dienste an Ihrem KI-Agenten beteiligt sind, steht in der Anlage zum Vertrag über die Auftragsverarbeitung.' },
+		{ f: 'Müssen Anrufer wissen, dass eine KI spricht?', a: 'Unsere KI-Agenten sagen es zu Beginn jedes Anrufs, ebenso, dass das Gespräch transkribiert wird. Das ist fester Bestandteil und lässt sich nicht abwählen.' },
 		{ f: 'Wer ist für die Daten verantwortlich?', a: 'Verantwortlicher bleibt Ihr Unternehmen. CoSystems verarbeitet Daten in Ihrem Auftrag und nach Ihrer Weisung. Das regelt der Vertrag zur Auftragsverarbeitung.' },
 	]}
 	weiter={[['integrationen', 'Mit welcher Software das läuft'], ['fragen', 'Alle Fragen und Antworten']]}
@@ -81,6 +81,6 @@ const kontrolle = [
 		<ul class="grid gap-9 md:grid-cols-3 md:gap-10">
 			{kontrolle.map(([Icon, titel, text]) => <li data-auf><Icon width="40" height="40" fill="currentColor" aria-hidden="true" /><h3 class="mt-5 text-2xl font-bold leading-tight tracking-[-0.02em]">{titel}</h3><p class="mt-2 max-w-[30ch] text-lg leading-normal text-muted">{text}</p></li>)}
 		</ul>
-		<p class="mt-12 max-w-[62ch] text-lg leading-normal text-muted md:mt-16" data-auf>Ihre Datenschutzhinweise sollten den Agenten erwähnen. Den Text dafür stimmen Sie am besten mit Ihrer Datenschutzberatung ab. Eine Rechtsberatung können und dürfen wir nicht ersetzen.</p>
+		<p class="mt-12 max-w-[62ch] text-lg leading-normal text-muted md:mt-16" data-auf>Ihre Datenschutzhinweise sollten den KI-Agenten erwähnen. Den Text dafür stimmen Sie am besten mit Ihrer Datenschutzberatung ab. Eine Rechtsberatung können und dürfen wir nicht ersetzen.</p>
 	</section>
 </Unterseite>
