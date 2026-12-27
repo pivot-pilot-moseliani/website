@@ -28,6 +28,7 @@ const video = Object.values(videos)[0];
 >
 	<section class="overflow-x-clip pt-28 text-center md:pt-36">
 		<div class="wrap">
+			<p class="held-0 mx-auto mb-4 max-w-[30ch] text-lg font-semibold leading-snug text-muted md:mb-5 md:max-w-none md:text-xl">KI-Agenten für Immobilienmakler und Sachverständige</p>
 			<h1 class="h1 held">
 				<span class="block">Mehr geschafft.</span>
 				<b class="block">Und trotzdem pünktlich Schluss.</b>
@@ -64,7 +65,7 @@ const video = Object.values(videos)[0];
 
 	<section id="loesungen" class="abschnitt">
 		<div class="wrap">
-			<h2 class="h2" data-auf>Was Ihr Agent <b class="block">für Sie übernehmen kann</b></h2>
+			<h2 class="h2" data-auf>Was Ihr KI-Agent <b class="block">für Sie übernehmen kann</b></h2>
 		</div>
 		<div class="mt-12 md:mt-16"><Stapel beide /></div>
 		<div class="wrap"><p class="mt-12 md:mt-16" data-auf><a class="link text-lg" href="/loesungen/">Alle Lösungen im Vergleich</a></p></div>
@@ -140,6 +141,7 @@ const video = Object.values(videos)[0];
 		.seite > div:first-child { padding: 1.75rem 0 1.75rem 1.75rem; }
 	}
 
+	:global(.motion) .held-0 { animation: ein 1s var(--ease-sanft) both; }
 	:global(.motion) .held > * { animation: ein 1s var(--ease-sanft) both; }
 	:global(.motion) .held > b { animation-delay: 0.12s; }
 	:global(.motion) .held-2 { animation: ein 1s var(--ease-sanft) 0.26s both; }

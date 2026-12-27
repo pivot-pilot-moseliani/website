@@ -26,7 +26,7 @@ const farben = { blau: 'var(--color-blau-hell)', gelb: 'var(--color-gelb-hell)',
 					<article class="grid origin-top overflow-hidden rounded-2xl lg:min-h-[74svh] lg:grid-cols-2" style={`background:${farben[l.farbe]}`}>
 						<div class="flex flex-col items-start p-6 pb-7 md:p-12 lg:justify-between">
 							<div>
-								<p class="mb-3 text-lg font-semibold text-muted">{l.demo === 'eigen' ? 'Ihr persönlicher Agent' : l.kurz}</p>
+								<p class="mb-3 text-lg font-semibold text-muted">{l.demo === 'eigen' ? 'Ihr persönlicher KI-Agent' : `KI-${l.kurz}`}</p>
 								<h3 class="titel font-bold">{l.titel}</h3>
 								<p class="mt-4 max-w-[40ch] whitespace-pre-line text-pretty text-lg leading-normal">{beide ? teaserBeide[l.demo] : l.teaser}</p>
 							</div>
