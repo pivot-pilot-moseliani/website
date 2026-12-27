@@ -3,7 +3,6 @@ import Unterseite from '../components/Unterseite.astro';
 import Zeichen from '@phosphor-icons/core/bold/chat-circle-text-bold.svg';
 import Mail from '@phosphor-icons/core/bold/envelope-simple-bold.svg';
 import Telefon from '@phosphor-icons/core/bold/phone-bold.svg';
-import Ort from '@phosphor-icons/core/bold/map-pin-bold.svg';
 import Anruf from '@phosphor-icons/core/bold/phone-call-bold.svg';
 import { firma } from '../daten';
 ---
@@ -12,7 +11,8 @@ import { firma } from '../daten';
 	titel="Kontakt"
 	text="So erreichen Sie CoSystems: per E-Mail, per Telefon oder im Erstgespräch. Sie sprechen direkt mit den Gründern Milo Landgraf und Alexander Moseliani."
 	h1={['Schreiben, anrufen', 'oder Termin buchen.']}
-	lead="Ihre Nachricht landet direkt bei uns Gründern. Am schnellsten klären wir alles im Erstgespräch, 30 Minuten am Bildschirm."
+	lead={'Ihre Nachricht landet direkt bei den Gründern.\nAm schnellsten klären wir alles in einem kurzen Erstgespräch: 30\u00a0Minuten, inklusive kostenlosem KI-Audit.'}
+	weisserKreis
 	farbe="gelb"
 	icon={Zeichen}
 	weiter={[['fragen', 'Antworten auf häufige Fragen'], ['team', 'Mit wem Sie sprechen']]}
@@ -27,13 +27,9 @@ import { firma } from '../daten';
 				<Telefon width="40" height="40" fill="currentColor" aria-hidden="true" />
 				<div><h2 class="text-lg">Telefon</h2><p class="gross">{firma.telefon ? <a href={`tel:${firma.telefon.replace(/[^+\d]/g, '')}`}>{firma.telefon}</a> : 'Nummer folgt'}</p></div>
 			</div>
-			<div class="karte bg-gruen-hell" data-auf>
-				<Ort width="40" height="40" fill="currentColor" aria-hidden="true" />
-				<div><h2 class="text-lg">Anschrift</h2><address class="gross not-italic">{firma.strasse}<br />{firma.plz} {firma.ort}</address></div>
-			</div>
-			<a href="/#testanruf" class="karte bg-blau-hell lg:col-span-2" data-auf>
+			<a href="/#testanruf" class="karte bg-gruen-hell lg:col-span-3" data-auf>
 				<Anruf width="40" height="40" fill="currentColor" aria-hidden="true" />
-				<div><h2 class="text-lg">Testanruf</h2><p class="gross">Lassen Sie sich von unserem KI-Agenten anrufen</p></div>
+				<div><h2 class="text-lg">Testanruf</h2><p class="gross">Lassen Sie sich von unserem <span class="whitespace-nowrap">KI-Agenten</span> anrufen</p></div>
 			</a>
 		</div>
 	</section>
