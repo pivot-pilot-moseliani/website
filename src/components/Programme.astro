@@ -1,37 +1,24 @@
 ---
-import Kontakte from '@phosphor-icons/core/bold/address-book-bold.svg';
-import Portal from '@phosphor-icons/core/bold/globe-bold.svg';
-import Rundgang from '@phosphor-icons/core/bold/cube-bold.svg';
 import Rechner from '@phosphor-icons/core/bold/calculator-bold.svg';
-import Karte from '@phosphor-icons/core/bold/map-trifold-bold.svg';
-import Datei from '@phosphor-icons/core/bold/file-text-bold.svg';
-import Mail from '@phosphor-icons/core/bold/envelope-simple-bold.svg';
-import Kalender from '@phosphor-icons/core/bold/calendar-blank-bold.svg';
-import Chat from '@phosphor-icons/core/bold/chats-bold.svg';
-import Ordner from '@phosphor-icons/core/bold/folder-open-bold.svg';
-import Telefon from '@phosphor-icons/core/bold/phone-call-bold.svg';
-import Beleg from '@phosphor-icons/core/bold/receipt-bold.svg';
-import Ablauf from '@phosphor-icons/core/bold/flow-arrow-bold.svg';
-/** Laufbänder mit Programmen aus dem Büroalltag. Nur Namen, keine Logos: Die Marken gehören den Herstellern.
- *  Neue Programme einfach eintragen, die Farbe ergibt sich aus der Reihenfolge. */
+/** Laufbänder mit Programmen aus dem Büroalltag: Name, Art, Logo in `public/logos/`, Farbe aus dem Logo (die Fläche nimmt sie hell auf).
+ *  Logos sind Marken der Hersteller: unverändert lassen. Ohne Logo steht der Taschenrechner. */
 const baender = [
 	['Für Immobilienmakler', [
-		['onOffice', 'Makler-CRM', Kontakte], ['FLOWFACT', 'Makler-CRM', Kontakte], ['Propstack', 'Makler-CRM', Kontakte], ['FIO Webmakler', 'Makler-CRM', Kontakte],
-		['ImmoScout24', 'Immobilienportal', Portal], ['immowelt', 'Immobilienportal', Portal], ['Kleinanzeigen', 'Immobilienportal', Portal],
-		['Matterport', '3D-Rundgang', Rundgang], ['Ogulo', '3D-Rundgang', Rundgang],
+		['onOffice', 'Makler-CRM', 'onoffice.png', '#6aaee0'], ['FLOWFACT', 'Makler-CRM', 'flowfact.png', '#1e1e1e'], ['Propstack', 'Makler-CRM', 'propstack.png', '#1e1e1e'], ['FIO Webmakler', 'Makler-CRM', 'fio.png', '#14148c'],
+		['ImmoScout24', 'Immobilienportal', 'immoscout24.png', '#00e6bd'], ['immowelt', 'Immobilienportal', 'immowelt.png', '#ffcc00'], ['Kleinanzeigen', 'Immobilienportal', 'kleinanzeigen.png', '#a5dc2e'],
+		['Matterport', '3D-Rundgang', 'matterport.svg', '#ff3158'], ['Ogulo', '3D-Rundgang', 'ogulo.png', '#1b4b66'],
 	]],
 	['Für Immobiliengutachter', [
-		['Sprengnetter ProSa', 'Bewertungssoftware', Rechner], ['LORA von on-geo', 'Bewertungssoftware', Rechner], ['WinWERT', 'Bewertungssoftware', Rechner],
-		['BORIS-D', 'Bodenrichtwerte', Karte], ['Microsoft Word', 'Gutachtenvorlage', Datei], ['Microsoft Excel', 'Berechnungen', Datei], ['Adobe Acrobat', 'PDF-Unterlagen', Datei],
+		['Sprengnetter ProSa', 'Bewertungssoftware', 'sprengnetter.png', '#1f4e8c'], ['LORA von on-geo', 'Bewertungssoftware', 'ongeo.png', '#6b1a8c'], ['WinWERT', 'Bewertungssoftware', '', '#1e1e1e'],
+		['BORIS-D', 'Bodenrichtwerte', 'boris.png', '#00b4d8'], ['Microsoft Word', 'Gutachtenvorlage', 'word.svg', '#1b5ebe'], ['Microsoft Excel', 'Berechnungen', 'excel.svg', '#107c41'], ['Adobe Acrobat', 'PDF-Unterlagen', 'acrobat.svg', '#fa0f00'],
 	]],
-	['Für beide Berufe', [
-		['Outlook', 'Postfach', Mail], ['Gmail', 'Postfach', Mail], ['Google Kalender', 'Termine', Kalender], ['Calendly', 'Termine', Kalender],
-		['Microsoft Teams', 'Teamchat', Chat], ['Slack', 'Teamchat', Chat], ['OneDrive', 'Dateiablage', Ordner], ['SharePoint', 'Dateiablage', Ordner], ['Google Drive', 'Dateiablage', Ordner], ['Dropbox', 'Dateiablage', Ordner],
-		['sipgate', 'Telefonanlage', Telefon], ['3CX', 'Telefonanlage', Telefon], ['Placetel', 'Telefonanlage', Telefon],
-		['HubSpot', 'CRM', Kontakte], ['Pipedrive', 'CRM', Kontakte], ['DATEV', 'Buchhaltung', Beleg], ['Lexware Office', 'Buchhaltung', Beleg], ['sevdesk', 'Buchhaltung', Beleg], ['n8n', 'Automatisierung', Ablauf],
+	['Für beide', [
+		['Outlook', 'Postfach', 'outlook.svg', '#0f6cbd'], ['Gmail', 'Postfach', 'gmail.svg', '#ea4335'], ['Google Kalender', 'Termine', 'kalender.svg', '#4285f4'], ['Calendly', 'Termine', 'calendly.svg', '#006bff'],
+		['Microsoft Teams', 'Teamchat', 'teams.svg', '#5059c9'], ['Slack', 'Teamchat', 'slack.svg', '#ecb22e'], ['OneDrive', 'Dateiablage', 'onedrive.svg', '#0a84d6'], ['SharePoint', 'Dateiablage', 'sharepoint.svg', '#038387'], ['Google Drive', 'Dateiablage', 'drive.svg', '#ffba00'], ['Dropbox', 'Dateiablage', 'dropbox.svg', '#0061ff'],
+		['sipgate', 'Telefonanlage', 'sipgate.png', '#1e1e1e'], ['3CX', 'Telefonanlage', '3cx.png', '#2596d8'], ['Placetel', 'Telefonanlage', 'placetel.png', '#6ab42d'],
+		['HubSpot', 'CRM', 'hubspot.png', '#ff4800'], ['Pipedrive', 'CRM', 'pipedrive.png', '#017737'], ['DATEV', 'Buchhaltung', 'datev.svg', '#92d335'], ['Lexware Office', 'Buchhaltung', 'lexware.svg', '#ff4554'], ['sevdesk', 'Buchhaltung', 'sevdesk.png', '#ff5236'], ['n8n', 'Automatisierung', 'n8n.svg', '#ea4b71'],
 	]],
 ] as const;
-const farben = ['blau', 'gelb-hell', 'gruen', 'rot-hell', 'gelb', 'blau-hell', 'rot', 'gruen-hell'];
 ---
 
 <div class="grid grid-cols-1 gap-9 md:gap-12">
@@ -42,11 +29,11 @@ const farben = ['blau', 'gelb-hell', 'gruen', 'rot-hell', 'gelb', 'blau-hell', '
 				{/* Kopien nur für den endlosen Lauf, auch auf sehr breiten Schirmen */}
 				{[0, 1, 2, 3].map((kopie) => (
 					<ul aria-hidden={kopie ? 'true' : undefined}>
-						{liste.map(([name, art, Icon], i) => (
-							<li style={`background:var(--color-${farben[(i + b * 3) % farben.length]})`}>
-								<Icon width="28" height="28" fill="currentColor" aria-hidden="true" class="shrink-0" />
-								<span><b>{name}</b><span class="art">{art}</span></span>
-							</li>
+						{liste.map(([name, art, logo, farbe]) => (
+								<li style={`--marke:${farbe}`}>
+									<span class="logo">{logo ? <img src={`/logos/${logo}`} alt="" width="32" height="32" loading="lazy" decoding="async" /> : <Rechner width="26" height="26" fill="currentColor" aria-hidden="true" />}</span>
+									<span><b>{name}</b><span class="art">{art}</span></span>
+								</li>
 						))}
 					</ul>
 				))}
@@ -60,10 +47,12 @@ const farben = ['blau', 'gelb-hell', 'gruen', 'rot-hell', 'gelb', 'blau-hell', '
 	ul { display: flex; flex: none; gap: 0.75rem; padding-right: 0.75rem; animation: lauf var(--dauer) linear infinite; }
 	.zurueck ul { animation-direction: reverse; }
 	.band:hover ul { animation-play-state: paused; }
-	li { display: flex; align-items: center; gap: 1rem; border-radius: 9rem; padding: 0.9rem 2rem 0.9rem 1.5rem; white-space: nowrap; }
+	li { display: flex; align-items: center; gap: 0.9rem; border-radius: 9rem; padding: 0.7rem 2rem 0.7rem 0.7rem; background: color-mix(in srgb, var(--marke) 20%, var(--color-paper)); white-space: nowrap; }
+	.logo { display: grid; width: 3.25rem; height: 3.25rem; flex: none; place-items: center; border-radius: 50%; background: var(--color-paper); }
+	.logo img { width: 1.9rem; height: 1.9rem; border-radius: 0.25rem; object-fit: contain; }
 	b { display: block; font-size: 1.25rem; font-weight: 700; line-height: 1.2; letter-spacing: -0.02em; }
 	.art { display: block; font-size: 1rem; line-height: 1.3; }
-	@media (min-width: 768px) { li { padding: 1.25rem 2.5rem 1.25rem 1.9rem; } b { font-size: 1.5rem; } }
+	@media (min-width: 768px) { li { gap: 1.1rem; padding: 0.9rem 2.5rem 0.9rem 0.9rem; } .logo { width: 4rem; height: 4rem; } .logo img { width: 2.25rem; height: 2.25rem; } b { font-size: 1.5rem; } }
 	@keyframes lauf { to { transform: translateX(-100%); } }
 	/* Ohne Bewegung: alle Programme umbrochen, keine Kopien */
 	@media (prefers-reduced-motion: reduce) {

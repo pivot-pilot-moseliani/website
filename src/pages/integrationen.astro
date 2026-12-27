@@ -19,9 +19,9 @@ const programme = [
 	[Ordner, 'Dateiablage', 'Zum Beispiel OneDrive oder Google Drive', 'Unterlagen aus Mails kommen in den Ordner des passenden Auftrags.'],
 ] as const;
 const weg = [
-	['Der KI-Agent', 'führt das Gespräch oder liest die Mail.', 'blau-hell'],
-	['Die Verbindung', 'nimmt das Ergebnis entgegen und gibt es weiter. Meist nutzen wir dafür n8n.', 'blau'],
-	['Ihre Software', 'zeigt es an der richtigen Stelle.', 'blau-hell'],
+	['Der KI-Agent …', '… führt das Gespräch oder liest die Mail.', 'blau-hell'],
+	['Die Verbindung …', '… nimmt das Ergebnis entgegen und gibt es weiter. Meist nutzen wir dafür n8n.', 'blau'],
+	['Ihre Software …', '… zeigt es an der richtigen Stelle.', 'blau-hell'],
 ];
 const pruefen = ['Hat Ihr CRM oder Fachprogramm eine Schnittstelle (API), und ist sie in Ihrem Tarif enthalten?', 'Wer verwaltet bei Ihnen die Zugänge zu Telefonanlage und Postfach?', 'Welche Daten sollen nach einem Gespräch wo stehen?'];
 ---
@@ -29,7 +29,7 @@ const pruefen = ['Hat Ihr CRM oder Fachprogramm eine Schnittstelle (API), und is
 <Unterseite
 	titel="Integrationen: KI-Agenten für Ihre Software"
 	text="KI-Agenten, die in Ihren Programmen arbeiten: onOffice, FLOWFACT, Outlook oder Gmail. Ihr Büro behält seine Software und findet die Ergebnisse dort."
-	h1={['Ihre Software bleibt.', 'Die KI kommt dazu.']}
+	h1={['Ihre Software bleibt.', 'Der KI-Agent kommt dazu.']}
 	lead="Ihr Team arbeitet weiter wie gewohnt und findet die Ergebnisse dort, wo es ohnehin nachsieht. Ein zusätzliches Portal zum Einloggen brauchen Sie nicht."
 	farbe="blau"
 	icon={Zeichen}
@@ -48,7 +48,7 @@ const pruefen = ['Hat Ihr CRM oder Fachprogramm eine Schnittstelle (API), und is
 			<p class="mt-5 max-w-[56ch] text-pretty text-lg leading-normal text-muted md:text-xl md:leading-normal" data-auf>Ob und wie sich Ihr Programm anbinden lässt, hängt von der Schnittstelle und Ihrem Tarif ab. Das prüfen wir vor dem Angebot. Ihres ist nicht dabei? Fragen Sie uns.</p>
 		</div>
 		<Programme />
-		<p class="wrap mt-8 text-base text-muted md:mt-10">Alle Namen sind Marken der jeweiligen Hersteller. Eine Partnerschaft ist damit nicht gemeint.</p>
+		<p class="wrap mt-8 text-base text-muted md:mt-10">Alle Namen und Logos sind Marken der jeweiligen Hersteller. Eine Partnerschaft ist damit nicht gemeint.</p>
 	</section>
 
 	<section class="pt-24 md:pt-36" aria-labelledby="programme">
@@ -79,7 +79,7 @@ const pruefen = ['Hat Ihr CRM oder Fachprogramm eine Schnittstelle (API), und is
 		<div class="rounded-2xl p-6 md:p-10 lg:p-14 grid gap-8 bg-blau-hell lg:grid-cols-2 lg:gap-16" data-auf>
 			<div>
 				<h2 id="pruefen" class="h2">Was Sie <b>vorab prüfen können</b></h2>
-				<p class="mt-5 max-w-[40ch] text-lg leading-normal md:text-xl md:leading-normal">Wissen Sie es nicht, ist das kein Problem. Wir finden es gemeinsam heraus.</p>
+				<p class="mt-5 max-w-[40ch] text-lg leading-normal md:text-xl md:leading-normal">Wenn Sie diese Infos vor unserem Erstgespräch bereithalten, spart das beiden Seiten ca. 20&nbsp;Minuten.</p>
 			</div>
 			<Punkte liste={pruefen} icon={Frage} class="self-center" />
 		</div>
@@ -89,6 +89,7 @@ const pruefen = ['Hat Ihr CRM oder Fachprogramm eine Schnittstelle (API), und is
 <style>
 	/* Drei Stationen, verbunden durch eine kurze Linie: Handy nach unten, Desktop nach rechts */
 	.weg { display: grid; gap: 2.5rem; }
+	.weg h3 { font-size: clamp(1.75rem, 1.05rem + 1.3vw, 2.25rem); }
 	.weg > li { position: relative; border-radius: var(--radius-2xl); padding: 1.5rem; }
 	.weg > li + li::before { content: ''; position: absolute; left: 2.5rem; bottom: 100%; width: 0.25rem; height: 2.5rem; background: var(--color-blau); }
 	@media (min-width: 1024px) {
