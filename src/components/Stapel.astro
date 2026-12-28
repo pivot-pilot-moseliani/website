@@ -1,6 +1,7 @@
 ---
 import Bild from './Bild.astro';
 import Demo from './Demo.astro';
+import Anrufszene from './Anrufszene.astro';
 import Extern from '@phosphor-icons/core/bold/arrow-square-out-bold.svg';
 import { loesungen } from '../daten';
 import { loesungenSv } from '../sachverstaendige';
@@ -40,9 +41,13 @@ const farben = { blau: 'var(--color-blau-hell)', gelb: 'var(--color-gelb-hell)',
 								</div>
 							) : <a href={`/${l.slug}/`} class="link mt-6 text-lg">Zum {l.zum}</a>}
 						</div>
-						<div class:list={['relative grid min-h-[23rem] place-items-center overflow-hidden rounded-t-2xl p-4 md:p-10 lg:my-3 lg:rounded-xl', i % 2 ? 'lg:order-first lg:ml-3' : 'lg:mr-3']}>
-							<Bild id={fuerSv(i) ? `sv-${l.demo}` : l.demo} alt={beide ? l.ein : l.seoTitel} mass="1600 × 1600 px" farbe={`var(--color-${l.farbe})`} class="absolute inset-0" />
-							<div class="relative flex w-full justify-center"><Demo art={l.demo} sv={fuerSv(i)} /></div>
+						<div class:list={['relative grid min-h-[23rem] place-items-center overflow-hidden rounded-t-2xl p-4 md:p-10 lg:my-3 lg:rounded-xl', i % 2 ? 'lg:order-first lg:ml-3' : 'lg:mr-3']} style={`background:var(--color-${l.farbe})`}>
+							{l.demo === 'anruf' ? <Anrufszene sv={sv} beide={beide} /> : (
+								<>
+									<Bild id={fuerSv(i) ? `sv-${l.demo}` : l.demo} alt={beide ? l.ein : l.seoTitel} mass="1600 × 1600 px" farbe={`var(--color-${l.farbe})`} class="absolute inset-0" />
+									<div class="relative flex w-full justify-center"><Demo art={l.demo} sv={fuerSv(i)} /></div>
+								</>
+							)}
 						</div>
 					</article>
 				</div>
@@ -52,5 +57,5 @@ const farben = { blau: 'var(--color-blau-hell)', gelb: 'var(--color-gelb-hell)',
 <style>
 	.titel { font-size: clamp(1.65rem, 1.3rem + 1.5vw, 2.75rem); line-height: 1.08; letter-spacing: -0.025em; }
 	/* Stapeln nur, wenn eine Karte ganz auf den Schirm passt */
-	@media (min-height: 800px) { :global(.motion) .stapelkarte { position: sticky; top: calc(5rem + var(--banner)); } }
+	@media (min-width: 1024px) and (min-height: 800px), (min-height: 920px) { :global(.motion) .stapelkarte { position: sticky; top: calc(5rem + var(--banner)); } }
 </style>

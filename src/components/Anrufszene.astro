@@ -1,0 +1,66 @@
+---
+import Telefon from '@phosphor-icons/core/fill/phone-fill.svg';
+import Haken from '@phosphor-icons/core/bold/check-bold.svg';
+/**
+ * Szene des KI-Telefonagenten: Anrufe werden verpasst, der KI-Agent geht ran, alle sind erledigt.
+ * Das Markup zeigt den fertigen Endstand (auch ohne Animationen). Der Ablauf steht in scripts/motion.ts.
+ * Alle Namen sind erfunden.
+ */
+interface Props { /** Beispiele für Immobiliengutachter */ sv?: boolean; /** Beispiele aus beiden Berufen */ beide?: boolean }
+const { sv = false, beide = false } = Astro.props;
+const makler = [
+	['Lena Vogt', '14:02', 'Möchte ein Exposé', 'Exposé verschickt'],
+	['Familie Brandt', '14:10', 'Möchte besichtigen', 'Termin notiert'],
+	['Jens Krüger', '14:25', 'Möchte verkaufen', 'Rückruf notiert'],
+];
+const gutachter = [
+	['Petra Lorenz', '14:25', 'Braucht ein Gutachten', 'Anfrage notiert'],
+	['Familie Yilmaz', '14:10', 'Ortstermin verschieben', 'Termin notiert'],
+	['Kanzlei Seidel', '14:02', 'Stand des Gutachtens', 'Rückruf notiert'],
+];
+const anrufe = sv ? gutachter.toReversed() : beide ? [makler[0], makler[1], gutachter[0]] : makler;
+---
+
+<svg class="ringe" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="50" cy="50" r="46" /><circle cx="50" cy="50" r="22" /></svg>
+<div data-anrufszene class="relative w-full max-w-[28rem]" role="img" aria-label="Beispiel: Drei verpasste Anrufe. Der KI-Agent geht ran und erledigt jeden davon.">
+	<div data-kopf class="mb-6 flex flex-col items-center gap-3.5">
+		<div class="relative">
+			<span data-hof class="hof"></span>
+			<span data-scheibe class="scheibe tausch">
+				<span data-telefon class="alt"><Telefon width="38" height="38" fill="currentColor" /></span>
+				<span data-ton class="alt wellen">{[0.55, 0.9, 1, 0.75, 0.5].map((h) => <i style={`height:${h * 100}%`} />)}</span>
+				<span data-fertig><Haken width="36" height="36" fill="currentColor" /></span>
+			</span>
+			<b data-anzahl class="anzahl alt">3</b>
+		</div>
+		<p class="tausch text-center text-xl font-bold leading-tight tracking-[-0.015em]" data-texte>
+			<span class="alt">Sie sind im Termin</span><span class="alt">Ihr KI-Agent geht ran</span><span>Alle Anrufe beantwortet</span>
+		</p>
+	</div>
+	<div class="grid gap-2">
+		{anrufe.map(([name, zeit, anliegen, ergebnis]) => (
+			<div data-anruf class="flex items-center justify-between gap-2 rounded-lg bg-paper px-3 py-3 min-[360px]:px-4 text-[0.9375rem] leading-snug">
+				<span class="min-w-0 flex-1">
+					<b class="block truncate font-semibold">{name}</b>
+					<span class="tausch text-sm text-muted"><span data-alt class="alt truncate">Anruf, {zeit} Uhr</span><span data-neu class="truncate">{anliegen}</span></span>
+				</span>
+				<span class="tausch shrink-0 justify-items-end text-[0.8125rem] font-semibold">
+					<span data-alt class="alt rounded-full bg-rot px-3 py-1">Verpasst</span><span data-neu class="rounded-full bg-gruen px-3 py-1">{ergebnis}</span>
+				</span>
+			</div>
+		))}
+	</div>
+</div>
+
+<style>
+	.ringe { position: absolute; left: 50%; top: 50%; width: 130%; max-width: none; translate: -50% -50%; color: rgb(30 30 30 / 0.1); }
+	/* Alter und neuer Stand liegen übereinander, so verrutscht beim Wechsel nichts */
+	.tausch { display: grid; }
+	.tausch > * { grid-area: 1 / 1; min-width: 0; }
+	.alt { opacity: 0; }
+	.scheibe { position: relative; width: 5.5rem; height: 5.5rem; place-items: center; border-radius: 50%; background: var(--color-gruen); }
+	.hof { position: absolute; inset: 0; border-radius: 50%; background: var(--color-paper); opacity: 0; }
+	.wellen { display: flex; align-items: center; gap: 4px; height: 2.25rem; }
+	.wellen i { width: 5px; border-radius: 5px; background: var(--color-ink); }
+	.anzahl { position: absolute; right: -0.25rem; top: -0.25rem; display: grid; width: 2rem; height: 2rem; place-items: center; border-radius: 50%; background: var(--color-rot); font-size: 1rem; line-height: 1; }
+</style>
