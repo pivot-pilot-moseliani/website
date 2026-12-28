@@ -1,0 +1,76 @@
+---
+import Brief from '@phosphor-icons/core/fill/envelope-simple-fill.svg';
+import Stift from '@phosphor-icons/core/bold/pencil-simple-bold.svg';
+import Rechnung from '@phosphor-icons/core/bold/receipt-bold.svg';
+import Werkzeug from '@phosphor-icons/core/bold/wrench-bold.svg';
+import Ordner from '@phosphor-icons/core/bold/folder-bold.svg';
+import Person from '@phosphor-icons/core/bold/user-bold.svg';
+import Zeiger from '@phosphor-icons/core/fill/cursor-fill.svg';
+import Flieger from '@phosphor-icons/core/fill/paper-plane-tilt-fill.svg';
+import Szene from './Szene.astro';
+/**
+ * Szene des KI-E-Mail-Agenten: Ein Haufen Mails sortiert sich in drei Fächer, er schreibt einen Entwurf,
+ * der Mensch prüft und sendet. Alle Namen sind erfunden.
+ */
+interface Props { /** Beispiele für Immobiliengutachter */ sv?: boolean; /** Beispiele aus beiden Berufen */ beide?: boolean }
+const { sv = false, beide = false } = Astro.props;
+/* Absender, Betreff, Fach. Die erste Mail wird beantwortet. */
+const vogt = ['Lena Vogt', 'Exposé zu Objekt 2041?', 0], lorenz = ['Petra Lorenz', 'Bewertung Elternhaus', 0];
+const reinigung = ['Glanz & Partner', 'Rechnung Reinigung', 1], strom = ['Stadtwerke', 'Neuer Abschlag', 1];
+const heizung = ['Mieter Albers', 'Heizung kalt, 2. OG', 2], gericht = ['Amtsgericht', 'Beweisbeschluss', 2];
+const mails = sv
+	? [lorenz, ['Hausverwaltung Nord', 'Mietverträge im Anhang', 1], gericht, ['Familie Yilmaz', 'Wann ist der Ortstermin?', 0], ['Notariat Berg', 'Grundbuchauszug', 1], ['Kanzlei Seidel', 'Frage zum Gutachten', 2]]
+	: beide ? [vogt, reinigung, gericht, lorenz, strom, heizung]
+	: [vogt, reinigung, heizung, ['Familie Brandt', 'Besichtigung möglich?', 0], strom, ['Mieterin Kaya', 'Licht im Flur defekt', 2]];
+const faecher = sv ? [[Stift, 'Entwurf fertig'], [Ordner, 'Zugeordnet'], [Person, 'Für Sie']] as const
+	: beide ? [[Stift, 'Entwurf fertig'], [Rechnung, 'Buchhaltung'], [Person, 'Für Sie']] as const
+	: [[Stift, 'Entwurf fertig'], [Rechnung, 'Buchhaltung'], [Werkzeug, 'Hausmeister']] as const;
+const antwort = sv
+	? 'Guten Tag Frau Lorenz, gern bewerten wir Ihr Elternhaus. Bis wann brauchen Sie das Gutachten?'
+	: 'Guten Tag Frau Vogt, das Exposé finden Sie im Anhang. Möchten Sie die Wohnung ansehen?';
+---
+
+<Szene
+	art="post"
+	label="Beispiel: Sechs neue Mails. Der KI-Agent sortiert sie in drei Fächer und schreibt einen Entwurf. Der Mensch prüft ihn und sendet."
+	texte={[`${mails.length} neue Mails`, 'Ihr KI-Agent sortiert', 'Er schreibt den Entwurf', 'Sie prüfen und senden', 'Posteingang aufgeräumt']}
+	anzahl={mails.length}
+	Zeichen={Brief}
+	Arbeit={Stift}
+>
+	<div data-tisch class="relative mb-4 grid items-center">
+		<div data-entwurf class="rounded-lg bg-paper p-4 text-[0.9375rem] leading-snug">
+			<div class="mb-2 flex items-center justify-between gap-2">
+				<b class="truncate font-semibold">An: {mails[0][0]}</b>
+				<span class="tausch shrink-0 justify-items-end text-[0.8125rem] font-semibold"><span data-senden class="alt rounded-full bg-ink px-3 py-1 text-paper">Senden</span><span data-gesendet class="rounded-full bg-gruen px-3 py-1">Gesendet</span></span>
+			</div>
+			<p>{antwort.split(' ').map((w) => <><span data-wort>{w}</span>{' '}</>)}</p>
+		</div>
+		{mails.map(([von, betreff]) => (
+			<div data-mail class="mail alt"><b class="block truncate font-semibold">{von}</b><span class="block truncate text-muted">{betreff}</span></div>
+		))}
+		<span data-zeiger class="zeiger alt"><Zeiger width="30" height="30" /></span>
+		<span data-flieger class="fort alt"><Flieger width="20" height="20" fill="currentColor" /></span>
+	</div>
+	<div class="grid grid-cols-3 gap-2">
+		{faecher.map(([Icon, name], i) => (
+			<div data-fach class="fach">
+				<Icon width="22" height="22" fill="currentColor" />
+				<span>{name}</span>
+				<b data-zaehler>{mails.filter((m) => m[2] === i).length - (i ? 0 : 1)}</b>
+			</div>
+		))}
+	</div>
+	<span hidden data-ziele={mails.map((m) => m[2]).join()}></span>
+</Szene>
+
+<style>
+	/* Grün auf Grün ginge unter */
+	:global([data-szene='post'] .scheibe) { background: var(--color-blau); }
+	.mail { position: absolute; left: calc(50% - 5.75rem); top: calc(50% - 1.6rem); width: 11.5rem; border-radius: 0.75rem; background: var(--color-paper); padding: 0.55rem 0.8rem; font-size: 0.8125rem; line-height: 1.35; box-shadow: 0 1px 0 rgb(30 30 30 / 0.08), 0 6px 18px rgb(30 30 30 / 0.12); }
+	.fach { position: relative; display: flex; flex-direction: column; align-items: center; gap: 0.3rem; border-radius: var(--radius-lg); background: var(--color-paper); padding: 0.7rem 0.25rem; font-size: 0.8125rem; font-weight: 600; line-height: 1.2; white-space: nowrap; }
+	.fach b { position: absolute; right: -0.25rem; top: -0.4rem; display: grid; min-width: 1.6rem; height: 1.6rem; place-items: center; border-radius: 1rem; background: var(--color-ink); color: var(--color-paper); font-size: 0.8125rem; }
+	.zeiger { position: absolute; right: 1.1rem; top: 1.7rem; z-index: 2; fill: var(--color-ink); stroke: var(--color-paper); stroke-width: 10; }
+	.fort { position: absolute; right: 1.6rem; top: 0.6rem; z-index: 1; display: grid; width: 2.5rem; height: 2.5rem; place-items: center; border-radius: 50%; background: var(--color-gelb); }
+	@media (min-width: 640px) { .mail { left: calc(50% - 6.5rem); width: 13rem; font-size: 0.875rem; } .fach { font-size: 0.9375rem; } }
+</style>

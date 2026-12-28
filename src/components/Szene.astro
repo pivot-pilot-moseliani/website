@@ -14,10 +14,14 @@ interface Props {
 	texte?: string[];
 	/** Zähler an der Scheibe */
 	anzahl?: number;
+	/** Zeichen in der Scheibe, solange nichts passiert. Standard: Telefon */
+	Zeichen?: typeof Haken;
+	/** Zeichen, während er arbeitet. Standard: Tonwellen */
+	Arbeit?: typeof Haken;
 	/** Links der Kunde, rechts der KI-Agent */
-	gespraeche: (readonly [kunde: string, agent: string, Zeichen?: typeof Haken])[];
+	gespraeche?: (readonly [kunde: string, agent: string, Zeichen?: typeof Haken])[];
 }
-const { art, label, texte = [], anzahl, gespraeche } = Astro.props;
+const { art, label, texte = [], anzahl, Zeichen = Telefon, Arbeit, gespraeche = [] } = Astro.props;
 ---
 
 <svg class="ringe" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="50" cy="50" r="46" /><circle cx="50" cy="50" r="22" /></svg>
@@ -26,19 +30,19 @@ const { art, label, texte = [], anzahl, gespraeche } = Astro.props;
 		<div class="relative">
 			<span data-hof class="hof"></span><span data-hof class="hof"></span>
 			<span data-scheibe class="scheibe tausch">
-				<span data-telefon class="alt"><Telefon width="38" height="38" fill="currentColor" /></span>
-				<span data-ton class="alt wellen">{[0.55, 0.9, 1, 0.75, 0.5].map((h) => <i style={`height:${h * 100}%`} />)}</span>
+				<span data-telefon class="alt"><Zeichen width="38" height="38" fill="currentColor" /></span>
+				{Arbeit ? <span data-ton class="alt"><Arbeit width="38" height="38" fill="currentColor" /></span> : <span data-ton class="alt wellen">{[0.55, 0.9, 1, 0.75, 0.5].map((h) => <i style={`height:${h * 100}%`} />)}</span>}
 				<span data-fertig><Haken width="36" height="36" fill="currentColor" /></span>
 			</span>
 			{anzahl && <b data-anzahl class="anzahl alt">{anzahl}</b>}
 		</div>
 		{texte.length > 0 && <p class="tausch text-center text-xl font-bold leading-tight tracking-[-0.015em]" data-texte>{texte.map((t, i) => <span class:list={[i < texte.length - 1 && 'alt']}>{t}</span>)}</p>}
 	</div>
-	{gespraeche.map(([kunde, agent, Zeichen]) => (
+	{gespraeche.map(([kunde, agent, Ergebnis]) => (
 		<div data-gespraech class="contents">
 			<p class="blase links alt">{kunde}</p>
 			<p class="blase rechts alt">{agent}</p>
-			{Zeichen && <span class="flieger alt"><Zeichen width="22" height="22" fill="currentColor" /></span>}
+			{Ergebnis && <span class="flieger alt"><Ergebnis width="22" height="22" fill="currentColor" /></span>}
 		</div>
 	))}
 	<slot />

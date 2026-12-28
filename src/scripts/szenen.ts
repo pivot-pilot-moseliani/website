@@ -182,7 +182,90 @@ function rueckruf({ s, tl, kopf, scheibe, telefon, ton, fertig, balken, hoefe, g
 	tl.to([kopf, schluss, woche], { opacity: 0, duration: 0.4, ease: 'power2.in', stagger: 0.05 }, t + 2.8);
 }
 
-const szenen: Record<string, (r: Rahmen) => void> = { anruf, rueckruf };
+/* KI-E-Mail-Agent: Mails häufen sich, er sortiert sie in Fächer und schreibt einen Entwurf. Senden bleibt beim Menschen. */
+function post({ s, tl, kopf, scheibe, telefon, ton, fertig, anzahl, hoefe, wechsel, welle, federn, klingeln }: Rahmen) {
+	const eins = (n: string) => s.querySelector<HTMLElement>(`[data-${n}]`)!;
+	const texte = alle('[data-texte] > *', s), mails = alle('[data-mail]', s), faecher = alle('[data-fach]', s), zaehler = alle('[data-zaehler]', s), worte = alle('[data-wort]', s);
+	const [tisch, entwurf, senden, gesendet, zeiger, flieger] = ['tisch', 'entwurf', 'senden', 'gesendet', 'zeiger', 'flieger'].map(eins);
+	const ziele = eins('ziele').dataset.ziele!.split(',').map(Number);
+	/* Haufen: x, y, Drehung. Auf breiten Karten liegt er weiter auseinander. */
+	const haufen = [[-62, -34, -7], [60, -30, 6], [-28, 0, 5], [64, 12, -5], [-64, 36, 4], [30, 40, -7]];
+	const breit = () => s.offsetWidth / 342;
+	/* Mitte des Fachs, gemessen von der Mitte des Tisches */
+	const zumFach = (f: HTMLElement) => ({ x: f.offsetLeft + f.offsetWidth / 2 - s.offsetWidth / 2, y: f.offsetTop + f.offsetHeight / 2 - tisch.offsetTop - tisch.offsetHeight / 2 });
+
+	tl.set([kopf, ...faecher, ...mails, entwurf, anzahl, ton, fertig, gesendet, zeiger, flieger, ...hoefe, ...texte, ...worte], { opacity: 0 }, 0)
+		.set(scheibe, { backgroundColor: '#ffffff' }, 0)
+		.set([telefon, texte[0], senden], { opacity: 1, y: 0 }, 0)
+		.set(zaehler, { textContent: 0 }, 0)
+		.fromTo([kopf, ...faecher], { opacity: 0, scale: 0.9, y: 0 }, { opacity: 1, scale: 1, duration: 0.45, ease: 'back.out(1.6)', stagger: 0.07, ...spaeter }, 0.02);
+
+	/* Die Mails kommen von allen Seiten und bleiben kreuz und quer liegen */
+	let t = 0.45;
+	klingeln(t);
+	mails.forEach((m, i) => {
+		const [x, y, dreh] = haufen[i];
+		tl.fromTo(m, { opacity: 0, x: () => Math.sign(x) * 230 * breit(), y: y - 70, rotation: dreh * 4, scale: 1 }, { opacity: 1, x: () => x * breit(), y, rotation: dreh, duration: 0.55, ease: 'back.out(1.3)', ...spaeter }, t)
+			.set(anzahl, { textContent: i + 1, opacity: 1 }, t + 0.15)
+			.fromTo(anzahl, { scale: i ? 1.4 : 0 }, { scale: 1, duration: 0.25, ease: 'back.out(2.5)', ...spaeter }, t + 0.15);
+		t += 0.26;
+	});
+
+	/* Sortieren: die oberste zuerst */
+	t += 0.75;
+	tl.to(scheibe, { backgroundColor: '#4faaf5', duration: 0.3 }, t);
+	federn(t);
+	welle(t);
+	wechsel(texte[0], texte[1], t);
+	t += 0.4;
+	const voll = [0, 0, 0];
+	[...mails.keys()].reverse().forEach((i, n) => {
+		const m = mails[i], f = faecher[ziele[i]], z = zaehler[ziele[i]];
+		tl.to(m, { scale: 1.08, rotation: 0, y: '-=8', duration: 0.18 }, t)
+			.to(m, { x: () => zumFach(f).x, duration: 0.42, ease: 'power1.in' }, t + 0.18)
+			.to(m, { y: () => zumFach(f).y, scale: 0.25, duration: 0.42, ease: 'power2.in' }, t + 0.18)
+			.to(m, { opacity: 0, duration: 0.1 }, t + 0.54)
+			.set(z, { textContent: ++voll[ziele[i]] }, t + 0.6)
+			.fromTo(f, { scale: 0.92 }, { scale: 1, duration: 0.4, ease: 'back.out(3)', ...spaeter }, t + 0.6)
+			.set(anzahl, { textContent: mails.length - n - 1 }, t + 0.3);
+		t += 0.42;
+	});
+	tl.to(anzahl, { scale: 0, duration: 0.25, ease: 'back.in(2)' }, t);
+
+	/* Aus dem ersten Fach kommt der Entwurf, Wort für Wort */
+	t += 0.45;
+	wechsel([telefon, texte[1]], [ton, texte[2]], t);
+	federn(t);
+	tl.fromTo(entwurf, { opacity: 0, scale: 0.25, x: () => zumFach(faecher[0]).x, y: () => zumFach(faecher[0]).y }, { opacity: 1, scale: 1, x: 0, y: 0, duration: 0.6, ease: 'back.out(1.2)', ...spaeter }, t)
+		.to(worte, { opacity: 1, duration: 0.12, stagger: 0.1, ease: 'none' }, t + 0.55)
+		.to(ton, { keyframes: { rotation: [0, -12, 8, -12, 8, 0] }, duration: worte.length * 0.1, ease: 'none' }, t + 0.55);
+	t += 0.55 + worte.length * 0.1 + 0.35;
+
+	/* Der Mensch prüft und klickt */
+	wechsel(texte[2], texte[3], t);
+	tl.fromTo(zeiger, { opacity: 0, x: 40, y: 90 }, { opacity: 1, x: 0, y: 0, duration: 0.8, ease: 'power2.inOut', ...spaeter }, t + 0.2)
+		.to(zeiger, { scale: 0.8, duration: 0.1, yoyo: true, repeat: 1 }, t + 1.2)
+		.fromTo(senden, { scale: 1 }, { scale: 0.88, duration: 0.1, yoyo: true, repeat: 1, ...spaeter }, t + 1.2);
+	t += 1.4;
+	wechsel(senden, gesendet, t);
+	tl.fromTo(flieger, { opacity: 0, scale: 0.4, x: 0, y: 0 }, { opacity: 1, scale: 1, duration: 0.2, ...spaeter }, t)
+		.to(flieger, { x: 120, y: -150, duration: 0.7, ease: 'power2.in' }, t + 0.15)
+		.to(flieger, { opacity: 0, duration: 0.15 }, t + 0.7)
+		.to(zeiger, { opacity: 0, x: 30, y: 50, duration: 0.4, ease: 'power2.in' }, t + 0.25);
+
+	tl.set(zaehler[0], { textContent: voll[0] - 1 }, t + 0.3)
+		.fromTo(faecher[0], { scale: 0.92 }, { scale: 1, duration: 0.4, ease: 'back.out(3)', ...spaeter }, t + 0.3);
+
+	/* Fertig */
+	t += 0.85;
+	wechsel([ton, texte[3]], [fertig, texte[4]], t);
+	federn(t + 0.15, 3.5);
+	tl.to(faecher, { keyframes: { y: [0, -8, 0] }, duration: 0.45, ease: 'sine.inOut', stagger: 0.1 }, t + 0.25);
+	welle(t + 0.2, 3, true);
+	tl.to([kopf, entwurf, ...faecher], { opacity: 0, duration: 0.4, ease: 'power2.in', stagger: 0.04 }, t + 2.8);
+}
+
+const szenen: Record<string, (r: Rahmen) => void> = { anruf, rueckruf, post };
 
 export function starteSzene(s: HTMLElement) {
 	const r = rahmen(s);
