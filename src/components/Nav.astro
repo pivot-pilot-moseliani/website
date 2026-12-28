@@ -9,7 +9,7 @@ const aktuell = (pfad: string) => (hier === `/${pfad}/` ? 'page' : undefined);
 const punkt = 'flex items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-2 text-[0.9375rem] xl:px-4 transition-colors';
 ---
 
-<header data-nav class="fixed inset-x-0 top-[max(0.75rem,env(safe-area-inset-top))] z-50 mx-auto w-fit max-w-[calc(100vw-1.5rem)]">
+<header data-nav class="fixed inset-x-0 top-[calc(var(--banner)+0.75rem)] z-50 mx-auto w-fit max-w-[calc(100vw-1.5rem)]">
 	<nav aria-label="Hauptnavigation" class="overflow-hidden rounded-2xl bg-ink text-paper shadow-[0_10px_34px_rgb(30_30_30/0.22)]">
 		<div class="flex h-14 items-center justify-between gap-1 pl-3 pr-1.5 sm:pl-4 sm:pr-2">
 			<a href="/" class="flex h-11 items-center pr-1" aria-label="CoSystems Startseite">
@@ -60,7 +60,7 @@ const punkt = 'flex items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 p
 		</div>
 		<div id="menu" class="klappe lg:hidden" inert>
 			<div class="min-h-0 overflow-hidden">
-				<div class="max-h-[calc(100svh-6rem)] space-y-4 overflow-y-auto overscroll-contain px-5 pb-6 pt-3" data-lenis-prevent>
+				<div class="max-h-[calc(100svh-6rem-var(--banner))] space-y-4 overflow-y-auto overscroll-contain px-5 pb-6 pt-3" data-lenis-prevent>
 					{menue.flatMap((m) => ('spalten' in m ? m.spalten.map((s, i) => ({ titel: s.titel ? `${m.titel} ${s.titel.replace('Für', 'für')}` : m.titel, pfad: 'pfad' in s ? s.pfad : '', links: [...s.links.map(([p, t]) => [p, t]), ...(i === m.spalten.length - 1 ? [[m.karte.pfad, m.karte.link]] : [])] })) : [])).map((g) => (
 						<div>
 							{g.pfad ? <a href={`/${g.pfad}/`} aria-current={aktuell(g.pfad)} class="flex items-center gap-2 py-1.5 text-[0.9375rem] text-line aria-[current]:text-blau">{g.titel}<Pfeil width="13" height="13" fill="currentColor" aria-hidden="true" /></a> : <p class="text-[0.9375rem] text-line/70">{g.titel}</p>}

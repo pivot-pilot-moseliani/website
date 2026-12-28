@@ -1,11 +1,10 @@
 ---
+import { plaetze } from '../daten';
 import Unterseite from '../components/Unterseite.astro';
 import Knopf from '../components/Knopf.astro';
 import Zeichen from '@phosphor-icons/core/bold/currency-eur-bold.svg';
 import Haken from '@phosphor-icons/core/bold/check-bold.svg';
 import Kreuz from '@phosphor-icons/core/bold/x-bold.svg';
-/** Founding Partner: Stand von Hand pflegen, muss immer stimmen. Sind alle Plätze weg, den Banner entfernen. */
-const plaetze = { belegt: 2, gesamt: 10 };
 const inklusive = ['Konzept für Ihre Abläufe', 'Bau des KI-Agenten', 'Anbindung an Ihre Software', 'Testphase', 'Alle Zugänge und eine Anleitung'];
 const zeitpunkte = [
 	['Erstgespräch', 'Wir klären, was der KI-Agent können soll.'],
@@ -52,7 +51,7 @@ const lohnt = [
 		<section class="mb-20 px-2 md:mb-32 md:px-3" aria-labelledby="partner">
 			<div class="partner bg-gelb" data-auf>
 				<div>
-					<h2 id="partner" class="mittel">Werden Sie Founding Partner</h2>
+					<h2 id="partner" class="mittel scroll-mt-16">Werden Sie Founding Partner</h2>
 					<p class="mt-3 text-lg leading-normal md:text-xl">Wir haben nur {plaetze.gesamt} Plätze.</p>
 				</div>
 				<div>

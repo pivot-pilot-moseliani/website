@@ -1,0 +1,24 @@
+---
+import Pfeil from '@phosphor-icons/core/bold/arrow-right-bold.svg';
+import { plaetze } from '../daten';
+/** Klebt auf jeder Seite ganz oben. Verschwindet von selbst, sobald alle Plätze belegt sind. Höhe: --banner in global.css */
+const frei = plaetze.gesamt - plaetze.belegt;
+---
+
+{frei > 0 && (
+	<aside class="sticky top-0 z-50 bg-gelb text-ink" aria-label="Founding Partner">
+		<a href="/kosten/#partner" class="group flex h-(--banner) items-center justify-center gap-2.5 whitespace-nowrap px-3 text-[0.875rem] leading-none sm:text-[0.9375rem] md:gap-4">
+			<span class="max-md:hidden"><b class="font-bold">Founding Partner werden:</b> mindestens 60 % Rabatt</span>
+			<b class="font-bold md:hidden">Founding Partner</b>
+			<span class="plaetze hidden gap-1 lg:flex" aria-hidden="true">{Array.from({ length: plaetze.gesamt }, (_, i) => <i class:list={[i < plaetze.belegt && 'belegt']} />)}</span>
+			<span>Nur noch {frei} von {plaetze.gesamt} Plätzen<span class="max-sm:hidden"> frei</span></span>
+			<span class="flex items-center gap-1.5 font-bold"><span class="underline decoration-2 underline-offset-4 max-lg:sr-only">Platz sichern</span><Pfeil width="14" height="14" fill="currentColor" aria-hidden="true" class="transition-transform duration-500 ease-sanft group-hover:translate-x-1" /></span>
+		</a>
+	</aside>
+)}
+
+<style>
+	.plaetze i { width: 0.75rem; height: 0.75rem; border: 2px solid var(--color-ink); border-radius: 50%; }
+	.plaetze .belegt { background: var(--color-ink); }
+	a:focus-visible { outline-color: var(--color-ink); outline-offset: -4px; }
+</style>

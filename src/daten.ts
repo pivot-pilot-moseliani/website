@@ -13,6 +13,9 @@ export const firma = {
 	kurz: 'CoSystems baut KI-Agenten für Immobilienmakler und Immobiliengutachter in Deutschland. Sie erledigen Anrufe, Rückrufe, Mails und Verwaltung, damit mehr Zeit für Kunden bleibt.',
 };
 
+/** Founding Partner: Stand von Hand pflegen, muss immer stimmen. Gilt für das Banner ganz oben und die Kostenseite. */
+export const plaetze = { belegt: 2, gesamt: 10 };
+
 export type Frage = { f: string; a: string };
 
 export const loesungen = [

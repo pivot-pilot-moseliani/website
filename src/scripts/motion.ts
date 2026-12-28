@@ -79,7 +79,7 @@ if (document.documentElement.classList.contains('motion')) {
 	   nächsten anlegt. Das wirft einen Fehler, und alles Weitere bliebe unsichtbar. Einmalig laufen sie auch so. */
 
 	/* Weiches Scrollen nur am Rechner. Auf Touch bleibt das native Scrollen des Handys. */
-	const lenis = new Lenis({ anchors: { offset: -80 }, lerp: 0.11 });
+	const lenis = new Lenis({ anchors: true, lerp: 0.11 });
 	lenis.on('scroll', ScrollTrigger.update);
 	gsap.ticker.add((t) => lenis.raf(t * 1000));
 	gsap.ticker.lagSmoothing(0);

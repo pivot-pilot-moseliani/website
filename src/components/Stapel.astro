@@ -52,5 +52,5 @@ const farben = { blau: 'var(--color-blau-hell)', gelb: 'var(--color-gelb-hell)',
 <style>
 	.titel { font-size: clamp(1.65rem, 1.3rem + 1.5vw, 2.75rem); line-height: 1.08; letter-spacing: -0.025em; }
 	/* Stapeln nur, wenn eine Karte ganz auf den Schirm passt */
-	@media (min-height: 760px) { :global(.motion) .stapelkarte { position: sticky; top: 5rem; } }
+	@media (min-height: 800px) { :global(.motion) .stapelkarte { position: sticky; top: calc(5rem + var(--banner)); } }
 </style>

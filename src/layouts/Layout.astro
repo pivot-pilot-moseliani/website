@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import saira from '@fontsource-variable/saira/files/saira-latin-wght-normal.woff2?url';
 import Nav from '../components/Nav.astro';
+import PartnerBanner from '../components/PartnerBanner.astro';
 import Fuss from '../components/Fuss.astro';
 import { firma } from '../daten';
 
@@ -56,7 +57,7 @@ const graph = {
 		<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 		<link rel="preload" href={saira} as="font" type="font/woff2" crossorigin />
 		<link rel="sitemap" href="/sitemap-index.xml" />
-		<meta name="theme-color" content="#ffffff" />
+		<meta name="theme-color" content="#f8d35c" />
 		<meta property="og:type" content="website" />
 		<meta property="og:locale" content="de_DE" />
 		<meta property="og:site_name" content={firma.name} />
@@ -74,6 +75,7 @@ const graph = {
 	</head>
 	<body>
 		<a href="#inhalt" class="fixed left-4 top-0 z-[60] -translate-y-full rounded-b-xl bg-ink px-5 py-3 text-paper focus:translate-y-0">Zum Inhalt</a>
+		<PartnerBanner />
 		<Nav />
 		<main id="inhalt" class="overflow-x-clip"><slot /></main>
 		<Fuss />
