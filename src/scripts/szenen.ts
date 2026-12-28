@@ -120,7 +120,7 @@ function rueckruf({ s, tl, kopf, scheibe, telefon, ton, fertig, balken, hoefe, g
 	/* Platz im Stapel: 0 liegt vorn */
 	const platz = (n: number) => ({ y: n * 9, scale: 1 - n * 0.06 });
 
-	tl.set([...karten, ...eintraege, ...hoefe, ton, fertig, schluss], { opacity: 0 }, 0)
+	tl.set([...karten, ...eintraege, ...hoefe, ton, fertig, schluss, kopf, woche], { opacity: 0 }, 0)
 		.set(karten, { x: 0, rotation: 0 }, 0)
 		.set(alle('[data-alt]', s), { opacity: 1, y: 0 }, 0)
 		.set(alle('[data-neu]', s), { opacity: 0 }, 0)
