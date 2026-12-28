@@ -127,10 +127,10 @@ if (document.documentElement.classList.contains('motion')) {
 		const tl = gsap.timeline({ repeat: -1, repeatDelay: 0.3, defaults: { duration: 0.4, ease: 'power3.out' }, scrollTrigger: { trigger: s, start: 'top 80%', end: 'bottom top', toggleActions: 'play pause resume pause' } });
 		const wechsel = (weg: Element | Element[], her: Element | Element[], wann: number) =>
 			tl.to(weg, { opacity: 0, y: -8, duration: 0.2, ease: 'power2.in' }, wann).fromTo(her, { opacity: 0, y: 10 }, { opacity: 1, y: 0, ...spaeter }, wann + 0.2);
-		/* Welle vom KI-Agenten durch beide Ringe nach außen */
-		const welle = (wann: number, weit = 3.2) => {
-			hoefe.forEach((h, i) => tl.fromTo(h, { scale: 1, opacity: 0.45 }, { scale: weit, opacity: 0, duration: 1.1, ease: 'power2.out', ...spaeter }, wann + i * 0.16));
-			ringe.forEach((c, i) => tl.fromTo(c, { scale: 1, transformOrigin: '50% 50%' }, { scale: 1.05, duration: 0.22, yoyo: true, repeat: 1, ease: 'sine.inOut', ...spaeter }, wann + 0.12 + i * 0.14));
+		/* Zarte Welle um den KI-Agenten. Die Ringe im Hintergrund bewegen sich nur einmal, ganz am Schluss. */
+		const welle = (wann: number, weit = 2.4, mitRingen = false) => {
+			hoefe.forEach((h, i) => tl.fromTo(h, { scale: 1, opacity: 0.3 }, { scale: weit, opacity: 0, duration: 1.1, ease: 'power2.out', ...spaeter }, wann + i * 0.16));
+			if (mitRingen) ringe.forEach((c, i) => tl.fromTo(c, { scale: 1, transformOrigin: '50% 50%' }, { scale: 1.02, duration: 0.35, yoyo: true, repeat: 1, ease: 'sine.inOut', ...spaeter }, wann + 0.12 + i * 0.14));
 		};
 
 		/* Anfang: nur das Telefon, mitten in den Ringen */
@@ -147,7 +147,7 @@ if (document.documentElement.classList.contains('motion')) {
 		let t = 0.4;
 		anrufe.forEach((a, i) => {
 			tl.to(telefon, { keyframes: { rotation: [0, -20, 18, -16, 14, -8, 0] }, duration: 0.6, ease: 'none' }, t);
-			welle(t, 2.2);
+			welle(t, 1.8);
 			if (!i) tl.to(kopf, { y: 0, duration: 0.6, ease: 'power3.inOut' }, t + 0.55);
 			t += i ? 0.5 : 0.95;
 			tl.set(anzahl, { textContent: i + 1, opacity: 1 }, t)
@@ -196,7 +196,7 @@ if (document.documentElement.classList.contains('motion')) {
 		wechsel([ton, texte[1]], [fertig, texte[2]], t);
 		tl.fromTo(scheibe, { scale: 0.86 }, { scale: 1, duration: 0.7, ease: 'back.out(3.5)', ...spaeter }, t + 0.15)
 			.to(anrufe, { keyframes: { y: [0, -9, 0] }, duration: 0.45, ease: 'sine.inOut', stagger: 0.1 }, t + 0.25);
-		welle(t + 0.2, 4);
+		welle(t + 0.2, 3, true);
 		tl.to([kopf, ...anrufe], { opacity: 0, y: '-=14', duration: 0.4, ease: 'power2.in', stagger: 0.05 }, t + 2.8)
 			.set(anrufe, { y: 0 });
 		(s as any).ablauf = tl;
