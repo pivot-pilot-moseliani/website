@@ -1,0 +1,58 @@
+---
+import Szene from './Szene.astro';
+/**
+ * Szene des KI-Rückrufagenten: Anfragen kommen als Stapel herein, der KI-Agent ruft an,
+ * und jede Karte landet als Eintrag in der Woche. Alle Namen sind erfunden.
+ */
+interface Props { /** Beispiele für Immobiliengutachter */ sv?: boolean; /** Beispiele aus beiden Berufen */ beide?: boolean }
+const { sv = false, beide = false } = Astro.props;
+/* Name, Anliegen, KI-Agent, Kunde, Kurzname im Kalender, Eintrag. Reihenfolge = Dienstag, Mittwoch, Freitag */
+const makler = [
+	['Aylin Demir', 'Wünscht einen Rückruf', 'Sie suchen eine Wohnung?', 'Ja. Dienstag um\u00a010 passt mir.', 'Demir', '10 Uhr'],
+	['Familie Brandt', 'Besichtigung am Mittwoch', 'Bleibt es bei Mittwoch, 9 Uhr?', 'Ja, wir sind da.', 'Brandt', '9 Uhr'],
+	['Jens Krüger', 'Fotos vom Haus fehlen', 'Uns fehlen noch die Fotos.', 'Kommen bis Freitag.', 'Krüger', 'Fotos'],
+] as const;
+const gutachter = [
+	['Petra Lorenz', 'Wünscht einen Rückruf', 'Sie brauchen ein Gutachten?', 'Ja. Dienstag um\u00a010 passt mir.', 'Lorenz', '10 Uhr'],
+	['Familie Yilmaz', 'Ortstermin am Mittwoch', 'Bleibt es bei Mittwoch, 9 Uhr?', 'Ja, wir sind da.', 'Yilmaz', '9 Uhr'],
+	['Kanzlei Seidel', 'Grundbuchauszug fehlt', 'Uns fehlt noch der Auszug.', 'Kommt bis Freitag.', 'Seidel', 'Auszug'],
+] as const;
+const anfragen = sv ? gutachter : beide ? [makler[0], gutachter[1], makler[2]] : makler;
+/* Zwei Zeilen Woche: Zahl = Eintrag aus anfragen, true = schon belegt, false = frei */
+const woche = [true, 0, 1, true, false, false, true, false, true, 2];
+---
+
+<Szene
+	art="rueckruf"
+	label="Beispiel: Drei Anfragen kommen herein. Der KI-Agent ruft jeden zurück und trägt das Ergebnis in den Kalender ein."
+	gespraeche={anfragen.map(([, , agent, kunde]) => [kunde, agent] as const)}
+>
+	<div class="stapel tausch mb-6">
+		<p data-schluss class="self-center text-center text-xl font-bold leading-tight tracking-[-0.015em]">Alle zurückgerufen</p>
+		{anfragen.map(([name, anliegen], i) => (
+			<div data-anfrage class="alt karte flex items-center justify-between gap-2 rounded-lg bg-paper px-4 py-3 text-[0.9375rem] leading-snug" style={`z-index:${3 - i}`}>
+				<span class="min-w-0 flex-1"><b class="block truncate font-semibold">{name}</b><span class="block truncate text-sm text-muted">{anliegen}</span></span>
+				<span class="tausch shrink-0 justify-items-end text-[0.8125rem] font-semibold"><span data-alt class="rounded-full bg-blau px-3 py-1">Neu</span><span data-neu class="alt rounded-full bg-gruen px-3 py-1">Ruft an</span></span>
+			</div>
+		))}
+	</div>
+	<div data-woche class="rounded-xl bg-paper p-3 md:p-4">
+		<div class="mb-2 grid grid-cols-5 gap-1.5 text-center text-sm font-semibold text-muted">{['Mo', 'Di', 'Mi', 'Do', 'Fr'].map((tag) => <span>{tag}</span>)}</div>
+		<div class="grid grid-cols-5 gap-1.5">
+			{woche.map((w) => (
+				<div class:list={['feld', w === true && 'belegt']}>
+					{typeof w === 'number' && <div data-eintrag class:list={['eintrag', ['bg-gruen', 'bg-blau', 'bg-gelb'][w]]}><b>{anfragen[w][4]}</b><span>{anfragen[w][5]}</span></div>}
+				</div>
+			))}
+		</div>
+	</div>
+</Szene>
+
+<style>
+	.karte { box-shadow: 0 1px 0 rgb(30 30 30 / 0.08), 0 6px 18px rgb(30 30 30 / 0.1); }
+	.stapel { min-height: 4rem; }
+	.feld { height: 2.9rem; border-radius: 0.6rem; background: var(--color-surface-alt); }
+	.belegt { background: var(--color-line); }
+	.eintrag { display: flex; height: 100%; flex-direction: column; align-items: center; justify-content: center; border-radius: inherit; font-size: 0.75rem; line-height: 1.2; }
+	@media (min-width: 640px) { .eintrag { font-size: 0.875rem; } .feld { height: 3.25rem; } }
+</style>

@@ -1,0 +1,191 @@
+import { gsap } from 'gsap';
+
+/* Motion Designs der Lösungskarten. Rahmen: components/Szene.astro. Jede Szene läuft nur, solange man sie sieht,
+   bleibt am Ende kurz stehen und beginnt von vorn. Neue Szene: Funktion schreiben und unten in `szenen` eintragen. */
+const alle = <T extends Element = HTMLElement>(s: string, in_: ParentNode) => [...in_.querySelectorAll<T>(s)];
+const spaeter = { immediateRender: false };
+
+function rahmen(s: HTMLElement) {
+	const eins = (n: string) => s.querySelector<HTMLElement>(`[data-${n}]`)!;
+	const [kopf, scheibe, telefon, ton, fertig, anzahl] = ['kopf', 'scheibe', 'telefon', 'ton', 'fertig', 'anzahl'].map(eins);
+	const balken = alle('i', ton), hoefe = alle('[data-hof]', s), ringe = alle<SVGElement>('circle', s.previousElementSibling!).reverse();
+	const gespraeche = alle('[data-gespraech]', s).map((g) => {
+		const [frage, antwort, flieger] = [...g.children] as HTMLElement[];
+		return { frage, antwort, flieger };
+	});
+	const tl = gsap.timeline({ repeat: -1, repeatDelay: 0.3, defaults: { duration: 0.4, ease: 'power3.out' }, scrollTrigger: { trigger: s, start: 'top 80%', end: 'bottom top', toggleActions: 'play pause resume pause' } });
+
+	/** Alter Stand geht nach oben weg, neuer kommt von unten */
+	const wechsel = (weg: Element | Element[], her: Element | Element[], wann: number) =>
+		tl.to(weg, { opacity: 0, y: -8, duration: 0.2, ease: 'power2.in' }, wann).fromTo(her, { opacity: 0, y: 10 }, { opacity: 1, y: 0, ...spaeter }, wann + 0.2);
+	/** Zarte Welle um den KI-Agenten. Die Ringe im Hintergrund bewegen sich nur einmal, ganz am Schluss. */
+	const welle = (wann: number, weit = 2.4, mitRingen = false) => {
+		hoefe.forEach((h, i) => tl.fromTo(h, { scale: 1, opacity: 0.3 }, { scale: weit, opacity: 0, duration: 1.1, ease: 'power2.out', ...spaeter }, wann + i * 0.16));
+		if (mitRingen) ringe.forEach((c, i) => tl.fromTo(c, { scale: 1, transformOrigin: '50% 50%' }, { scale: 1.02, duration: 0.35, yoyo: true, repeat: 1, ease: 'sine.inOut', ...spaeter }, wann + 0.12 + i * 0.14));
+	};
+	/** Sprechblase springt aus Richtung des KI-Agenten auf: x > 0 links, x < 0 rechts */
+	const blase = (b: Element, x: number, wann: number) =>
+		tl.fromTo(b, { opacity: 0, scale: 0.6, x, transformOrigin: x < 0 ? '0% 100%' : '100% 100%' }, { opacity: 1, scale: 1, x: 0, duration: 0.45, ease: 'back.out(1.9)', ...spaeter }, wann);
+	const blasenWeg = (g: { frage: Element; antwort: Element }, wann: number) =>
+		tl.to([g.frage, g.antwort], { opacity: 0, y: -14, duration: 0.25, ease: 'power2.in' }, wann).set([g.frage, g.antwort], { y: 0 }, wann + 0.27);
+	/** Scheibe federt */
+	const federn = (wann: number, kraft = 3) => tl.fromTo(scheibe, { scale: 0.86 }, { scale: 1, duration: 0.6, ease: `back.out(${kraft})`, ...spaeter }, wann);
+	const klingeln = (wann: number) => tl.to(telefon, { keyframes: { rotation: [0, -20, 18, -16, 14, -8, 0] }, duration: 0.6, ease: 'none' }, wann);
+	/** Tonwellen laufen von … bis */
+	const sprechen = (von: number, bis: number) =>
+		balken.forEach((b, i) => {
+			const takt = 0.2 + (i % 3) * 0.05;
+			tl.to(b, { scaleY: 1, duration: takt, ease: 'sine.inOut', yoyo: true, repeat: Math.floor((bis - von) / takt) - 1 }, von);
+		});
+	return { s, tl, kopf, scheibe, telefon, ton, fertig, anzahl, balken, hoefe, gespraeche, wechsel, welle, blase, blasenWeg, federn, klingeln, sprechen };
+}
+type Rahmen = ReturnType<typeof rahmen>;
+
+/* KI-Telefonagent: drei verpasste Anrufe, dann geht der KI-Agent ran, spricht mit jedem, und das Ergebnis fliegt in die Liste. */
+function anruf({ s, tl, kopf, scheibe, telefon, ton, fertig, anzahl, balken, hoefe, gespraeche, wechsel, welle, blase, blasenWeg, federn, klingeln, sprechen }: Rahmen) {
+	const texte = alle('[data-texte] > *', s), anrufe = alle('[data-anruf]', s);
+	const mitte = () => s.offsetHeight / 2 - scheibe.offsetHeight / 2;
+
+	/* Anfang: nur das Telefon, mitten in den Ringen */
+	tl.set(kopf, { y: mitte, opacity: 0, scale: 0.8 }, 0)
+		.set(scheibe, { backgroundColor: '#ffffff', scale: 1 }, 0)
+		.set([...anrufe, anzahl, ...hoefe, ton, fertig, ...texte], { opacity: 0 }, 0)
+		.set([telefon, texte[0]], { opacity: 1, y: 0, scale: 1 }, 0)
+		.set(alle('[data-alt]', s), { opacity: 1, y: 0 }, 0)
+		.set(alle('[data-neu]', s), { opacity: 0 }, 0)
+		.set(balken, { scaleY: 0.25 }, 0)
+		.to(kopf, { opacity: 1, scale: 1, duration: 0.45, ease: 'back.out(1.8)' }, 0.02);
+
+	/* Es klingelt, niemand geht ran: Die Anrufe fliegen abwechselnd von links und rechts herein */
+	let t = 0.4;
+	anrufe.forEach((a, i) => {
+		klingeln(t);
+		welle(t, 1.8);
+		if (!i) tl.to(kopf, { y: 0, duration: 0.6, ease: 'power3.inOut' }, t + 0.55);
+		t += i ? 0.5 : 0.95;
+		tl.set(anzahl, { textContent: i + 1, opacity: 1 }, t)
+			.fromTo(anzahl, { scale: i ? 1.6 : 0 }, { scale: 1, ease: 'back.out(2.5)', ...spaeter }, t)
+			.fromTo(a, { opacity: 0, x: i % 2 ? 70 : -70, rotation: i % 2 ? 4 : -4, scale: 1 }, { opacity: 1, x: 0, rotation: 0, duration: 0.55, ease: 'back.out(1.6)', ...spaeter }, t);
+		t += 0.3;
+	});
+
+	/* Der KI-Agent geht ran */
+	t += 0.55;
+	tl.to(anzahl, { scale: 0, duration: 0.25, ease: 'back.in(2)' }, t)
+		.to(scheibe, { backgroundColor: '#80d68d', duration: 0.3 }, t);
+	federn(t);
+	wechsel([telefon, texte[0]], [ton, texte[1]], t);
+	tl.to(anrufe, { opacity: 0.6 }, t);
+	const start = t;
+	t += 0.4;
+
+	/* Frage, Antwort, Ergebnis: eins nach dem anderen */
+	anrufe.forEach((a, i) => {
+		const { frage, antwort, flieger } = gespraeche[i];
+		tl.to(a, { opacity: 1, scale: 1.04 }, t);
+		blase(frage, 24, t);
+		blase(antwort, -24, t + 0.7);
+		welle(t + 0.7);
+		/* Der Bogen entsteht, weil x und y verschieden beschleunigen */
+		const los = t + 1.9;
+		tl.fromTo(flieger, { opacity: 0, scale: 0.3, x: 0, y: 0, rotation: -30 }, { opacity: 1, scale: 1, duration: 0.25, ease: 'back.out(2)', ...spaeter }, los)
+			.to(flieger, { x: () => a.offsetWidth / 2 - 60, duration: 0.55, ease: 'power1.out' }, los + 0.2)
+			.to(flieger, { y: () => a.offsetTop + a.offsetHeight / 2 - scheibe.offsetHeight / 2, rotation: 0, duration: 0.55, ease: 'power2.in' }, los + 0.2)
+			.to(flieger, { opacity: 0, scale: 0.5, duration: 0.15 }, los + 0.72);
+		wechsel(alle('[data-alt]', a), alle('[data-neu]', a), los + 0.5);
+		tl.fromTo(alle('[data-neu]', a)[1], { scale: 0.7 }, { scale: 1, duration: 0.5, ease: 'back.out(3)', ...spaeter }, los + 0.7)
+			.to(a, { scale: 1, duration: 0.5, ease: 'back.out(3)' }, los + 0.75);
+		blasenWeg(gespraeche[i], los + 0.55);
+		t = los + 0.85;
+	});
+	sprechen(start, t);
+
+	/* Fertig: Haken, einmal durch die Liste hüpfen, kurz stehen lassen, dann von vorn */
+	wechsel([ton, texte[1]], [fertig, texte[2]], t);
+	federn(t + 0.15, 3.5);
+	tl.to(anrufe, { keyframes: { y: [0, -9, 0] }, duration: 0.45, ease: 'sine.inOut', stagger: 0.1 }, t + 0.25);
+	welle(t + 0.2, 3, true);
+	tl.to([kopf, ...anrufe], { opacity: 0, y: '-=14', duration: 0.4, ease: 'power2.in', stagger: 0.05 }, t + 2.8)
+		.set(anrufe, { y: 0 });
+}
+
+/* KI-Rückrufagent: Anfragen fallen als Stapel herein, der KI-Agent ruft an, und jede Karte wird zum Eintrag in der Woche. */
+function rueckruf({ s, tl, kopf, scheibe, telefon, ton, fertig, balken, hoefe, gespraeche, wechsel, welle, blase, blasenWeg, federn, klingeln, sprechen }: Rahmen) {
+	const karten = alle('[data-anfrage]', s), eintraege = alle('[data-eintrag]', s), schluss = s.querySelector('[data-schluss]')!, woche = s.querySelector<HTMLElement>('[data-woche]')!;
+	/* Mitte des Eintrags, gemessen von der Mitte der Karte */
+	const weg = (k: HTMLElement, e: HTMLElement) => {
+		const von = k.parentElement!.getBoundingClientRect(), ziel = e.parentElement!.getBoundingClientRect();
+		return { x: ziel.left + ziel.width / 2 - von.left - von.width / 2, y: ziel.top + ziel.height / 2 - von.top - von.height / 2 };
+	};
+	/* Platz im Stapel: 0 liegt vorn */
+	const platz = (n: number) => ({ y: n * 9, scale: 1 - n * 0.06 });
+
+	tl.set([...karten, ...eintraege, ...hoefe, ton, fertig, schluss], { opacity: 0 }, 0)
+		.set(karten, { x: 0, rotation: 0 }, 0)
+		.set(alle('[data-alt]', s), { opacity: 1, y: 0 }, 0)
+		.set(alle('[data-neu]', s), { opacity: 0 }, 0)
+		.set(scheibe, { backgroundColor: '#ffffff' }, 0)
+		.set(telefon, { opacity: 1, y: 0, rotation: 0 }, 0)
+		.set(balken, { scaleY: 0.25 }, 0)
+		.set(woche, { y: 0 }, 0)
+		.fromTo([kopf, woche], { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.5, ease: 'back.out(1.6)', stagger: 0.1, ...spaeter }, 0.02);
+
+	/* Drei Anfragen fallen übereinander, die erste liegt am Ende vorn */
+	let t = 0.5;
+	karten.forEach((_, i) => {
+		const n = karten.length - 1 - i;
+		tl.fromTo(karten[n], { opacity: 0, y: -90, rotation: i % 2 ? 9 : -9, scale: 1.05 }, { opacity: 1, rotation: 0, ...platz(n), duration: 0.55, ease: 'back.out(1.4)', ...spaeter }, t);
+		t += 0.28;
+	});
+	t += 0.45;
+
+	karten.forEach((k, i) => {
+		/* Wählen */
+		if (i) {
+			wechsel(ton, telefon, t);
+			karten.slice(i).forEach((r, n) => tl.to(r, { ...platz(n), ease: 'back.out(1.8)', duration: 0.45 }, t));
+		}
+		t += 0.15;
+		klingeln(t);
+		welle(t, 2);
+		wechsel(alle('[data-alt]', k), alle('[data-neu]', k), t);
+
+		/* Abgenommen */
+		t += 0.7;
+		if (!i) tl.to(scheibe, { backgroundColor: '#80d68d', duration: 0.3 }, t);
+		federn(t);
+		wechsel(telefon, ton, t);
+		const { frage, antwort } = gespraeche[i];
+		blase(antwort, -24, t + 0.1);
+		welle(t + 0.1);
+		blase(frage, 24, t + 0.95);
+
+		/* Die Karte schrumpft im Flug und wird zum Eintrag */
+		const los = t + 2.05, e = eintraege[i];
+		tl.to(k, { y: '-=10', duration: 0.18, ease: 'power2.out' }, los - 0.05)
+			.to(k, { x: () => weg(k, e).x, rotation: 0, duration: 0.5, ease: 'power1.in' }, los + 0.13)
+			.to(k, { y: () => weg(k, e).y, scale: 0.16, duration: 0.5, ease: 'power2.in' }, los + 0.13)
+			.to(k, { opacity: 0, duration: 0.12 }, los + 0.55)
+			.fromTo(e, { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.55, ease: 'back.out(2.6)', ...spaeter }, los + 0.58)
+			.to(woche, { keyframes: { y: [0, 5, 0] }, duration: 0.35, ease: 'sine.inOut' }, los + 0.6);
+		blasenWeg(gespraeche[i], los + 0.35);
+		sprechen(t + 0.2, los + 0.6);
+		t = los + 0.85;
+	});
+
+	/* Fertig */
+	wechsel(ton, fertig, t);
+	tl.fromTo(schluss, { opacity: 0, y: 14, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.5, ease: 'back.out(1.8)', ...spaeter }, t + 0.1);
+	federn(t + 0.15, 3.5);
+	tl.to(eintraege, { keyframes: { y: [0, -7, 0] }, duration: 0.45, ease: 'sine.inOut', stagger: 0.1 }, t + 0.3);
+	welle(t + 0.2, 3, true);
+	tl.to([kopf, schluss, woche], { opacity: 0, duration: 0.4, ease: 'power2.in', stagger: 0.05 }, t + 2.8);
+}
+
+const szenen: Record<string, (r: Rahmen) => void> = { anruf, rueckruf };
+
+export function starteSzene(s: HTMLElement) {
+	const r = rahmen(s);
+	szenen[s.dataset.szene!](r);
+	(s as any).ablauf = r.tl;
+}

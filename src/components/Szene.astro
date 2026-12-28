@@ -1,0 +1,64 @@
+---
+import Telefon from '@phosphor-icons/core/fill/phone-fill.svg';
+import Haken from '@phosphor-icons/core/bold/check-bold.svg';
+/**
+ * Rahmen der Motion Designs in den Lösungskarten: Ringe, KI-Agent in der Mitte oben, Gespräche links und rechts.
+ * Das Markup zeigt immer den fertigen Endstand (auch ohne Animationen). Die Abläufe stehen in scripts/szenen.ts.
+ */
+interface Props {
+	/** Name des Ablaufs in szenen.ts */
+	art: string;
+	/** Beschreibung für Screenreader */
+	label: string;
+	/** Zeilen unter dem KI-Agenten, die letzte bleibt stehen */
+	texte?: string[];
+	/** Zähler an der Scheibe */
+	anzahl?: number;
+	/** Links der Kunde, rechts der KI-Agent */
+	gespraeche: (readonly [kunde: string, agent: string, Zeichen?: typeof Haken])[];
+}
+const { art, label, texte = [], anzahl, gespraeche } = Astro.props;
+---
+
+<svg class="ringe" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="50" cy="50" r="46" /><circle cx="50" cy="50" r="22" /></svg>
+<div data-szene={art} class="relative w-full max-w-[28rem]" role="img" aria-label={label}>
+	<div data-kopf class="mb-6 flex flex-col items-center gap-3.5">
+		<div class="relative">
+			<span data-hof class="hof"></span><span data-hof class="hof"></span>
+			<span data-scheibe class="scheibe tausch">
+				<span data-telefon class="alt"><Telefon width="38" height="38" fill="currentColor" /></span>
+				<span data-ton class="alt wellen">{[0.55, 0.9, 1, 0.75, 0.5].map((h) => <i style={`height:${h * 100}%`} />)}</span>
+				<span data-fertig><Haken width="36" height="36" fill="currentColor" /></span>
+			</span>
+			{anzahl && <b data-anzahl class="anzahl alt">{anzahl}</b>}
+		</div>
+		{texte.length > 0 && <p class="tausch text-center text-xl font-bold leading-tight tracking-[-0.015em]" data-texte>{texte.map((t, i) => <span class:list={[i < texte.length - 1 && 'alt']}>{t}</span>)}</p>}
+	</div>
+	{gespraeche.map(([kunde, agent, Zeichen]) => (
+		<div data-gespraech class="contents">
+			<p class="blase links alt">{kunde}</p>
+			<p class="blase rechts alt">{agent}</p>
+			{Zeichen && <span class="flieger alt"><Zeichen width="22" height="22" fill="currentColor" /></span>}
+		</div>
+	))}
+	<slot />
+</div>
+
+<style is:global>
+	.ringe:has(+ [data-szene]) { position: absolute; left: 50%; top: 50%; width: 130%; max-width: none; translate: -50% -50%; color: rgb(30 30 30 / 0.1); }
+	/* Alter und neuer Stand liegen übereinander, so verrutscht beim Wechsel nichts */
+	[data-szene] .tausch { display: grid; }
+	[data-szene] .tausch > * { grid-area: 1 / 1; min-width: 0; }
+	[data-szene] .alt { opacity: 0; }
+	[data-szene] .scheibe { position: relative; width: 5.5rem; height: 5.5rem; place-items: center; border-radius: 50%; background: var(--color-gruen); }
+	[data-szene] .hof { position: absolute; inset: 0; border-radius: 50%; background: var(--color-paper); opacity: 0; }
+	/* Gespräch links und rechts vom KI-Agenten */
+	[data-szene] .blase { position: absolute; top: 2.75rem; width: max-content; max-width: min(11rem, calc(50% - 3.5rem)); translate: 0 -50%; border-radius: 1rem; padding: 0.55rem 0.8rem; font-size: 0.8125rem; font-weight: 500; line-height: 1.25; text-wrap: balance; }
+	[data-szene] .links { right: calc(50% + 3.5rem); border-bottom-left-radius: 0.25rem; background: var(--color-paper); }
+	[data-szene] .rechts { left: calc(50% + 3.5rem); border-bottom-left-radius: 0.25rem; background: var(--color-ink); color: var(--color-paper); }
+	@media (min-width: 1024px) { [data-szene] .blase { max-width: 11.5rem; font-size: 0.9375rem; } }
+	[data-szene] .flieger { position: absolute; left: calc(50% - 1.375rem); top: 1.375rem; z-index: 1; display: grid; width: 2.75rem; height: 2.75rem; place-items: center; border-radius: 50%; background: var(--color-gelb); }
+	[data-szene] .wellen { display: flex; align-items: center; gap: 4px; height: 2.25rem; }
+	[data-szene] .wellen i { width: 5px; border-radius: 5px; background: var(--color-ink); }
+	[data-szene] .anzahl { position: absolute; right: -0.25rem; top: -0.25rem; display: grid; width: 2rem; height: 2rem; place-items: center; border-radius: 50%; background: var(--color-rot); font-size: 1rem; line-height: 1; }
+</style>

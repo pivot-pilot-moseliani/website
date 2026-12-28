@@ -2,6 +2,7 @@
 import Bild from './Bild.astro';
 import Demo from './Demo.astro';
 import Anrufszene from './Anrufszene.astro';
+import Rueckrufszene from './Rueckrufszene.astro';
 import Extern from '@phosphor-icons/core/bold/arrow-square-out-bold.svg';
 import { loesungen } from '../daten';
 import { loesungenSv } from '../sachverstaendige';
@@ -42,7 +43,7 @@ const farben = { blau: 'var(--color-blau-hell)', gelb: 'var(--color-gelb-hell)',
 							) : <a href={`/${l.slug}/`} class="link mt-6 text-lg">Zum {l.zum}</a>}
 						</div>
 						<div class:list={['relative grid min-h-[23rem] place-items-center overflow-hidden rounded-t-2xl p-4 md:p-10 lg:my-3 lg:rounded-xl', i % 2 ? 'lg:order-first lg:ml-3' : 'lg:mr-3']} style={`background:var(--color-${l.farbe})`}>
-							{l.demo === 'anruf' ? <Anrufszene sv={sv} beide={beide} /> : (
+							{l.demo === 'anruf' ? <Anrufszene sv={sv} beide={beide} /> : l.demo === 'rueckruf' ? <Rueckrufszene sv={sv} beide={beide} /> : (
 								<>
 									<Bild id={fuerSv(i) ? `sv-${l.demo}` : l.demo} alt={beide ? l.ein : l.seoTitel} mass="1600 × 1600 px" farbe={`var(--color-${l.farbe})`} class="absolute inset-0" />
 									<div class="relative flex w-full justify-center"><Demo art={l.demo} sv={fuerSv(i)} /></div>
