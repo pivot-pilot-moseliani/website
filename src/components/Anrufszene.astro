@@ -1,23 +1,27 @@
 ---
 import Telefon from '@phosphor-icons/core/fill/phone-fill.svg';
 import Haken from '@phosphor-icons/core/bold/check-bold.svg';
+import Dokument from '@phosphor-icons/core/bold/file-text-bold.svg';
+import Termin from '@phosphor-icons/core/bold/calendar-check-bold.svg';
+import Notiz from '@phosphor-icons/core/bold/note-pencil-bold.svg';
 /**
- * Szene des KI-Telefonagenten: Anrufe werden verpasst, der KI-Agent geht ran, alle sind erledigt.
+ * Szene des KI-Telefonagenten: Anrufe werden verpasst, der KI-Agent geht ran, spricht mit jedem,
+ * und das Ergebnis fliegt in die Liste.
  * Das Markup zeigt den fertigen Endstand (auch ohne Animationen). Der Ablauf steht in scripts/motion.ts.
  * Alle Namen sind erfunden.
  */
 interface Props { /** Beispiele für Immobiliengutachter */ sv?: boolean; /** Beispiele aus beiden Berufen */ beide?: boolean }
 const { sv = false, beide = false } = Astro.props;
 const makler = [
-	['Lena Vogt', '14:02', 'Möchte ein Exposé', 'Exposé verschickt'],
-	['Familie Brandt', '14:10', 'Möchte besichtigen', 'Termin notiert'],
-	['Jens Krüger', '14:25', 'Möchte verkaufen', 'Rückruf notiert'],
-];
+	['Lena Vogt', '14:02', 'Möchte ein Exposé', 'Exposé verschickt', 'Ist die Wohnung noch frei?', 'Ja. Ich schicke Ihnen das Exposé.', Dokument],
+	['Familie Brandt', '14:10', 'Möchte besichtigen', 'Termin notiert', 'Können wir sie ansehen?', 'Gern. Welcher Tag passt Ihnen?', Termin],
+	['Jens Krüger', '14:25', 'Möchte verkaufen', 'Rückruf notiert', 'Ich möchte mein Haus verkaufen.', 'Wann erreichen wir Sie?', Notiz],
+] as const;
 const gutachter = [
-	['Petra Lorenz', '14:25', 'Braucht ein Gutachten', 'Anfrage notiert'],
-	['Familie Yilmaz', '14:10', 'Ortstermin verschieben', 'Termin notiert'],
-	['Kanzlei Seidel', '14:02', 'Stand des Gutachtens', 'Rückruf notiert'],
-];
+	['Petra Lorenz', '14:25', 'Braucht ein Gutachten', 'Anfrage notiert', 'Ich brauche ein Gutachten.', 'Gern. Wo liegt das Haus?', Notiz],
+	['Familie Yilmaz', '14:10', 'Ortstermin verschieben', 'Termin notiert', 'Geht auch ein anderer Tag?', 'Ja. Welcher passt Ihnen?', Termin],
+	['Kanzlei Seidel', '14:02', 'Stand des Gutachtens', 'Rückruf notiert', 'Wie weit ist das Gutachten?', 'Wann erreichen wir Sie?', Notiz],
+] as const;
 const anrufe = sv ? gutachter.toReversed() : beide ? [makler[0], makler[1], gutachter[0]] : makler;
 ---
 
@@ -25,7 +29,7 @@ const anrufe = sv ? gutachter.toReversed() : beide ? [makler[0], makler[1], guta
 <div data-anrufszene class="relative w-full max-w-[28rem]" role="img" aria-label="Beispiel: Drei verpasste Anrufe. Der KI-Agent geht ran und erledigt jeden davon.">
 	<div data-kopf class="mb-6 flex flex-col items-center gap-3.5">
 		<div class="relative">
-			<span data-hof class="hof"></span>
+			<span data-hof class="hof"></span><span data-hof class="hof"></span>
 			<span data-scheibe class="scheibe tausch">
 				<span data-telefon class="alt"><Telefon width="38" height="38" fill="currentColor" /></span>
 				<span data-ton class="alt wellen">{[0.55, 0.9, 1, 0.75, 0.5].map((h) => <i style={`height:${h * 100}%`} />)}</span>
@@ -37,6 +41,13 @@ const anrufe = sv ? gutachter.toReversed() : beide ? [makler[0], makler[1], guta
 			<span class="alt">Sie sind im Termin</span><span class="alt">Ihr KI-Agent geht ran</span><span>Alle Anrufe beantwortet</span>
 		</p>
 	</div>
+	{anrufe.map(([, , , , frage, antwort, Zeichen]) => (
+		<div data-gespraech class="contents">
+			<p class="blase links alt">{frage}</p>
+			<p class="blase rechts alt">{antwort}</p>
+			<span class="flieger alt"><Zeichen width="22" height="22" fill="currentColor" /></span>
+		</div>
+	))}
 	<div class="grid gap-2">
 		{anrufe.map(([name, zeit, anliegen, ergebnis]) => (
 			<div data-anruf class="flex items-center justify-between gap-2 rounded-lg bg-paper px-3 py-3 min-[360px]:px-4 text-[0.9375rem] leading-snug">
@@ -60,6 +71,12 @@ const anrufe = sv ? gutachter.toReversed() : beide ? [makler[0], makler[1], guta
 	.alt { opacity: 0; }
 	.scheibe { position: relative; width: 5.5rem; height: 5.5rem; place-items: center; border-radius: 50%; background: var(--color-gruen); }
 	.hof { position: absolute; inset: 0; border-radius: 50%; background: var(--color-paper); opacity: 0; }
+	/* Gespräch links und rechts vom KI-Agenten */
+	.blase { position: absolute; top: 2.75rem; width: max-content; max-width: min(11rem, calc(50% - 3.5rem)); translate: 0 -50%; border-radius: 1rem; padding: 0.55rem 0.8rem; font-size: 0.8125rem; font-weight: 500; line-height: 1.25; text-wrap: balance; }
+	.links { right: calc(50% + 3.5rem); border-bottom-left-radius: 0.25rem; background: var(--color-paper); }
+	.rechts { left: calc(50% + 3.5rem); border-bottom-left-radius: 0.25rem; background: var(--color-ink); color: var(--color-paper); }
+	@media (min-width: 1024px) { .blase { max-width: 11.5rem; font-size: 0.9375rem; } }
+	.flieger { position: absolute; left: calc(50% - 1.375rem); top: 1.375rem; z-index: 1; display: grid; width: 2.75rem; height: 2.75rem; place-items: center; border-radius: 50%; background: var(--color-gelb); }
 	.wellen { display: flex; align-items: center; gap: 4px; height: 2.25rem; }
 	.wellen i { width: 5px; border-radius: 5px; background: var(--color-ink); }
 	.anzahl { position: absolute; right: -0.25rem; top: -0.25rem; display: grid; width: 2rem; height: 2rem; place-items: center; border-radius: 50%; background: var(--color-rot); font-size: 1rem; line-height: 1; }
