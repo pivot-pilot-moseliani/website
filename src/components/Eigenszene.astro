@@ -33,9 +33,9 @@ const breiten = [92, 78, 88, 70, 84];
 	Arbeit={Lesen}
 >
 	<div class="relative isolate grid grid-cols-2 gap-3 md:gap-5">
-		<div class="tausch">
+		<div class="tausch isolate">
 			{dokumente.map((werte, n) => (
-				<div data-pdf class:list={['papier overflow-hidden', n < anzahl - 1 && 'alt']} style={`z-index:${anzahl - n}`}>
+				<div data-pdf class="papier overflow-hidden" style={`z-index:${n - anzahl};transform:rotate(${[-2.5, 2, -1.5, 2.5, 0][n]}deg)`}>
 					<p class="kopfzeile"><Pdf width="18" height="18" fill="currentColor" /><span class="truncate">{datei}.pdf</span></p>
 					{felder.map(([, vor, nach], i) => (
 						<><i class="strich" style={`width:${breiten[(i + n) % 5]}%`} /><p class="whitespace-nowrap">{vor}<b data-marke class="marke">{werte[i]}</b>{nach}</p></>

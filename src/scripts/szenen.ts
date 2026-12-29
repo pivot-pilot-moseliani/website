@@ -266,12 +266,14 @@ function post({ s, tl, kopf, scheibe, telefon, ton, fertig, anzahl, hoefe, wechs
 }
 
 /* Persönlicher KI-Agent, Beispiel Daten übertragen: Er liest das oberste PDF und überträgt die Werte. Dann geht es
-   weg, darunter liegt das nächste, schon markiert, und die Vorlage füllt sich neu. */
+   unter den Stapel, darauf liegt das nächste, schon markiert, und die Vorlage füllt sich neu. */
 function eigen({ s, tl, kopf, scheibe, telefon, ton, fertig, anzahl, hoefe, wechsel, welle, federn, klingeln }: Rahmen) {
 	const eins = (n: string) => s.querySelector<HTMLElement>(`[data-${n}]`)!;
 	const [vorlage, strahl, ok] = ['vorlage', 'strahl', 'ok'].map(eins);
 	const texte = alle('[data-texte] > *', s), pdfs = alle('[data-pdf]', s), felder = alle('[data-feld]', s), chips = alle('[data-chip]', s);
 	const marken = pdfs.map((p) => alle('[data-marke]', p)), werte = felder.map((f) => alle('[data-wert]', f));
+	/* Schräglage im Stapel */
+	const neigung = [0, -2.5, 2, -1.5, 2.5];
 	/* Mitte eines Elements innerhalb der Szene */
 	const ort = (e: HTMLElement) => {
 		let x = e.offsetWidth / 2, y = e.offsetHeight / 2;
@@ -283,7 +285,7 @@ function eigen({ s, tl, kopf, scheibe, telefon, ton, fertig, anzahl, hoefe, wech
 		felder.forEach((f, i) => {
 			const c = chips[n * felder.length + i], los = wann + i * abstand, an = los + 0.12 + dauer;
 			const von = () => ort(marken[n][i]), nach = () => ort(werte[i][n]);
-			tl.fromTo(c, { opacity: 0, scale: 0.8, x: () => von().x, y: () => von().y }, { opacity: 1, scale: 1.1, duration: 0.12, ...spaeter }, los)
+			tl.fromTo(c, { opacity: 0, scale: 0.8, x: () => von().x, y: () => von().y }, { opacity: 1, scale: 1.1, x: () => von().x, y: () => von().y, duration: 0.12, ...spaeter }, los)
 				.to(c, { x: () => nach().x, duration: dauer, ease: 'power1.inOut' }, los + 0.12)
 				.to(c, { keyframes: [{ y: () => Math.min(von().y, nach().y) - 26, duration: dauer / 2, ease: 'power2.out' }, { y: () => nach().y, duration: dauer / 2, ease: 'power2.in' }] }, los + 0.12)
 				.to(c, { opacity: 0, scale: 0.9, duration: 0.12 }, an)
@@ -298,12 +300,13 @@ function eigen({ s, tl, kopf, scheibe, telefon, ton, fertig, anzahl, hoefe, wech
 		.set(marken.flat(), { backgroundColor: 'rgba(248,211,92,0)' }, 0)
 		.set(anzahl, { textContent: pdfs.length }, 0)
 		.set(chips, { xPercent: -50, yPercent: -50 }, 0)
+		.set(pdfs, { xPercent: 0, zIndex: (n) => pdfs.length - n }, 0)
 		.fromTo([kopf, vorlage], { opacity: 0, scale: 0.9, y: 0 }, { opacity: 1, scale: 1, duration: 0.45, ease: 'back.out(1.6)', stagger: 0.1, ...spaeter }, 0.02);
 
 	/* Der Stapel wächst, das erste Dokument landet zuoberst */
 	let t = 0.4;
 	[...pdfs.keys()].reverse().forEach((n) => {
-		tl.fromTo(pdfs[n], { opacity: 0, x: 0, y: -40, rotation: n % 2 ? 10 : -10 }, { opacity: 1, y: 0, rotation: [0, -2.5, 2, -1.5, 2.5][n], duration: 0.45, ease: 'back.out(1.3)', ...spaeter }, t);
+		tl.fromTo(pdfs[n], { opacity: 0, y: -40, rotation: n % 2 ? 10 : -10 }, { opacity: 1, y: 0, rotation: neigung[n], duration: 0.45, ease: 'back.out(1.3)', ...spaeter }, t);
 		t += 0.16;
 	});
 	tl.fromTo(anzahl, { opacity: 1, scale: 0 }, { opacity: 1, scale: 1, ease: 'back.out(2.5)', ...spaeter }, t);
@@ -333,10 +336,12 @@ function eigen({ s, tl, kopf, scheibe, telefon, ton, fertig, anzahl, hoefe, wech
 	t += 0.2;
 	pdfs.forEach((p, n) => {
 		if (n) {
-			tl.to(pdfs[n - 1], { x: -70, y: -34, rotation: -12, duration: 0.42, ease: 'power2.in' }, t)
-				.to(pdfs[n - 1], { opacity: 0, duration: 0.2, ease: 'none' }, t + 0.22)
+			/* Nach links heraus, ganz neben dem Stapel nach hinten sortiert, dann darunter */
+			tl.to(pdfs[n - 1], { xPercent: -104, rotation: -7, duration: 0.32, ease: 'power2.inOut' }, t)
+				.set(pdfs[n - 1], { zIndex: -n }, t + 0.32)
+				.to(pdfs[n - 1], { xPercent: 0, rotation: neigung[n], duration: 0.36, ease: 'power2.inOut' }, t + 0.32)
 				.to(p, { rotation: 0, duration: 0.35, ease: 'back.out(2)' }, t + 0.2);
-			t += 0.42;
+			t += 0.36;
 		}
 		const abstand = n ? 0.05 : 0.4, dauer = n ? 0.4 : 0.56;
 		uebertragen(n, t, abstand, dauer);
@@ -353,7 +358,7 @@ function eigen({ s, tl, kopf, scheibe, telefon, ton, fertig, anzahl, hoefe, wech
 	federn(t + 0.15, 3.5);
 	tl.to(felder, { keyframes: { x: [0, 6, 0] }, duration: 0.4, ease: 'sine.inOut', stagger: 0.07 }, t + 0.25);
 	welle(t + 0.2, 3, true);
-	tl.to([kopf, pdfs[pdfs.length - 1], vorlage], { opacity: 0, duration: 0.4, ease: 'power2.in' }, t + 2.8);
+	tl.to([kopf, ...pdfs, vorlage], { opacity: 0, duration: 0.4, ease: 'power2.in' }, t + 2.8);
 }
 
 const szenen: Record<string, (r: Rahmen) => void> = { anruf, rueckruf, post, eigen };
