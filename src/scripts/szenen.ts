@@ -13,7 +13,9 @@ function rahmen(s: HTMLElement) {
 		const [frage, antwort, flieger] = [...g.children] as HTMLElement[];
 		return { frage, antwort, flieger };
 	});
-	const tl = gsap.timeline({ repeat: -1, repeatDelay: 0.3, defaults: { duration: 0.4, ease: 'power3.out' }, scrollTrigger: { trigger: s, start: 'top 80%', end: 'bottom top', toggleActions: 'play pause resume pause' } });
+	/* Stehen mehrere Szenen nebeneinander, starten alle zusammen */
+	const gruppe = matchMedia('(min-width: 1024px)').matches ? s.closest('[data-szenen]') : null;
+	const tl = gsap.timeline({ repeat: -1, repeatDelay: 0.3, defaults: { duration: 0.4, ease: 'power3.out' }, scrollTrigger: { trigger: gruppe ?? s, start: 'top 80%', end: 'bottom top', toggleActions: 'play pause resume pause' } });
 
 	/** Alter Stand geht nach oben weg, neuer kommt von unten */
 	const wechsel = (weg: Element | Element[], her: Element | Element[], wann: number) =>

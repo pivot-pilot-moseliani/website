@@ -66,5 +66,5 @@ const breiten = [92, 78, 88, 70, 84];
 	.feld { display: flex; align-items: center; justify-content: space-between; gap: 0.4rem; height: 1.95rem; margin-top: 0.3rem; border-radius: 0.5rem; background: var(--color-surface-alt); padding-inline: 0.6rem; }
 	.ok { position: absolute; right: -0.4rem; top: -0.5rem; display: grid; width: 1.75rem; height: 1.75rem; place-items: center; border-radius: 50%; background: var(--color-gruen); }
 	.chip { position: absolute; left: 0; top: 0; z-index: 2; border-radius: 0.5rem; background: var(--color-gelb); padding: 0.25rem 0.55rem; font-size: 0.875rem; line-height: 1.2; white-space: nowrap; box-shadow: 0 6px 16px rgb(30 30 30 / 0.18); }
-	@media (min-width: 640px) { .papier { padding: 1rem 1.1rem 1.1rem; font-size: 0.9375rem; } .feld { height: 2.15rem; } }
+	@container szene (min-width: 24rem) { .papier { padding: 1rem 1.1rem 1.1rem; font-size: 0.9375rem; } .feld { height: 2.15rem; } }
 </style>

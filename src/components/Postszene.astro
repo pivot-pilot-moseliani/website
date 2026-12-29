@@ -72,5 +72,5 @@ const antwort = sv
 	.fach b { position: absolute; right: -0.25rem; top: -0.4rem; display: grid; min-width: 1.6rem; height: 1.6rem; place-items: center; border-radius: 1rem; background: var(--color-ink); color: var(--color-paper); font-size: 0.8125rem; }
 	.zeiger { position: absolute; right: 1.1rem; top: 1.7rem; z-index: 2; fill: var(--color-ink); stroke: var(--color-paper); stroke-width: 10; }
 	.fort { position: absolute; right: 1.6rem; top: 0.6rem; z-index: 1; display: grid; width: 2.5rem; height: 2.5rem; place-items: center; border-radius: 50%; background: var(--color-gelb); }
-	@media (min-width: 640px) { .mail { left: calc(50% - 6.5rem); width: 13rem; font-size: 0.875rem; } .fach { font-size: 0.9375rem; } }
+	@container szene (min-width: 24rem) { .mail { left: calc(50% - 6.5rem); width: 13rem; font-size: 0.875rem; } .fach { font-size: 0.9375rem; } }
 </style>

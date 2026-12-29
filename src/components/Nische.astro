@@ -2,6 +2,7 @@
 import Pfeil from '@phosphor-icons/core/bold/arrow-right-bold.svg';
 import Unterseite from './Unterseite.astro';
 import Punkte from './Punkte.astro';
+import Agentenszene from './Agentenszene.astro';
 import { fragen, nischen, type Frage } from '../daten';
 /** Übersichtsseite einer Zielgruppe: Situationen aus dem Alltag führen zum passenden KI-Agenten. */
 type Icon = typeof import('@phosphor-icons/core/bold/question-bold.svg').default;
@@ -38,15 +39,18 @@ const kosten = fragen.find((x) => /kostet/.test(x.f))!;
 >
 	<section aria-labelledby="alltag">
 		<div class="wrap mb-10 md:mb-14"><h2 id="alltag" class="h2" data-auf>{alltag} <b>kennen Sie das?</b></h2></div>
-		<ul class="grid gap-2 px-2 md:gap-3 md:px-3 lg:grid-cols-2">
+		<ul class="grid gap-2 px-2 md:gap-3 md:px-3 lg:grid-cols-2" data-szenen>
 			{nische.liste.map((l, i) => (
 				<li data-auf>
-					<a href={`/${l.slug}/`} class="group flex h-full flex-col justify-between gap-12 rounded-2xl p-6 md:min-h-96 md:p-10 lg:p-12" style={`background:var(--color-${l.farbe}-hell)`}>
+					<a href={`/${l.slug}/`} class="group grid h-full overflow-hidden rounded-2xl xl:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)]" style={`background:var(--color-${l.farbe}-hell)`}>
+						<span class="flex flex-col justify-between gap-10 p-6 md:p-10 xl:p-8 xl:pr-4">
 						<span>
-							<b class="mittel block max-w-[18ch] text-balance">{situationen[i][0]}</b>
-							<span class="mt-4 block max-w-[42ch] text-lg leading-normal md:text-xl md:leading-normal">{situationen[i][1]}</span>
+							<b class="mittel block max-w-[18ch] text-balance xl:text-[min(1.85vw,2.25rem)]!">{situationen[i][0]}</b>
+							<span class="mt-4 block max-w-[42ch] text-lg leading-normal md:max-xl:text-xl md:max-xl:leading-normal">{situationen[i][1]}</span>
 						</span>
-						<span class="flex items-center gap-4 text-lg font-semibold md:text-xl"><span class="grid size-12 place-items-center rounded-full text-2xl transition-transform duration-500 ease-sanft group-hover:translate-x-2" style={`background:var(--color-${l.farbe})`} aria-hidden="true"><Pfeil width="22" height="22" fill="currentColor" /></span>{l.kurz}</span>
+						<span class="flex items-center gap-4 text-lg font-semibold leading-tight xl:gap-3 md:max-xl:text-xl"><span class="grid size-12 shrink-0 place-items-center rounded-full text-2xl transition-transform duration-500 ease-sanft group-hover:translate-x-2" style={`background:var(--color-${l.farbe})`} aria-hidden="true"><Pfeil width="22" height="22" fill="currentColor" /></span>{l.kurz}</span>
+						</span>
+						<span class="relative m-2 mt-0 grid min-h-[25rem] place-items-center overflow-hidden rounded-xl px-2 py-4 md:m-3 md:mt-0 md:px-5 xl:mt-3 xl:ml-0" style={`background:var(--color-${l.farbe})`} aria-hidden="true"><Agentenszene art={l.demo} sv={nr === 1} /></span>
 					</a>
 				</li>
 			))}

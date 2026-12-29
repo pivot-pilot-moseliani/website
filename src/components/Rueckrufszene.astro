@@ -54,5 +54,5 @@ const woche = [true, 0, 1, true, false, false, true, false, true, 2];
 	.feld { height: 2.9rem; border-radius: 0.6rem; background: var(--color-surface-alt); }
 	.belegt { background: var(--color-line); }
 	.eintrag { display: flex; height: 100%; flex-direction: column; align-items: center; justify-content: center; border-radius: inherit; font-size: 0.75rem; line-height: 1.2; }
-	@media (min-width: 640px) { .eintrag { font-size: 0.875rem; } .feld { height: 3.25rem; } }
+	@container szene (min-width: 24rem) { .eintrag { font-size: 0.875rem; } .feld { height: 3.25rem; } }
 </style>
