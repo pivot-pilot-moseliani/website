@@ -265,34 +265,46 @@ function post({ s, tl, kopf, scheibe, telefon, ton, fertig, anzahl, hoefe, wechs
 	tl.to([kopf, entwurf, ...faecher], { opacity: 0, duration: 0.4, ease: 'power2.in', stagger: 0.04 }, t + 2.8);
 }
 
-/* Persönlicher KI-Agent, Beispiel Daten übertragen: PDF lesen, Werte in die Vorlage, dann der Rest des Stapels im Schnelldurchlauf. */
+/* Persönlicher KI-Agent, Beispiel Daten übertragen: Er liest das oberste PDF und überträgt die Werte. Dann geht es
+   weg, darunter liegt das nächste, schon markiert, und die Vorlage füllt sich neu. */
 function eigen({ s, tl, kopf, scheibe, telefon, ton, fertig, anzahl, hoefe, wechsel, welle, federn, klingeln }: Rahmen) {
 	const eins = (n: string) => s.querySelector<HTMLElement>(`[data-${n}]`)!;
-	const [pdf, vorlage, strahl, ok] = ['pdf', 'vorlage', 'strahl', 'ok'].map(eins);
-	const texte = alle('[data-texte] > *', s), blaetter = alle('[data-blatt]', s), marken = alle('[data-marke]', s), felder = alle('[data-feld]', s), werte = alle('[data-wert]', s), chips = alle('[data-chip]', s);
-	const menge = Number(anzahl.textContent);
-	const rueber = () => pdf.offsetLeft - vorlage.offsetLeft;
+	const [vorlage, strahl, ok] = ['vorlage', 'strahl', 'ok'].map(eins);
+	const texte = alle('[data-texte] > *', s), pdfs = alle('[data-pdf]', s), felder = alle('[data-feld]', s), chips = alle('[data-chip]', s);
+	const marken = pdfs.map((p) => alle('[data-marke]', p)), werte = felder.map((f) => alle('[data-wert]', f));
 	/* Mitte eines Elements innerhalb der Szene */
 	const ort = (e: HTMLElement) => {
 		let x = e.offsetWidth / 2, y = e.offsetHeight / 2;
 		for (let n: HTMLElement | null = e; n && n !== s; n = n.offsetParent as HTMLElement | null) (x += n.offsetLeft), (y += n.offsetTop);
 		return { x, y };
 	};
+	/** Werte von Dokument n fliegen im Bogen in ihre Felder, alte Werte machen Platz */
+	const uebertragen = (n: number, wann: number, abstand: number, dauer: number) =>
+		felder.forEach((f, i) => {
+			const c = chips[n * felder.length + i], los = wann + i * abstand, an = los + 0.12 + dauer;
+			const von = () => ort(marken[n][i]), nach = () => ort(werte[i][n]);
+			tl.fromTo(c, { opacity: 0, scale: 0.8, x: () => von().x, y: () => von().y }, { opacity: 1, scale: 1.1, duration: 0.12, ...spaeter }, los)
+				.to(c, { x: () => nach().x, duration: dauer, ease: 'power1.inOut' }, los + 0.12)
+				.to(c, { keyframes: [{ y: () => Math.min(von().y, nach().y) - 26, duration: dauer / 2, ease: 'power2.out' }, { y: () => nach().y, duration: dauer / 2, ease: 'power2.in' }] }, los + 0.12)
+				.to(c, { opacity: 0, scale: 0.9, duration: 0.12 }, an)
+				.to(werte[i][n], { opacity: 1, duration: 0.12 }, an - 0.02)
+				.fromTo(f, { scale: 0.94 }, { scale: 1, duration: 0.35, ease: 'back.out(3)', ...spaeter }, an);
+			if (n) tl.to(werte[i][n - 1], { opacity: 0, duration: 0.15 }, an - 0.18);
+		});
 
-	tl.set([kopf, pdf, vorlage, strahl, ok, anzahl, ton, fertig, ...blaetter, ...hoefe, ...texte, ...werte, ...chips], { opacity: 0 }, 0)
+	tl.set([kopf, vorlage, strahl, ok, anzahl, ton, fertig, ...pdfs, ...hoefe, ...texte, ...werte.flat(), ...chips], { opacity: 0 }, 0)
 		.set(scheibe, { backgroundColor: '#ffffff' }, 0)
 		.set([telefon, texte[0]], { opacity: 1, y: 0 }, 0)
-		.set(marken, { backgroundColor: 'rgba(248,211,92,0)' }, 0)
-		.set(blaetter, { x: rueber, y: 0 }, 0)
-		.set(anzahl, { textContent: menge }, 0)
+		.set(marken.flat(), { backgroundColor: 'rgba(248,211,92,0)' }, 0)
+		.set(anzahl, { textContent: pdfs.length }, 0)
 		.set(chips, { xPercent: -50, yPercent: -50 }, 0)
 		.fromTo([kopf, vorlage], { opacity: 0, scale: 0.9, y: 0 }, { opacity: 1, scale: 1, duration: 0.45, ease: 'back.out(1.6)', stagger: 0.1, ...spaeter }, 0.02);
 
-	/* Der Stapel wächst Blatt für Blatt, zuoberst das PDF */
+	/* Der Stapel wächst, das erste Dokument landet zuoberst */
 	let t = 0.4;
-	[...blaetter, pdf].forEach((b, i) => {
-		tl.fromTo(b, { opacity: 0, y: -40, rotation: i % 2 ? 10 : -10 }, { opacity: 1, y: 0, rotation: Number(b.dataset.blatt ?? 0), duration: 0.45, ease: 'back.out(1.3)', ...spaeter }, t);
-		t += 0.14;
+	[...pdfs.keys()].reverse().forEach((n) => {
+		tl.fromTo(pdfs[n], { opacity: 0, x: 0, y: -40, rotation: n % 2 ? 10 : -10 }, { opacity: 1, y: 0, rotation: [0, -2.5, 2, -1.5, 2.5][n], duration: 0.45, ease: 'back.out(1.3)', ...spaeter }, t);
+		t += 0.16;
 	});
 	tl.fromTo(anzahl, { opacity: 1, scale: 0 }, { opacity: 1, scale: 1, ease: 'back.out(2.5)', ...spaeter }, t);
 	klingeln(t);
@@ -306,42 +318,34 @@ function eigen({ s, tl, kopf, scheibe, telefon, ton, fertig, anzahl, hoefe, wech
 	t += 0.35;
 	const lesen = 1.5;
 	tl.set(strahl, { opacity: 1 }, t)
-		.fromTo(strahl, { y: () => -strahl.offsetHeight }, { y: () => pdf.offsetHeight, duration: lesen, ease: 'none', ...spaeter }, t)
-		.set(strahl, { opacity: 0 }, t + lesen);
-	marken.forEach((m, i) => {
+		.fromTo(strahl, { y: () => -strahl.offsetHeight }, { y: () => pdfs[0].offsetHeight, duration: lesen, ease: 'none', ...spaeter }, t)
+		.set(strahl, { opacity: 0 }, t + lesen)
+		/* Die Dokumente darunter sind dann auch schon gelesen */
+		.set(marken.slice(1).flat(), { backgroundColor: 'rgba(248,211,92,1)' }, t + lesen);
+	marken[0].forEach((m, i) => {
 		const wann = t + lesen * (0.38 + i * 0.17);
 		tl.to(m, { backgroundColor: 'rgba(248,211,92,1)', duration: 0.2 }, wann).fromTo(m, { scale: 1.25 }, { scale: 1, duration: 0.4, ease: 'back.out(3)', ...spaeter }, wann);
 	});
 	t += lesen + 0.15;
 
-	/* Übertragen: Jeder Wert fliegt im Bogen in sein Feld */
+	/* Das erste Dokument in Ruhe, die anderen zügig */
 	wechsel(texte[1], texte[2], t);
 	t += 0.2;
-	chips.forEach((c, i) => {
-		const von = () => ort(marken[i]), nach = () => ort(werte[i]);
-		tl.fromTo(c, { opacity: 0, scale: 0.8, x: () => von().x, y: () => von().y }, { opacity: 1, scale: 1.1, duration: 0.18, ...spaeter }, t)
-			.to(c, { x: () => nach().x, duration: 0.6, ease: 'power1.inOut' }, t + 0.18)
-			.to(c, { keyframes: [{ y: () => Math.min(von().y, nach().y) - 34, duration: 0.3, ease: 'power2.out' }, { y: () => nach().y, duration: 0.3, ease: 'power2.in' }] }, t + 0.18)
-			.to(c, { opacity: 0, scale: 0.9, duration: 0.12 }, t + 0.76)
-			.to(werte[i], { opacity: 1, duration: 0.12 }, t + 0.74)
-			.fromTo(felder[i], { scale: 0.94 }, { scale: 1, duration: 0.4, ease: 'back.out(3)', ...spaeter }, t + 0.76);
-		t += 0.42;
+	pdfs.forEach((p, n) => {
+		if (n) {
+			tl.to(pdfs[n - 1], { x: -70, y: -34, rotation: -12, duration: 0.42, ease: 'power2.in' }, t)
+				.to(pdfs[n - 1], { opacity: 0, duration: 0.2, ease: 'none' }, t + 0.22)
+				.to(p, { rotation: 0, duration: 0.35, ease: 'back.out(2)' }, t + 0.2);
+			t += 0.42;
+		}
+		const abstand = n ? 0.05 : 0.4, dauer = n ? 0.4 : 0.56;
+		uebertragen(n, t, abstand, dauer);
+		t += abstand * (felder.length - 1) + dauer + 0.2;
+		tl.fromTo(ok, { opacity: 1, scale: n ? 1.35 : 0 }, { opacity: 1, scale: 1, duration: 0.3, ease: 'back.out(2.5)', ...spaeter }, t)
+			.set(anzahl, { textContent: pdfs.length - 1 - n }, t);
+		t += n ? 0.22 : 0.5;
 	});
-	t += 0.65;
-	tl.fromTo(ok, { opacity: 1, scale: 0 }, { opacity: 1, scale: 1, ease: 'back.out(2.5)', ...spaeter }, t).set(anzahl, { textContent: menge - 1 }, t);
-
-	/* Der Rest im Schnelldurchlauf: Blätter wechseln vom Stapel hinter die Vorlage */
-	t += 0.45;
-	const takt = 0.2;
-	[...blaetter].reverse().forEach((b, i) => {
-		tl.to(b, { x: 0, duration: 0.5, ease: 'power2.inOut' }, t + i * takt).to(b, { keyframes: { y: [0, -14, 0] }, duration: 0.5, ease: 'sine.inOut' }, t + i * takt);
-		tl.fromTo(ok, { scale: 1.3 }, { scale: 1, duration: 0.18, ...spaeter }, t + i * takt + 0.35);
-	});
-	const schnell = blaetter.length * takt + 0.3;
-	tl.to(ton, { keyframes: { scale: [1, 1.15, 1, 1.15, 1] }, duration: schnell, ease: 'sine.inOut' }, t);
-	for (let n = 1; n < menge; n++) tl.set(anzahl, { textContent: menge - 1 - n }, t + (schnell * n) / (menge - 1));
-	t += schnell;
-	tl.to(anzahl, { scale: 0, duration: 0.25, ease: 'back.in(2)' }, t + 0.05);
+	tl.to(anzahl, { scale: 0, duration: 0.25, ease: 'back.in(2)' }, t);
 
 	/* Fertig */
 	t += 0.2;
@@ -349,7 +353,7 @@ function eigen({ s, tl, kopf, scheibe, telefon, ton, fertig, anzahl, hoefe, wech
 	federn(t + 0.15, 3.5);
 	tl.to(felder, { keyframes: { x: [0, 6, 0] }, duration: 0.4, ease: 'sine.inOut', stagger: 0.07 }, t + 0.25);
 	welle(t + 0.2, 3, true);
-	tl.to([kopf, pdf, vorlage, ...blaetter], { opacity: 0, duration: 0.4, ease: 'power2.in' }, t + 2.8);
+	tl.to([kopf, pdfs[pdfs.length - 1], vorlage], { opacity: 0, duration: 0.4, ease: 'power2.in' }, t + 2.8);
 }
 
 const szenen: Record<string, (r: Rahmen) => void> = { anruf, rueckruf, post, eigen };
