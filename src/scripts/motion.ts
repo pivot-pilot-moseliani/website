@@ -140,5 +140,7 @@ if (document.documentElement.classList.contains('motion')) {
 		gsap.to(stand, { n: ziel, duration: 2, ease: 'power3.out', onUpdate: zeige, scrollTrigger: { trigger: z, start: 'top 85%' } });
 	});
 
+	/* Filter der FAQ-Seite ändert die Seitenhöhe */
+	document.querySelector('[data-filter]')?.addEventListener('change', () => ScrollTrigger.refresh());
 	document.fonts?.ready.then(() => ScrollTrigger.refresh());
 }

@@ -6,12 +6,12 @@ const { liste } = Astro.props;
 
 <div class="border-t border-line">
 	{liste.map((x) => (
-		<details class="border-b border-line" name="fragen">
+		<details class="border-b border-line" name="fragen" data-fuer={x.fuer}>
 			<summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-5 text-lg font-semibold leading-snug md:py-6 md:text-xl [&::-webkit-details-marker]:hidden">
 				<h3>{x.f}</h3>
 				<span class="plus shrink-0" aria-hidden="true"></span>
 			</summary>
-			<p class="max-w-[62ch] pb-7 text-muted">{x.a}</p>
+			<p class="max-w-[62ch] pb-7 text-muted">{x.a}{x.link && <> <a href={`/${x.link[0]}/`} class="font-semibold text-ink underline decoration-2 underline-offset-4">{x.link[1]}</a></>}</p>
 		</details>
 	))}
 </div>

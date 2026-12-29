@@ -2,11 +2,43 @@
 import Unterseite from '../components/Unterseite.astro';
 import Zeichen from '@phosphor-icons/core/bold/question-bold.svg';
 import Fragen from '../components/Fragen.astro';
-import { fragen, nischen, type Frage } from '../daten';
-// Gleich lautende Fragen beider Zielgruppen erscheinen nur einmal
-const gesehen = new Set<string>();
-const neu = (liste: readonly Frage[]) => liste.filter((x) => !gesehen.has(x.f) && gesehen.add(x.f));
-const gruppen = [['Allgemein', neu(fragen)] as const, ...nischen.flatMap((n) => n.liste.map((l) => [`${l.kurz} für ${n.name}`, neu(l.fragen)] as const))];
+import Telefon from '@phosphor-icons/core/bold/phone-bold.svg';
+import Brief from '@phosphor-icons/core/bold/envelope-simple-bold.svg';
+import { firma, fragen, nischen, plaetze, type Frage } from '../daten';
+
+const links: Record<string, Frage['link']> = {
+	'Muss ich meine Software wechseln?': ['integrationen', 'Mehr zu den Integrationen'],
+	'Was kostet ein KI-Agent?': ['kosten', 'So setzt sich der Preis zusammen'],
+	'Wie wird der Datenschutz geregelt?': ['sicherheit', 'Mehr zu KI und Datenschutz'],
+};
+const allgemein = fragen.map((x) => ({ ...x, link: links[x.f], fuer: 'allgemein' }));
+const istPreis = (x: Frage) => x.f === 'Was kostet ein KI-Agent?';
+const start: Frage[] = [
+	{ f: 'Wann muss ich bezahlen?', a: 'Erst wenn der KI-Agent fertig gebaut ist und Sie ihn vor sich haben. Eine Anzahlung verlangen wir nicht.' },
+	{ f: 'Was ist das Founding-Partner-Programm?', a: `Wir vergeben ${plaetze.gesamt} Plätze an Büros, die von Anfang an dabei sind. Founding Partner bekommen mindestens 60 % Rabatt. Aktuell sind ${plaetze.belegt} von ${plaetze.gesamt} Plätzen belegt.`, link: ['kosten', 'Zum Founding-Partner-Programm'] },
+	{ f: 'Wie lange dauert es bis zum Start?', a: 'In der Regel zwei bis drei Wochen. Wie lange es genau dauert, hängt vom Umfang und von den Schnittstellen Ihrer Software ab.', link: ['ablauf', 'So läuft ein Projekt ab'] },
+	{ f: 'Binde ich mich langfristig?', a: 'Nein. Den Aufbau bezahlen Sie einmalig. Wenn Sie die freiwillige Wartung dazubuchen, können Sie sie mit einer Frist von 30 Tagen kündigen, aus wichtigem Grund sofort.' },
+	{ f: 'Was passiert, wenn etwas nicht funktioniert?', a: 'Sie melden sich per Telefon oder E-Mail und bekommen innerhalb von 12 Stunden eine Antwort. Wie lange die Lösung dauert, hängt von der Ursache ab.', link: ['betreuung', 'Mehr zur Betreuung'] },
+].map((x) => ({ ...x, fuer: 'allgemein' }) as Frage);
+
+/** Fragen aller Lösungsseiten nach Thema. Gleich lautende erscheinen einmal und gelten dann für beide Zielgruppen. */
+const thema = (demo: string) => {
+	const liste = new Map<string, Frage>();
+	for (const n of nischen) for (const x of n.liste.find((l) => l.demo === demo)!.fragen) {
+		const da = liste.get(x.f);
+		liste.set(x.f, da ? { ...da, fuer: `${da.fuer} ${n.pfad}` } : { ...x, fuer: n.pfad });
+	}
+	return [...liste.values()];
+};
+const gruppen = [
+	['Allgemein', allgemein.filter((x) => !istPreis(x))],
+	['Preis und Start', [...allgemein.filter(istPreis), ...start]],
+	['Am Telefon', thema('anruf')],
+	['Rückrufe', thema('rueckruf')],
+	['E-Mails', thema('post')],
+	['Eigene Aufgaben', thema('eigen')],
+] as const;
+const filter = [['alle', 'Alle Fragen'], ['allgemein', 'Allgemein'], ...nischen.map((n) => [n.pfad, n.name])];
 ---
 
 <!-- FAQ-Schema steht bewusst auf den Themenseiten, damit dieselben Antworten nicht doppelt ausgezeichnet sind. -->
@@ -19,12 +51,42 @@ const gruppen = [['Allgemein', neu(fragen)] as const, ...nischen.flatMap((n) => 
 	icon={Zeichen}
 	weiter={[['kosten', 'Was ein KI-Agent kostet'], ['sicherheit', 'KI und Datenschutz']]}
 >
-	{gruppen.map(([t, liste]) => (
-		<section class="wrap mb-16 last:mb-0 md:mb-24">
-			<div class="mx-auto max-w-[54rem]">
-				<h2 class="mb-6 text-3xl font-bold leading-tight tracking-[-0.025em] md:mb-8 md:text-5xl" data-auf>{t}</h2>
-				<Fragen liste={liste} />
-			</div>
-		</section>
-	))}
+	<div class="wrap fragen">
+		<div class="mx-auto max-w-[54rem]">
+			<fieldset class="filter" data-filter>
+				<legend class="sr-only">Fragen filtern</legend>
+				{filter.map(([wert, name]) => <label><input type="radio" name="fuer" value={wert} checked={wert === 'alle'} />{name}</label>)}
+			</fieldset>
+			{gruppen.map(([t, liste]) => (
+				<section class="mt-16 md:mt-24">
+					<h2 class="mb-6 text-3xl font-bold leading-tight tracking-[-0.025em] md:mb-8 md:text-5xl">{t}</h2>
+					<Fragen liste={liste} />
+				</section>
+			))}
+			<section class="mt-20 rounded-2xl bg-blau-hell p-6 md:mt-28 md:p-12" aria-labelledby="offen">
+				<h2 id="offen" class="mittel">Ihre Frage ist nicht dabei?</h2>
+				<p class="mt-4 text-lg leading-normal md:text-xl">Rufen Sie uns an oder schreiben Sie uns.</p>
+				<div class="mt-8 flex flex-wrap gap-3">
+					<a href={`tel:${firma.telefon.replace(/\s/g, '')}`} class="weg"><Telefon width="22" height="22" fill="currentColor" aria-hidden="true" />{firma.telefon}</a>
+					<a href="/kontakt/" class="weg"><Brief width="22" height="22" fill="currentColor" aria-hidden="true" />Zum Kontakt</a>
+				</div>
+			</section>
+		</div>
+	</div>
 </Unterseite>
+
+<style>
+	.filter { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+	.filter label { position: relative; display: flex; min-height: 3rem; align-items: center; border-radius: 99px; background: var(--color-surface-alt); padding: 0.5rem 1.25rem; font-weight: 600; cursor: pointer; transition: background 0.3s, color 0.3s; }
+	.filter label:hover { background: var(--color-line); }
+	.filter label:has(:checked) { background: var(--color-ink); color: var(--color-paper); }
+	.filter label:has(:focus-visible) { outline: 3px solid var(--color-blau); outline-offset: 3px; }
+	.filter input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+	/* Filter ohne Skript: Alle Fragen und Antworten stehen im HTML, CSS blendet nur aus */
+	.fragen:has([value='allgemein']:checked) :global(:is([data-fuer]:not([data-fuer~='allgemein']), section:has([data-fuer]):not(:has([data-fuer~='allgemein'])))),
+	.fragen:has([value='immobilienmakler']:checked) :global(:is([data-fuer]:not([data-fuer~='immobilienmakler']), section:has([data-fuer]):not(:has([data-fuer~='immobilienmakler'])))),
+	.fragen:has([value='immobiliengutachter']:checked) :global(:is([data-fuer]:not([data-fuer~='immobiliengutachter']), section:has([data-fuer]):not(:has([data-fuer~='immobiliengutachter'])))) { display: none; }
+	.weg { display: inline-flex; min-height: 3.25rem; align-items: center; gap: 0.75rem; border-radius: 99px; background: var(--color-paper); padding: 0.5rem 1.5rem; font-size: 1.125rem; font-weight: 600; }
+	.weg:hover { background: var(--color-ink); color: var(--color-paper); }
+	@media (min-width: 768px) { .filter label { font-size: 1.125rem; } }
+</style>

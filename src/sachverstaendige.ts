@@ -22,7 +22,7 @@ export const loesungenSv = [
 			{ f: 'Wie geht der KI-Agent mit Anrufen zu Gerichtsgutachten um?', a: 'Zurückhaltend. Er gibt keine Auskunft zum Verfahren oder zum Stand des Gutachtens. Er notiert, wer anruft und zu welchem Aktenzeichen, und übergibt an Sie. Die genauen Regeln legen Sie fest.' },
 			{ f: 'Merken Anrufer, dass sie mit einer KI sprechen?', a: 'Ja. Der KI-Agent sagt zu Beginn, dass eine KI das Gespräch führt und dass es transkribiert wird. Wer lieber mit einem Menschen spricht, wird weitergeleitet oder bekommt einen Rückruf.' },
 			{ f: 'Kann der KI-Agent Honorare nennen?', a: 'Nur, wenn Sie das möchten und feste Angaben hinterlegen. Üblicherweise nimmt er die Eckdaten auf, und das Angebot kommt von Ihnen.' },
-			{ f: 'Kann ich meine Büronummer behalten?', a: 'Ja. Der KI-Agent wird an Ihre vorhandene Nummer angebunden. Sie legen fest, ob er immer rangeht, nur während Ortsterminen oder nur nach Feierabend.' },
+			{ f: 'Kann ich meine bestehende Telefonnummer behalten?', a: 'Ja. Der KI-Agent wird an Ihre vorhandene Nummer angebunden. Sie legen fest, ob er immer rangeht, nur während Ortsterminen oder nur nach Feierabend.' },
 		] as Frage[],
 	},
 	{
@@ -43,7 +43,7 @@ export const loesungenSv = [
 			{ f: 'Welche Unterlagen kann der KI-Agent anfordern?', a: 'Alle, die Sie vorgeben. Bei der Immobilienbewertung sind das zum Beispiel Grundbuchauszug, Flurkarte, Baupläne, Wohnflächenberechnung, Energieausweis oder Mietverträge. Er sagt am Telefon, was fehlt und wohin es geschickt werden soll.' },
 			{ f: 'Darf der KI-Agent Auftraggeber automatisch anrufen?', a: 'Entscheidend ist, dass die Person angefragt oder dem Anruf zugestimmt hat. Welche Einwilligung Ihr Fall braucht, sollte Ihre Rechtsberatung prüfen. Wir bauen den Ablauf danach.' },
 			{ f: 'Was passiert, wenn jemand den Ortstermin absagt?', a: 'Der KI-Agent notiert die Absage und fragt nach Ausweichterminen. Sie oder Ihr Büro sehen das sofort und bestätigen den neuen Termin.' },
-			{ f: 'Wie schnell ruft er nach einer Anfrage an?', a: 'Der Anruf startet automatisch, sobald die Anfrage in Ihrem System ankommt. Zeiten, zu denen nicht angerufen werden soll, legen wir vorher fest.' },
+			{ f: 'Wie schnell ruft der KI-Agent nach einer Anfrage an?', a: 'Der Anruf startet automatisch, sobald die Anfrage in Ihrem System ankommt. Zeiten, zu denen nicht angerufen werden soll, legen wir vorher fest.' },
 			{ f: 'Ruft der KI-Agent auch bei Gerichtsaufträgen an?', a: 'Nein. In Gerichtsverfahren ruft er keine Beteiligten an. Dieser Kontakt bleibt bei Ihnen. Eingesetzt wird er bei privaten und gewerblichen Aufträgen.' },
 			{ f: 'Kann er Ortstermine selbst verschieben?', a: 'Er fragt nach Ausweichterminen und notiert sie. Den neuen Termin bestätigen Sie oder Ihr Büro, damit er in Ihre Planung passt.' },
 		] as Frage[],
