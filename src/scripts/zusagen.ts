@@ -1,8 +1,8 @@
 import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 /* Kleine Motion Designs bei „Warum CoSystems?“ (components/Zusage.astro). Jede beginnt und endet im Ruhebild und
-   dauert höchstens 2,5 Sekunden. Mit Maus: beim Drüberfahren. Ohne Maus: einmal, sobald man sie sieht. */
+   dauert höchstens 2,5 Sekunden. Mit Maus: beim Drüberfahren, immer wieder,
+   solange sie auf der Karte bleibt. Am Handy: bei jedem Antippen. */
 type Bau = (tl: gsap.core.Timeline, q: (s: string) => HTMLElement[]) => void;
 const weg = { opacity: 0, scale: 0.5, duration: 0.18, ease: 'power2.in' }, da = { opacity: 1, scale: 1, duration: 0.4, ease: 'back.out(2.2)' };
 
@@ -64,8 +64,18 @@ export function starteZusage(z: HTMLElement) {
 	const tl = gsap.timeline({ paused: true });
 	bauten[z.dataset.zusage!](tl, (s) => [...z.querySelectorAll<HTMLElement>(s)]);
 	(z as any).ablauf = tl;
+	const karte = z.parentElement!;
+	let drauf = false;
 	/* Läuft immer zu Ende, auch wenn die Maus schon weg ist */
 	const los = () => void (tl.isActive() || tl.restart());
-	if (matchMedia('(hover: hover)').matches) z.parentElement!.addEventListener('pointerenter', los);
-	else ScrollTrigger.create({ trigger: z, start: 'center 75%', once: true, onEnter: los });
+	/* Bleibt die Maus auf der Karte, geht es nach einer kurzen Pause von vorn los */
+	tl.eventCallback('onComplete', () => void gsap.delayedCall(1, () => drauf && los()));
+	karte.addEventListener('pointerenter', (e) => {
+		if (e.pointerType === 'touch') return;
+		drauf = true;
+		los();
+	});
+	karte.addEventListener('pointerleave', () => (drauf = false));
+	/* Handy: antippen */
+	karte.addEventListener('click', los);
 }
