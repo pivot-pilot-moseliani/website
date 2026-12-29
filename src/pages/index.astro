@@ -1,4 +1,5 @@
 ---
+import Zusage from '../components/Zusage.astro';
 import Layout from '../layouts/Layout.astro';
 import Knopf from '../components/Knopf.astro';
 import Bild from '../components/Bild.astro';
@@ -81,16 +82,16 @@ const video = Object.values(videos)[0];
 				<h3 class="h2 zahlen">Kleines Team, <b class="block">persönlich für Sie da</b></h3>
 				<p class="max-w-[44ch] text-lg">Sie arbeiten direkt mit den Gründern.<br />Wir setzen Ihre Wünsche konsequent um und bleiben flexibel, wenn sich etwas ändert. Lösungen von der Stange finden Sie bei uns nie.<br />Jeder KI-Agent wird an Ihre Bedürfnisse angepasst. <a class="link kachel-link" href="/team/">Das Team kennenlernen</a></p>
 				</div>
-				<Bild id="zusage-team" alt="Die beiden Gründer im Gespräch mit einem Kunden" mass="1600 × 1600 px" farbe="var(--color-gelb-hell)" class="relative min-h-60 rounded-xl" sizes="(min-width: 1024px) 32vw, 92vw" />
+				<Zusage art="team" label="Beispiel: Ein Kunde fragt nach einer Änderung, die Gründer passen sie an." farbe="var(--color-gelb-hell)" class="min-h-80" />
 			</div>
 			<div class="kachel bg-surface-alt" data-auf>
 				<h3 class="titel font-bold">Alles bleibt, wo Sie es kennen</h3>
-				<Bild id="zusage-software" alt="Arbeitsplatz im Büro" mass="1600 × 900 px" farbe="var(--color-line)" class="relative min-h-48 flex-1 rounded-xl" sizes="(min-width: 1024px) 30vw, 92vw" />
+				<Zusage art="software" label="Der KI-Agent arbeitet in Outlook, onOffice, Kalender und Word." farbe="var(--color-line)" class="min-h-48 flex-1" />
 				<p class="text-lg">Die KI-Agenten arbeiten in <b>Ihren Programmen</b>, zum Beispiel onOffice, Outlook oder LORA. Umlernen muss niemand. <a class="link kachel-link" href="/integrationen/">Zu den Integrationen</a></p>
 			</div>
 			<div class="kachel bg-blau-hell" data-auf>
 				<h3 class="titel font-bold">Sie zahlen erst, wenn Ihr KI-Agent fertig ist</h3>
-				<Bild id="zusage-preis" alt="Übergabe des fertigen KI-Agenten im Büro" mass="1600 × 900 px" farbe="var(--color-blau)" class="relative min-h-48 flex-1 rounded-xl" sizes="(min-width: 1024px) 30vw, 92vw" />
+				<Zusage art="preis" label="Erst gebaut, dann getestet, dann ist die Rechnung fällig." farbe="var(--color-blau)" class="min-h-48 flex-1" />
 				<p class="text-lg">Der Preis steht vor dem Start fest. Fällig wird er, wenn alles gebaut und getestet ist. <a class="link kachel-link" href="/kosten/">Was es kostet</a></p>
 			</div>
 			<div class="kachel seite bg-gruen-hell lg:col-span-2" data-auf>
@@ -98,7 +99,7 @@ const video = Object.values(videos)[0];
 				<h3 class="titel max-w-[22ch] font-bold">Die Daten Ihrer Kunden sind geschützt</h3>
 				<p class="max-w-[52ch] text-lg">Wir arbeiten wasserdicht und DSGVO-konform. Vor dem Start schließen wir einen Vertrag zur Auftragsverarbeitung. Sie legen fest, was die KI sehen darf. KI-Output wird entsprechend gekennzeichnet, und Kundendaten werden rechtsgemäß verarbeitet. <a class="link kachel-link" href="/sicherheit/">So schützen wir Daten</a></p>
 				</div>
-				<Bild id="zusage-datenschutz" alt="Verschlossener Aktenschrank im Büro" mass="1600 × 1600 px" farbe="var(--color-gruen)" class="relative min-h-60 rounded-xl" sizes="(min-width: 1024px) 32vw, 92vw" />
+				<Zusage art="datenschutz" label="Name und Anliegen sind für die KI freigegeben, Kontodaten und Ausweis gesperrt." farbe="var(--color-gruen)" class="min-h-[23rem]" />
 			</div>
 		</div>
 	</section>

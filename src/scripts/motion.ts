@@ -2,6 +2,7 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
 import { starteSzene } from './szenen';
+import { starteZusage } from './zusagen';
 
 const alle = <T extends Element = HTMLElement>(s: string, in_: ParentNode = document) => [...in_.querySelectorAll<T>(s)];
 
@@ -118,6 +119,7 @@ if (document.documentElement.classList.contains('motion')) {
 
 	/* Motion Designs in den Lösungskarten */
 	alle('[data-szene]').forEach(starteSzene);
+	alle('[data-zusage]').forEach(starteZusage);
 
 	/* Kartenstapel: die liegende Karte tritt zurück, wenn die nächste kommt */
 	alle('[data-stapel] > *').forEach((k) => {

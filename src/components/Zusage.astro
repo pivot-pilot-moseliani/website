@@ -1,0 +1,88 @@
+---
+import Haken from '@phosphor-icons/core/bold/check-bold.svg';
+import Schloss from '@phosphor-icons/core/fill/lock-simple-fill.svg';
+import Offen from '@phosphor-icons/core/fill/lock-simple-open-fill.svg';
+import Logo from './Logo.astro';
+/**
+ * Kleine Motion Designs bei „Warum CoSystems?“. In Ruhe ist alles zu sehen, beim Drüberfahren über die Karte
+ * läuft die Szene einmal ab (höchstens 2,5 Sekunden) und endet wieder im Ruhebild. Abläufe: scripts/zusagen.ts.
+ */
+interface Props { art: 'team' | 'software' | 'preis' | 'datenschutz'; label: string; farbe: string; class?: string }
+const { art, label, farbe, class: klasse = '' } = Astro.props;
+const programme = [['outlook.svg', 'Outlook'], ['onoffice.png', 'onOffice'], ['kalender.svg', 'Kalender'], ['word.svg', 'Word']];
+const schritte = ['Gebaut', 'Getestet'];
+const daten = [['Name', true], ['Anliegen', true], ['Kontodaten', false], ['Ausweis', false]] as const;
+---
+
+<div data-zusage={art} class:list={['zusage relative grid place-items-center overflow-hidden rounded-xl p-5', klasse]} style={`background:${farbe}`} role="img" aria-label={label}>
+	<svg class="kreise" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="50" cy="50" r="46" /><circle cx="50" cy="50" r="22" /></svg>
+	{art === 'team' && (
+		<div class="relative grid w-full max-w-[20rem] gap-3">
+			<div class="mb-2 flex justify-center">
+				<b data-kopf class="gesicht bg-paper">M</b><b data-kopf class="gesicht -ml-4 bg-blau">A</b>
+			</div>
+			<p data-blase class="blase justify-self-end bg-ink text-paper">Können wir das noch ändern?</p>
+			<p data-blase class="blase justify-self-start bg-paper">Klar, machen wir.</p>
+			<p data-fertig class="pille justify-self-start bg-gruen"><Haken width="14" height="14" fill="currentColor" />Angepasst</p>
+		</div>
+	)}
+	{art === 'software' && (
+		<div class="relative flex w-full max-w-[21rem] items-center justify-between">
+			{programme.map(([datei, name], i) => (
+				<>
+					{i === 2 && <span data-mitte class="mitte"><Logo class="size-11" auge="var(--color-blau)" /></span>}
+					<span data-programm class="programm"><img src={`/logos/${datei}`} alt={name} loading="lazy" /><i data-ok class="ok"><Haken width="11" height="11" fill="currentColor" /></i></span>
+				</>
+			))}
+			{programme.map(() => <span data-punkt class="punkt"></span>)}
+		</div>
+	)}
+	{art === 'preis' && (
+		<div class="relative w-full max-w-[17rem] rounded-lg bg-paper px-4 py-2.5 font-semibold">
+			{schritte.map((s) => (
+				<p class="flex items-center justify-between py-1.5">{s}<span class="feld"><i data-ok class="ok-gross"><Haken width="14" height="14" fill="currentColor" /></i></span></p>
+			))}
+			<p class="flex items-center justify-between py-1.5">Rechnung<span class="stand"><span data-spaeter class="pille bg-line">Noch nicht</span><span data-faellig class="pille bg-gelb">Jetzt fällig</span></span></p>
+		</div>
+	)}
+	{art === 'datenschutz' && (
+		<div class="relative grid w-full max-w-[19rem] justify-items-center gap-5">
+			<span data-schloss class="schloss"><Schloss data-zu width="34" height="34" fill="currentColor" /><Offen data-offen width="34" height="34" fill="currentColor" /></span>
+			<div class="w-full rounded-lg bg-paper px-4 py-2.5 font-semibold">
+				{daten.map(([name, an]) => (
+					<p class="flex items-center justify-between py-1.5">{name}<span data-schalter={an ? 'an' : 'aus'} class="schalter"><i data-gruen class:list={[!an && 'weg']}></i><i data-knopf class:list={[an && 'rechts']}></i></span></p>
+				))}
+			</div>
+		</div>
+	)}
+</div>
+
+<style>
+	.zusage { container-type: inline-size; }
+	.kreise { position: absolute; left: 50%; top: 50%; width: 130%; max-width: none; translate: -50% -50%; color: rgb(30 30 30 / 0.1); }
+	.gesicht { display: grid; width: 4.5rem; height: 4.5rem; place-items: center; border: 4px solid var(--color-gelb-hell); border-radius: 50%; font-size: 1.5rem; }
+	.blase { border-radius: 1.1rem; padding: 0.6rem 1rem; line-height: 1.35; }
+	.blase.justify-self-end { border-bottom-right-radius: 0.3rem; transform-origin: 100% 100%; }
+	.blase.justify-self-start { border-bottom-left-radius: 0.3rem; transform-origin: 0 100%; }
+	.pille { display: inline-flex; align-items: center; gap: 0.4rem; border-radius: 2rem; padding: 0.2rem 0.75rem; font-size: 0.875rem; font-weight: 600; white-space: nowrap; }
+	.mitte { position: relative; z-index: 1; display: grid; width: 4.25rem; height: 4.25rem; flex: none; place-items: center; border-radius: 50%; background: var(--color-blau); }
+	.programm { position: relative; z-index: 1; display: grid; width: 3.25rem; height: 3.25rem; flex: none; place-items: center; border-radius: var(--radius-lg); background: var(--color-paper); }
+	.programm img { width: 1.9rem; height: 1.9rem; object-fit: contain; mix-blend-mode: multiply; }
+	.ok, .ok-gross { display: grid; place-items: center; border-radius: 50%; background: var(--color-gruen); }
+	.ok { position: absolute; right: -0.35rem; top: -0.35rem; width: 1.25rem; height: 1.25rem; }
+	.ok-gross { width: 1.6rem; height: 1.6rem; }
+	.feld { border-radius: 50%; background: var(--color-line); }
+	.punkt { position: absolute; left: calc(50% - 0.4rem); top: calc(50% - 0.4rem); width: 0.8rem; height: 0.8rem; border-radius: 50%; background: var(--color-gelb); opacity: 0; }
+	.stand { display: grid; justify-items: end; }
+	.stand > * { grid-area: 1 / 1; }
+	[data-spaeter], [data-offen], .weg { opacity: 0; }
+	.schloss { display: grid; width: 5rem; height: 5rem; place-items: center; border-radius: 50%; background: var(--color-blau); }
+	.schloss > :global(*) { grid-area: 1 / 1; }
+	.schalter { position: relative; width: 2.6rem; height: 1.5rem; border-radius: 1rem; background: var(--color-line); }
+	.schalter > i { position: absolute; border-radius: 1rem; }
+	[data-gruen] { inset: 0; background: var(--color-gruen); }
+	[data-knopf] { left: 0.2rem; top: 0.2rem; width: 1.1rem; height: 1.1rem; background: var(--color-paper); box-shadow: 0 1px 3px rgb(30 30 30 / 0.3); }
+	.rechts { transform: translateX(1.1rem); }
+	@container (max-width: 19rem) { .programm { width: 2.75rem; height: 2.75rem; } .programm img { width: 1.6rem; height: 1.6rem; } .mitte { width: 3.75rem; height: 3.75rem; } }
+	@container (max-width: 15rem) { .programm { width: 2.2rem; height: 2.2rem; border-radius: 0.6rem; } .programm img { width: 1.35rem; height: 1.35rem; } .mitte { width: 3.1rem; height: 3.1rem; } .mitte > :global(svg) { width: 2.1rem; height: 2.1rem; } }
+</style>
