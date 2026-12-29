@@ -94,7 +94,7 @@ export const loesungen = [
 		zum: 'individuellen KI-Agenten',
 		ein: 'individueller KI-Agent',
 		titel: 'Übernimmt, was nur bei Ihnen anfällt',
-		teaser: 'Exposétexte, Unterlagen, Übersichten: Sagen Sie uns, was in Ihrem Büro ständig liegen bleibt. Wir bauen den KI-Agenten, der es erledigt.',
+		teaser: 'Exposés abtippen, Unterlagen sortieren, Übersichten pflegen: Sagen Sie uns, was in Ihrem Büro ständig liegen bleibt. Wir bauen den KI-Agenten, der es erledigt.',
 		h1: ['Individueller KI-Agent', 'für Ihr Maklerbüro'],
 		seoTitel: 'Individueller KI-Agent für Immobilienmakler',
 		seoText: 'Exposétexte, Unterlagen, Dateneingabe: Wir bauen einen individuellen KI-Agenten für Ihr Maklerbüro, der erledigt, was bei Ihnen ständig liegen bleibt.',
