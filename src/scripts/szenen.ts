@@ -8,7 +8,7 @@ const spaeter = { immediateRender: false };
 function rahmen(s: HTMLElement) {
 	const eins = (n: string) => s.querySelector<HTMLElement>(`[data-${n}]`)!;
 	const [kopf, scheibe, telefon, ton, fertig, anzahl] = ['kopf', 'scheibe', 'telefon', 'ton', 'fertig', 'anzahl'].map(eins);
-	const balken = alle('i', ton), hoefe = alle('[data-hof]', s), ringe = alle<SVGElement>('circle', s.previousElementSibling!).reverse();
+	const balken = alle('i', ton), hoefe = alle('[data-hof]', s);
 	const gespraeche = alle('[data-gespraech]', s).map((g) => {
 		const [frage, antwort, flieger] = [...g.children] as HTMLElement[];
 		return { frage, antwort, flieger };
@@ -18,10 +18,9 @@ function rahmen(s: HTMLElement) {
 	/** Alter Stand geht nach oben weg, neuer kommt von unten */
 	const wechsel = (weg: Element | Element[], her: Element | Element[], wann: number) =>
 		tl.to(weg, { opacity: 0, y: -8, duration: 0.2, ease: 'power2.in' }, wann).fromTo(her, { opacity: 0, y: 10 }, { opacity: 1, y: 0, ...spaeter }, wann + 0.2);
-	/** Zarte Welle um den KI-Agenten. Die Ringe im Hintergrund bewegen sich nur einmal, ganz am Schluss. */
-	const welle = (wann: number, weit = 2.4, mitRingen = false) => {
+	/** Zarte Welle um den KI-Agenten. Die Ringe im Hintergrund stehen still. */
+	const welle = (wann: number, weit = 2.4) => {
 		hoefe.forEach((h, i) => tl.fromTo(h, { scale: 1, opacity: 0.3 }, { scale: weit, opacity: 0, duration: 1.1, ease: 'power2.out', ...spaeter }, wann + i * 0.16));
-		if (mitRingen) ringe.forEach((c, i) => tl.fromTo(c, { scale: 1, transformOrigin: '50% 50%' }, { scale: 1.02, duration: 0.35, yoyo: true, repeat: 1, ease: 'sine.inOut', ...spaeter }, wann + 0.12 + i * 0.14));
 	};
 	/** Sprechblase springt aus Richtung des KI-Agenten auf: x > 0 links, x < 0 rechts */
 	const blase = (b: Element, x: number, wann: number) =>
@@ -104,7 +103,7 @@ function anruf({ s, tl, kopf, scheibe, telefon, ton, fertig, anzahl, balken, hoe
 	wechsel([ton, texte[1]], [fertig, texte[2]], t);
 	federn(t + 0.15, 3.5);
 	tl.to(anrufe, { keyframes: { y: [0, -9, 0] }, duration: 0.45, ease: 'sine.inOut', stagger: 0.1 }, t + 0.25);
-	welle(t + 0.2, 3, true);
+	welle(t + 0.2, 3);
 	tl.to([kopf, ...anrufe], { opacity: 0, y: '-=14', duration: 0.4, ease: 'power2.in', stagger: 0.05 }, t + 2.8)
 		.set(anrufe, { y: 0 });
 }
@@ -178,7 +177,7 @@ function rueckruf({ s, tl, kopf, scheibe, telefon, ton, fertig, balken, hoefe, g
 	tl.fromTo(schluss, { opacity: 0, y: 14, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.5, ease: 'back.out(1.8)', ...spaeter }, t + 0.1);
 	federn(t + 0.15, 3.5);
 	tl.to(eintraege, { keyframes: { y: [0, -7, 0] }, duration: 0.45, ease: 'sine.inOut', stagger: 0.1 }, t + 0.3);
-	welle(t + 0.2, 3, true);
+	welle(t + 0.2, 3);
 	tl.to([kopf, schluss, woche], { opacity: 0, duration: 0.4, ease: 'power2.in', stagger: 0.05 }, t + 2.8);
 }
 
@@ -261,7 +260,7 @@ function post({ s, tl, kopf, scheibe, telefon, ton, fertig, anzahl, hoefe, wechs
 	wechsel([ton, texte[3]], [fertig, texte[4]], t);
 	federn(t + 0.15, 3.5);
 	tl.to(faecher, { keyframes: { y: [0, -8, 0] }, duration: 0.45, ease: 'sine.inOut', stagger: 0.1 }, t + 0.25);
-	welle(t + 0.2, 3, true);
+	welle(t + 0.2, 3);
 	tl.to([kopf, entwurf, ...faecher], { opacity: 0, duration: 0.4, ease: 'power2.in', stagger: 0.04 }, t + 2.8);
 }
 
@@ -357,7 +356,7 @@ function eigen({ s, tl, kopf, scheibe, telefon, ton, fertig, anzahl, hoefe, wech
 	wechsel([ton, texte[2]], [fertig, texte[3]], t);
 	federn(t + 0.15, 3.5);
 	tl.to(felder, { keyframes: { x: [0, 6, 0] }, duration: 0.4, ease: 'sine.inOut', stagger: 0.07 }, t + 0.25);
-	welle(t + 0.2, 3, true);
+	welle(t + 0.2, 3);
 	tl.to([kopf, ...pdfs, vorlage], { opacity: 0, duration: 0.4, ease: 'power2.in' }, t + 2.8);
 }
 
