@@ -7,38 +7,6 @@ komprimiert automatisch.
 Damit alles zusammenpasst: alle Prompts in **einem** Chat erzeugen und das erste gelungene Bild als
 Stilreferenz mitgeben. Keine Schrift und keine Logos im Bild.
 
-## Lösungen (quadratisch, 1600 × 1600)
-
-Über der Bildmitte liegt eine weiße Karte. Das Motiv gehört deshalb an den Rand, die Mitte bleibt ruhig.
-
-### `anruf`
-> Editorial photograph, square 1:1. A real estate agent in their forties shows a bright, empty old-building apartment in Leipzig to a couple, seen from behind near a tall window at the left edge of the frame. The agent's smartphone lies face up on the wooden windowsill at the right edge, ignored. Calm, softly blurred pale blue wall in the centre with no details. Natural morning light, muted colours with a clear sky-blue accent (#4FAAF5), 35mm lens, shallow depth of field, realistic skin and materials, no text, no logos.
-
-### `rueckruf`
-> Editorial photograph, square 1:1. A small, modern real estate office in Germany in warm late-afternoon light. A desk along the bottom edge with a set of apartment keys, a notebook and a coffee cup, a person's hand reaching for the keys at the right edge. The centre is a plain, softly blurred warm yellow wall (#F8D35C) with no details. 35mm lens, shallow depth of field, realistic, no text, no logos, no screens visible.
-
-### `post`
-> Editorial photograph, square 1:1. Early morning in a real estate office, a person at the left edge opens the blinds, a closed laptop on a tidy light-wood desk at the bottom edge, one green plant at the right edge. The centre is a plain, softly blurred pale green wall (#80D68D) with no details. Fresh, quiet light, 35mm lens, shallow depth of field, realistic, no text, no logos.
-
-### `eigen`
-> Editorial photograph, square 1:1. Two colleagues in a small German real estate office collect ideas together, seen from the side at the left edge of the frame, one of them writing by hand in a notebook at the bottom edge. A few blank paper notes lie on the table at the right edge. The centre is a plain, softly blurred soft coral wall (#FF8A8A) with no details. Friendly daylight, 35mm lens, shallow depth of field, realistic skin and materials, no text, no logos, no screens visible.
-
-## Lösungen für Sachverständige (quadratisch, 1600 × 1600)
-
-Gleiche Regel wie oben: Die Mitte bleibt ruhig, dort liegt die weiße Karte.
-
-### `sv-anruf`
-> Editorial photograph, square 1:1. A property valuer in their fifties measures a room in an empty older German house with a laser distance meter, seen from the side at the left edge of the frame. Their smartphone lies face up on a windowsill at the right edge, ignored. Calm, softly blurred pale blue wall in the centre with no details. Natural morning light, muted colours with a clear sky-blue accent (#4FAAF5), 35mm lens, shallow depth of field, realistic skin and materials, no text, no logos.
-
-### `sv-rueckruf`
-> Editorial photograph, square 1:1. The front garden gate of a German single-family house in warm late-afternoon light, a valuer with a clipboard waits at the left edge, a hand opens the gate at the right edge. The centre is a plain, softly blurred warm yellow facade (#F8D35C) with no details. 35mm lens, shallow depth of field, realistic, no text, no logos, no house number.
-
-### `sv-post`
-> Editorial photograph, square 1:1. A tidy desk in a small valuation office in the early morning, neatly stacked folders and a rolled floor plan along the bottom edge, a closed laptop at the left edge, one green plant at the right edge. The centre is a plain, softly blurred pale green wall (#80D68D) with no details. Fresh, quiet light, 35mm lens, shallow depth of field, realistic, no readable writing, no logos.
-
-### `sv-eigen`
-> Editorial photograph, square 1:1. Two colleagues in a small valuation office talk over a table, seen from the side at the left edge of the frame, one writes by hand in a notebook at the bottom edge. A folded floor plan and a folding ruler lie at the right edge. The centre is a plain, softly blurred soft coral wall (#FF8A8A) with no details. Friendly daylight, 35mm lens, shallow depth of field, realistic skin and materials, no readable writing, no logos, no screens visible.
-
 ## Team (Hochformat 4:5, 1600 × 2000)
 
 `milo` und `alexander` bitte **echt fotografieren**, nicht generieren. Bei zwei Gründern, die mit Vertrauen

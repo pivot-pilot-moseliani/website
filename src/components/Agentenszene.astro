@@ -1,0 +1,13 @@
+---
+import Anrufszene from './Anrufszene.astro';
+import Postszene from './Postszene.astro';
+import Rueckrufszene from './Rueckrufszene.astro';
+import Eigenszene from './Eigenszene.astro';
+/** Motion Design zu einem KI-Agenten. `sv`: Beispiele für Immobiliengutachter, `beide`: aus beiden Berufen, sonst für Makler. */
+const szenen = { anruf: Anrufszene, rueckruf: Rueckrufszene, post: Postszene, eigen: Eigenszene };
+interface Props { art: keyof typeof szenen; sv?: boolean; beide?: boolean }
+const { art, ...rest } = Astro.props;
+const Szene = szenen[art];
+---
+
+<Szene {...rest} />

@@ -109,14 +109,6 @@ if (document.documentElement.classList.contains('motion')) {
 		gsap.fromTo(b, { scale: innerWidth < 768 ? 0.92 : 0.8 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: b.parentElement, start: () => 'top bottom-=1', end: 'top 12%', scrub: true } })
 	);
 
-	/* Beispiele spielen einmal ab, sobald man sie sieht */
-	alle('[data-demo]').forEach((d) => {
-		const status = alle('[data-status]', d);
-		const tl = gsap.timeline({ scrollTrigger: { trigger: d, start: 'top 72%' } });
-		tl.fromTo(alle('[data-zeile]', d), { opacity: 0, y: 18, scale: 0.97 }, { opacity: 1, y: 0, scale: 1, duration: 0.55, ease: 'back.out(1.5)', stagger: status.length ? 0.14 : 0.85 });
-		if (status.length) tl.fromTo(status, { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.5, ease: 'back.out(2)', stagger: 0.5 }, '+=0.25');
-	});
-
 	/* Motion Designs in den Lösungskarten */
 	alle('[data-szene]').forEach(starteSzene);
 	alle('[data-zusage]').forEach(starteZusage);

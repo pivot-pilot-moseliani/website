@@ -1,8 +1,5 @@
 ---
-import Anrufszene from './Anrufszene.astro';
-import Postszene from './Postszene.astro';
-import Rueckrufszene from './Rueckrufszene.astro';
-import Eigenszene from './Eigenszene.astro';
+import Agentenszene from './Agentenszene.astro';
 import Extern from '@phosphor-icons/core/bold/arrow-square-out-bold.svg';
 import { loesungen } from '../daten';
 import { loesungenSv } from '../sachverstaendige';
@@ -12,7 +9,6 @@ import { loesungenSv } from '../sachverstaendige';
 interface Props { beide?: boolean; sv?: boolean }
 const { beide = false, sv = false } = Astro.props;
 const liste = sv ? loesungenSv : loesungen;
-const szenen = { anruf: Anrufszene, rueckruf: Rueckrufszene, post: Postszene, eigen: Eigenszene };
 const teaserBeide = {
 	anruf: 'Sie sind im Termin, und wer anruft, bekommt trotzdem eine Antwort. Der KI-Agent fasst alles zusammen.\nDanach lesen Sie in Ruhe, wer etwas wollte und was zu tun ist.',
 	rueckruf: 'Neue Anfragen bekommen einen Rückruf, solange sie frisch sind.\nAuch an Termine und fehlende Unterlagen erinnert er, damit Sie nicht hinterhertelefonieren müssen.',
@@ -23,9 +19,7 @@ const farben = { blau: 'var(--color-blau-hell)', gelb: 'var(--color-gelb-hell)',
 ---
 
 <div class="space-y-4 px-2 md:px-3" data-stapel>
-			{liste.map((l, i) => {
-				const Szene = szenen[l.demo];
-				return (
+			{liste.map((l, i) => (
 				<div class="stapelkarte">
 					<article class="grid origin-top overflow-hidden rounded-2xl lg:min-h-[74svh] lg:grid-cols-2" style={`background:${farben[l.farbe]}`}>
 						<div class="flex flex-col items-start p-6 pb-7 md:p-12 lg:justify-between">
@@ -45,12 +39,11 @@ const farben = { blau: 'var(--color-blau-hell)', gelb: 'var(--color-gelb-hell)',
 							) : <a href={`/${l.slug}/`} class="link mt-6 text-lg">Zum {l.zum}</a>}
 						</div>
 						<div class:list={['relative grid min-h-[23rem] place-items-center overflow-hidden rounded-t-2xl p-4 md:p-10 lg:my-3 lg:rounded-xl', i % 2 ? 'lg:order-first lg:ml-3' : 'lg:mr-3']} style={`background:var(--color-${l.farbe})`}>
-							<Szene sv={sv} beide={beide} />
+							<Agentenszene art={l.demo} sv={sv} beide={beide} />
 						</div>
 					</article>
 				</div>
-				);
-			})}
+			))}
 		</div>
 
 <style>
