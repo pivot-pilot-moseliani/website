@@ -33,10 +33,10 @@ export interface Vertiefung {
 	kannTitel: [string, string];
 	/** Immer sechs, damit das Raster aufgeht */
 	kann: [icon: typeof Haus, titel: string, text: string][];
-	regeln: { h2: [string, string]; text: string; /** Dritter Wert: Bild auf der Karte. Uhr = Text in der Mitte und die markierten halben Stunden (0 bis 47) */ punkte: [titel: string, text: string, bild?: [mitte: string, an: number[]] | 'kontakte' | 'versuche' | 'sortiert' | 'entwurf' | 'gesendet'][] };
+	regeln: { h2: [string, string]; text: string; /** Dritter Wert: Bild auf der Karte. Uhr = Text in der Mitte und die markierten halben Stunden (0 bis 47) */ punkte: [titel: string, text: string, bild?: [mitte: string, an: number[]] | 'kontakte' | 'versuche' | 'sortiert' | 'entwurf' | 'gesendet' | 'auswahl' | 'test' | 'bausteine'][] };
 	passt: string[];
 	passtNicht: string[];
-	tipp: string;
+	tipp?: string;
 }
 
 const stunden = (von: number, bis: number) => Array.from({ length: bis - von }, (_, i) => von + i);
@@ -214,11 +214,14 @@ export const vertiefungen: Record<string, Vertiefung> = {
 		regeln: {
 			h2: ['Klein anfangen,', 'dann ausbauen'],
 			text: 'Ein KI-Agent, der eine Sache gut macht, hilft mehr als einer, der vieles halb kann. Deshalb beginnen wir mit einem Ablauf.',
-			punkte: [['Auswählen', 'Wir suchen die Aufgabe, die häufig vorkommt und klaren Regeln folgt.'], ['Ausprobieren', 'Sie testen mit echten Fällen aus Ihrem Büro, bevor etwas live geht.'], ['Erweitern', 'Läuft der erste Ablauf, kann der nächste dazukommen. Muss er aber nicht.']],
+			punkte: [
+				['Auswählen', 'Wir suchen die Aufgabe, die häufig vorkommt und klaren Regeln folgt.', 'auswahl'],
+				['Ausprobieren', 'Sie testen mit echten Fällen aus Ihrem Büro, bevor etwas live geht.', 'test'],
+				['Erweitern', 'Läuft der erste Ablauf, kann der nächste dazukommen. Muss er aber nicht.', 'bausteine'],
+			],
 		},
 		passt: ['eine Aufgabe jede Woche mehrmals vorkommt', 'sie fast immer gleich abläuft', 'die nötigen Daten digital vorliegen', 'fertige Programme an Ihrem Ablauf vorbeigehen'],
 		passtNicht: ['die Aufgabe nur ein paar Mal im Jahr anfällt', 'jeder Fall eine eigene Entscheidung braucht', 'Ihre vorhandene Software das schon kann'],
-		tipp: 'Kann Ihre Software es schon, sagen wir Ihnen das. Dann brauchen Sie uns dafür nicht.',
 	},
 
 	'immobiliengutachter/ki-telefonassistent': {

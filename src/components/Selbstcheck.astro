@@ -1,0 +1,64 @@
+---
+import Haken from '@phosphor-icons/core/bold/check-bold.svg';
+import Pfeil from '@phosphor-icons/core/bold/arrow-right-bold.svg';
+import Uhr from '@phosphor-icons/core/fill/clock-fill.svg';
+import Person from '@phosphor-icons/core/fill/user-fill.svg';
+/** Vier Fragen zum Nachdenken, je mit kleinem Bild. Reihenfolge der Bilder: Wiederholung, Abtippen, Liegenbleiben, Team. */
+interface Props { fragen: readonly (readonly [titel: string, text: string])[] }
+const farben = ['blau', 'gelb', 'gruen', 'surface-alt'];
+---
+
+<dl class="mt-10 grid gap-2 px-2 md:mt-14 md:gap-3 md:px-3 lg:grid-cols-2">
+	{Astro.props.fragen.map(([t, x], i) => (
+		<div class="check" style={`background:var(--color-${farben[i]})`} data-auf>
+			<div class="contents sm:block">
+				<dt class="mittel max-w-[14ch] text-balance max-sm:-mb-4">{t}</dt>
+				<dd class="max-w-[34ch] text-lg leading-normal sm:mt-4">{x}</dd>
+			</div>
+			<dd class="bild" aria-hidden="true" data-uhr>
+				{i === 0 && (
+					<div class="woche">
+						{['Mo', 'Di', 'Mi', 'Do', 'Fr'].map((d) => <b>{d}</b>)}
+						{Array.from({ length: 15 }, (_, n) => n % 5 === 1 ? <i class="an mal"><Haken width="18" height="18" fill="currentColor" /></i> : <i></i>)}
+					</div>
+				)}
+				{i === 1 && (
+					<div class="doppelt">
+						{[0, 1].map((n) => <>{n === 1 && <span><Pfeil width="22" height="22" fill="currentColor" /></span>}<div class="blatt"><p></p><strong class="an">84 m²</strong><p></p><p></p></div></>)}
+					</div>
+				)}
+				{i === 2 && <div class="stapel"><div class="blatt"></div><div class="blatt"></div><div class="blatt"><p></p><p></p><p></p><p></p></div><span><Uhr width="34" height="34" fill="currentColor" /></span></div>}
+				{i === 3 && <div class="team">{['blau', 'gelb', 'rot'].map((f) => <div><em class="an">{'?'}</em><span style={`background:var(--color-${f})`}><Person width="32" height="32" fill="currentColor" /></span></div>)}</div>}
+			</dd>
+		</div>
+	))}
+</dl>
+
+<style>
+	.check { display: flex; flex-direction: column; justify-content: space-between; gap: 2rem; border-radius: var(--radius-2xl); padding: 1.5rem; }
+	.bild { display: grid; width: 100%; max-width: 15rem; min-height: 11rem; flex-shrink: 0; align-items: center; margin-inline: auto; }
+	.woche { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.4rem; border-radius: var(--radius-xl); background: var(--color-paper); padding: 1rem; text-align: center; font-size: 0.9375rem; }
+	.woche i { display: grid; aspect-ratio: 1; place-items: center; border-radius: 0.5rem; background: var(--color-surface-alt); }
+	.woche .mal { background: var(--color-ink); color: var(--color-paper); }
+	.blatt { display: grid; align-content: start; gap: 0.6rem; border-radius: 0.875rem; background: var(--color-paper); padding: 1.1rem 0.9rem; }
+	.blatt p { height: 0.5rem; border-radius: 99px; background: var(--color-line); }
+	.blatt p:last-child { width: 60%; }
+	.doppelt { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; }
+	.doppelt .blatt { min-height: 8.75rem; }
+	.doppelt strong { width: fit-content; border-radius: 0.375rem; background: var(--color-blau); padding: 0.15rem 0.45rem; font-size: 1.0625rem; white-space: nowrap; }
+	.doppelt span { z-index: 1; display: grid; width: 2.75rem; height: 2.75rem; margin-inline: -0.5rem; place-items: center; border-radius: 50%; background: var(--color-ink); color: var(--color-paper); }
+	.stapel { position: relative; width: 9.5rem; height: 10.5rem; margin-inline: auto; }
+	.stapel .blatt { position: absolute; inset: 0; box-shadow: 0 6px 18px rgb(30 30 30 / 0.1); }
+	.stapel .blatt:nth-child(1) { transform: rotate(-11deg); }
+	.stapel .blatt:nth-child(2) { transform: rotate(7deg); }
+	.stapel .blatt:nth-child(3) { transform: rotate(-2deg); padding-top: 1.6rem; }
+	.stapel span { position: absolute; right: -1.6rem; bottom: -0.6rem; display: grid; width: 3.75rem; height: 3.75rem; place-items: center; border-radius: 50%; background: var(--color-rot); }
+	.team { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; }
+	.team > div { display: grid; justify-items: center; gap: 0.7rem; }
+	.team > div:nth-child(2) { translate: 0 -0.9rem; }
+	.team em { display: grid; width: 2.75rem; height: 2.4rem; place-items: center; border-radius: 0.875rem 0.875rem 0.875rem 0.2rem; background: var(--color-ink); color: var(--color-paper); font-size: 1.25rem; font-style: normal; font-weight: 700; }
+	.team span { display: grid; width: 4.25rem; aspect-ratio: 1; place-items: center; border-radius: 50%; }
+	@media (min-width: 640px) { .check { flex-direction: row; align-items: center; } .bild { width: 15rem; margin-inline: 0; } }
+	@media (min-width: 768px) { .check { padding: 2.5rem; } }
+	@media (min-width: 1024px) and (max-width: 1279px) { .check { flex-direction: column; align-items: stretch; } .bild { margin-inline: auto; } }
+</style>

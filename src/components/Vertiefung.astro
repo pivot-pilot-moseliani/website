@@ -1,5 +1,7 @@
 ---
 import Minus from '@phosphor-icons/core/bold/minus-bold.svg';
+import Plus from '@phosphor-icons/core/bold/plus-bold.svg';
+import Kolben from '@phosphor-icons/core/fill/flask-fill.svg';
 import Brief from '@phosphor-icons/core/fill/envelope-simple-fill.svg';
 import Stift from '@phosphor-icons/core/fill/pencil-simple-fill.svg';
 import Flieger from '@phosphor-icons/core/fill/paper-plane-tilt-fill.svg';
@@ -161,6 +163,19 @@ const lauf = 'text-lg leading-normal md:text-xl md:leading-normal';
 							<ul class="versuche">
 								{[['Anfragen', 4, 'blau'], ['Rechnungen', 2, 'rot'], ['Mängel', 1, 'gruen']].map(([x, n, f]) => <li class="an"><span style={`background:var(--color-${f})`}><Brief width="20" height="20" fill="currentColor" /></span><b>{x}</b><i>{n}</i></li>)}
 							</ul>
+						) : bild === 'auswahl' ? (
+							<ul class="versuche">
+								{['Exposés', 'Unterlagen', 'Übersichten'].map((x, n) => <li class={n ? 'offen' : 'an'}><span class:list={[!n && 'da']}>{!n && <Haken width="20" height="20" fill="currentColor" />}</span><b>{x}</b></li>)}
+							</ul>
+						) : bild === 'test' ? (
+							<div class="brief">
+								<b>Testlauf</b>
+								{['Fall 1', 'Fall 2'].map((x) => <div class="an fall">{x}<Haken width="18" height="18" fill="currentColor" /></div>)}
+								<em class="entwurf">Noch nicht live</em>
+								<span class="entwurf"><Kolben width="28" height="28" fill="currentColor" /></span>
+							</div>
+						) : bild === 'bausteine' ? (
+							<ul class="bausteine"><li class="an"><Haken width="34" height="34" fill="currentColor" /></li>{[1, 2, 3].map(() => <li class="plus"><Plus width="26" height="26" fill="currentColor" /></li>)}</ul>
 						) : bild === 'entwurf' || bild === 'gesendet' ? (
 							<div class="brief">
 								<b>{bild === 'entwurf' ? 'An: Lena Vogt' : 'An: Familie Brandt'}</b>
@@ -197,7 +212,7 @@ const lauf = 'text-lg leading-normal md:text-xl md:leading-normal';
 			<div class="rounded-2xl bg-surface-alt p-6 md:p-10 lg:p-14" data-auf>
 				<h3 class="mittel">Eher nicht, wenn</h3>
 				<Punkte icon={Minus} class="mt-8 md:mt-12" liste={v.passtNicht} />
-				<p class="mt-8 max-w-[44ch] text-lg leading-normal text-muted">{v.tipp}</p>
+				{v.tipp && <p class="mt-8 max-w-[44ch] text-lg leading-normal text-muted">{v.tipp}</p>}
 			</div>
 		</div>
 	</section>
@@ -232,6 +247,12 @@ const lauf = 'text-lg leading-normal md:text-xl md:leading-normal';
 	.brief span { position: absolute; right: -0.9rem; bottom: -0.9rem; display: grid; width: 3.75rem; height: 3.75rem; place-items: center; border-radius: 50%; }
 	.brief .entwurf { background: var(--color-blau); }
 	.brief .gesendet { background: var(--color-gruen); }
+	.versuche .offen { opacity: 0.55; }
+	.fall { display: flex; align-items: center; justify-content: space-between; border-radius: 0.625rem; background: var(--color-surface-alt); padding: 0.35rem 0.75rem; }
+	.brief:has(.fall) { gap: 0.45rem; }
+	.bausteine { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; padding: 0.75rem; }
+	.bausteine li { display: grid; aspect-ratio: 1; place-items: center; border-radius: var(--radius-xl); background: var(--color-ink); color: var(--color-paper); }
+	.bausteine .plus { border: 3px dashed color-mix(in srgb, var(--color-ink) 28%, transparent); background: none; color: var(--color-muted); }
 	/* Zeitstrahl: Linie läuft von Punkt zu Punkt und endet beim letzten */
 	.station { position: relative; padding-left: 2.75rem; }
 	.station::before { content: ''; position: absolute; left: 0; top: 0.2rem; width: 1.5rem; height: 1.5rem; border-radius: 50%; background: var(--color-ink); }
