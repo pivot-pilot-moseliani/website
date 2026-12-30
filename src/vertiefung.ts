@@ -33,7 +33,7 @@ export interface Vertiefung {
 	kannTitel: [string, string];
 	/** Immer sechs, damit das Raster aufgeht */
 	kann: [icon: typeof Haus, titel: string, text: string][];
-	regeln: { h2: [string, string]; text: string; /** Dritter Wert: Uhr mit den halben Stunden (0 bis 47), in denen der KI-Agent rangeht, und Text in der Mitte */ punkte: [titel: string, text: string, uhr?: [mitte: string, an: number[]]][] };
+	regeln: { h2: [string, string]; text: string; /** Dritter Wert: Bild auf der Karte. Uhr = Text in der Mitte und die markierten halben Stunden (0 bis 47) */ punkte: [titel: string, text: string, bild?: [mitte: string, an: number[]] | 'kontakte' | 'versuche'][] };
 	passt: string[];
 	passtNicht: string[];
 	tipp: string;
@@ -94,13 +94,14 @@ export const vertiefungen: Record<string, Vertiefung> = {
 		kern: {
 			art: 'zeitstrahl',
 			h2: ['Von der Anfrage', 'zum vorbereiteten Gespräch'],
-			text: 'Dienstagabend, im Büro ist niemand mehr. Auf Ihrer Webseite füllt jemand das Kontaktformular aus. So könnte es weitergehen.',
+			text: 'Dienstagabend, im Büro ist niemand mehr. Auf Ihrer Webseite füllt jemand das Kontaktformular aus.',
+			schluss: 'So könnte es weitergehen:',
 			schritte: [
 				['18:42 Uhr', 'Die Anfrage kommt an', 'Familie Brandt sucht ein Haus und hat eine Telefonnummer hinterlassen. Dem Rückruf hat sie im Formular zugestimmt.'],
 				['18:43 Uhr', 'Der KI-Agent ruft an', 'Er meldet sich mit dem Namen Ihres Büros und sagt, dass er eine KI ist. Die Anfrage ist noch frisch, die Familie weiß sofort, worum es geht.'],
 				['18:46 Uhr', 'Die wichtigsten Fragen sind geklärt', 'Was wird gesucht, in welcher Lage, mit welchem Budget und bis wann? Er stellt nur die Fragen, die Sie vorher festgelegt haben.'],
 				['18:47 Uhr', 'Alles steht im CRM', 'Die Antworten liegen beim Kontakt. Ihr Team sieht am nächsten Morgen, wer angefragt hat und was als Nächstes zu tun ist.'],
-				['Am nächsten Tag', 'Sie rufen vorbereitet an', 'Sie kennen Wunsch und Rahmen schon. Das Gespräch beginnt gleich bei den passenden Immobilien.'],
+				['Am nächsten Tag', 'Sie rufen vorbereitet an', 'Sie kennen Wunsch und Rahmen schon. Das Gespräch beginnt gleich bei der passenden Immobilie.'],
 			],
 		},
 		ergebnis: {
@@ -126,11 +127,15 @@ export const vertiefungen: Record<string, Vertiefung> = {
 		regeln: {
 			h2: ['Sie bestimmen,', 'wen er anruft'],
 			text: 'Der KI-Agent telefoniert nur nach Ihren Vorgaben. Diese drei Punkte legen wir vor dem Start gemeinsam fest.',
-			punkte: [['Wen', 'Nur Kontakte aus Quellen, die Sie freigeben, zum Beispiel aus Webformular oder CRM.'], ['Wann', 'Sie geben die Uhrzeiten vor. Außerhalb davon wartet er bis zum nächsten passenden Zeitpunkt.'], ['Wie oft', 'Geht niemand ran, versucht er es so oft erneut, wie Sie es möchten. Danach lässt er es gut sein.']],
+			punkte: [
+				['Wen', 'Nur Kontakte aus Quellen, die Sie freigeben.', 'kontakte'],
+				['Wann', 'Sie geben die Uhrzeiten vor. Außerhalb davon wartet er bis zum nächsten passenden Zeitpunkt.', ['8 bis 20 Uhr', stunden(16, 40)]],
+				['Wie oft', 'Geht niemand ran, versucht er es so oft erneut, wie Sie es möchten. Danach lässt er es gut sein.', 'versuche'],
+			],
 		},
-		passt: ['regelmäßig Anfragen über Webseite oder Portale kommen', 'Rückrufe oft erst am nächsten Tag möglich sind', 'viele alte Kontakte ungenutzt im CRM liegen', 'Termine immer wieder ohne Absage platzen'],
+		passt: ['regelmäßig Anfragen über Webseite oder Portale kommen', 'viele alte Kontakte ungenutzt im CRM liegen', 'Termine immer wieder ohne Absage platzen'],
 		passtNicht: ['Sie nur wenige Anfragen im Monat bekommen', 'Sie jeden Interessenten von Anfang an selbst sprechen möchten', 'für Ihre Kontakte keine Zustimmung zum Anruf vorliegt'],
-		tipp: 'Unsicher? Im Erstgespräch schauen wir uns an, wie lange Anfragen bei Ihnen heute warten.',
+		tipp: 'Unsicher? Im Audit schauen wir uns an, wie lange Anfragen bei Ihnen heute warten.',
 	},
 
 	'immobilienmakler/ki-email-assistent': {

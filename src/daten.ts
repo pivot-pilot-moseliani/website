@@ -55,7 +55,7 @@ export const loesungen = [
 		h1: ['KI-Rückrufagent', 'für Immobilienmakler'],
 		seoTitel: 'KI-Rückrufagent für Immobilienmakler',
 		seoText: 'Neue Interessenten bekommen sofort einen Rückruf: Der KI-Rückrufagent für Immobilienmakler klärt Budget, Lage und Zeitplan, bevor Sie übernehmen.',
-		was: 'Ein KI-Rückrufagent für Immobilienmakler ist ein KI-Agent, der Interessenten anruft, sobald ihre Anfrage eingeht. Er fragt, was gesucht wird, und hält Budget, Lage und Zeitplan fest. Sie sprechen danach mit vorbereiteten Kontakten und müssen keine Liste mehr abtelefonieren.',
+		was: 'Ein KI-Rückrufagent für Immobilienmakler ist ein KI-Agent, der Interessenten anruft, sobald ihre Anfrage eingeht. Er fragt, was gesucht wird, und hält Budget, Lage und Zeitplan fest. Wer direkt nach der Anfrage angerufen wird, ist noch mitten im Thema: Solche Leads sind heißer und werden eher zu Kunden.',
 		nicht: 'Er macht keine Kaltakquise. Angerufen werden Menschen, die bei Ihnen angefragt haben oder dem Anruf zugestimmt haben.',
 		fragen: [
 			{ f: 'Wie schnell ruft der KI-Agent nach einer Anfrage an?', a: 'Der Anruf startet automatisch, sobald die Anfrage in Ihrem System ankommt. Uhrzeiten, zu denen nicht angerufen werden soll, legen wir vorher fest.' },

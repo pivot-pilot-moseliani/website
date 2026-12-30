@@ -1,5 +1,8 @@
 ---
 import Minus from '@phosphor-icons/core/bold/minus-bold.svg';
+import Person from '@phosphor-icons/core/fill/user-fill.svg';
+import Haken from '@phosphor-icons/core/bold/check-bold.svg';
+import Kreuz from '@phosphor-icons/core/bold/x-bold.svg';
 import Pfeil from '@phosphor-icons/core/bold/arrow-right-bold.svg';
 import Punkte from './Punkte.astro';
 import type { Vertiefung } from '../vertiefung';
@@ -126,7 +129,7 @@ const lauf = 'text-lg leading-normal md:text-xl md:leading-normal';
 			</dl>
 			<div class="grid gap-5 rounded-2xl bg-ink p-6 text-paper md:p-10 lg:grid-cols-2 lg:gap-16 lg:p-14" data-auf>
 				<h3 class="mittel">Was er nicht macht</h3>
-				<p class:list={['max-w-[52ch] text-line', lauf]}>{nicht}</p>
+				<p class:list={['max-w-[52ch] text-line', lauf]}><b class="text-paper">{nicht.slice(0, nicht.indexOf('.') + 1)}</b>{nicht.slice(nicht.indexOf('.') + 1)}</p>
 			</div>
 		</div>
 	</section>
@@ -140,14 +143,24 @@ const lauf = 'text-lg leading-normal md:text-xl md:leading-normal';
 	</section>
 	{regeln.punkte[0][2] && (
 		<dl class="mt-10 grid gap-2 px-2 md:mt-14 md:gap-3 md:px-3 lg:grid-cols-3">
-			{regeln.punkte.map(([t, x, uhr], i) => (
-				<div class:list={['flex flex-col gap-8 rounded-2xl p-6 max-lg:sm:flex-row max-lg:sm:items-center md:gap-10 md:p-10', ['bg-gelb', 'bg-gelb-hell', 'bg-surface-alt'][i]]} data-auf>
-					<dd class="uhr" aria-hidden="true" data-uhr>
-						<svg viewBox="0 0 200 200">
-							{Array.from({ length: 48 }, (_, h) => <line x1="100" y1="22" x2="100" y2="42" class={uhr![1].includes(h) ? 'an' : 'aus'} transform={`rotate(${h * 7.5 + 3.75} 100 100)`} />)}
-							{[['0', 100, 12], ['6', 192, 104], ['12', 100, 197], ['18', 8, 104]].map(([n, a, b]) => <text x={a} y={b}>{n}</text>)}
-						</svg>
-						<span>{uhr![0]}</span>
+			{regeln.punkte.map(([t, x, bild], i) => (
+				<div class:list={['flex flex-col gap-8 rounded-2xl p-6 max-lg:sm:flex-row max-lg:sm:items-center md:gap-10 md:p-10', [farbe === 'blau' ? 'bg-gelb' : 'bg-rot', farbe === 'blau' ? 'bg-gelb-hell' : 'bg-rot-hell', 'bg-surface-alt'][i]]} data-auf>
+					<dd class="bild" aria-hidden="true" data-uhr>
+						{bild === 'kontakte' ? (
+							<ul class="kontakte">{Array.from({ length: 9 }, (_, n) => <li class={[0, 2, 3, 4, 7].includes(n) ? 'an' : 'aus'}><Person width="34" height="34" fill="currentColor" /></li>)}</ul>
+						) : bild === 'versuche' ? (
+							<ol class="versuche">
+								{['Niemand da', 'Niemand da', 'Erreicht'].map((x, n) => <li class="an"><span class:list={[n === 2 && 'da']}>{n === 2 ? <Haken width="20" height="20" fill="currentColor" /> : <Kreuz width="20" height="20" fill="currentColor" />}</span><b>{n + 1}. Anruf</b><i>{x}</i></li>)}
+							</ol>
+						) : bild && (
+							<div class="uhr">
+								<svg viewBox="0 0 200 200">
+									{Array.from({ length: 48 }, (_, h) => <line x1="100" y1="22" x2="100" y2="42" class={bild[1].includes(h) ? 'an' : 'aus'} transform={`rotate(${h * 7.5 + 3.75} 100 100)`} />)}
+									{[['0', 100, 12], ['6', 192, 104], ['12', 100, 197], ['18', 8, 104]].map(([n, a, b]) => <text x={a} y={b}>{n}</text>)}
+								</svg>
+								<span>{bild[0]}</span>
+							</div>
+						)}
 					</dd>
 					<div class="contents sm:block">
 						<dt class="mittel max-sm:-mb-5">{t}</dt>
@@ -180,12 +193,20 @@ const lauf = 'text-lg leading-normal md:text-xl md:leading-normal';
 	.ki { border-bottom-left-radius: 0.25rem; background: var(--color-paper); }
 	.du { align-self: flex-end; border-bottom-right-radius: 0.25rem; background: var(--color-ink); color: var(--color-paper); }
 	/* Tagesuhr: dunkle Striche sind die Zeiten, in denen der KI-Agent rangeht */
-	.uhr { position: relative; width: 100%; max-width: 15rem; flex-shrink: 0; margin-inline: auto; }
+	.bild { display: grid; width: 100%; max-width: 15rem; aspect-ratio: 1; flex-shrink: 0; align-items: center; margin-inline: auto; }
+	.uhr { position: relative; }
 	.uhr svg { display: block; width: 100%; overflow: visible; }
 	.uhr line { stroke: var(--color-ink); stroke-width: 7; stroke-linecap: round; }
-	.uhr .aus { opacity: 0.12; }
+	.bild .aus { opacity: 0.12; }
 	.uhr text { fill: var(--color-ink); font-size: 11px; font-weight: 600; text-anchor: middle; }
 	.uhr span { position: absolute; inset: 0; display: grid; place-items: center; font-size: 1.25rem; font-weight: 700; letter-spacing: -0.02em; }
+	.kontakte { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.85rem; padding: 0.5rem; }
+	.kontakte li { display: grid; aspect-ratio: 1; place-items: center; border-radius: 50%; background: var(--color-ink); color: var(--color-paper); }
+	.versuche { display: grid; gap: 0.6rem; }
+	.versuche li { display: flex; align-items: center; gap: 0.75rem; border-radius: 99px; background: var(--color-paper); padding: 0.6rem 1.1rem 0.6rem 0.6rem; white-space: nowrap; }
+	.versuche span { display: grid; width: 2.5rem; height: 2.5rem; flex-shrink: 0; place-items: center; border-radius: 50%; background: var(--color-line); }
+	.versuche .da { background: var(--color-gruen); }
+	.versuche i { margin-left: auto; font-style: normal; color: var(--color-muted); }
 	/* Zeitstrahl: Linie läuft von Punkt zu Punkt und endet beim letzten */
 	.station { position: relative; padding-left: 2.75rem; }
 	.station::before { content: ''; position: absolute; left: 0; top: 0.2rem; width: 1.5rem; height: 1.5rem; border-radius: 50%; background: var(--color-ink); }
