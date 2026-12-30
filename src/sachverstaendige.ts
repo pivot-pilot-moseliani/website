@@ -61,7 +61,7 @@ export const loesungenSv = [
 		seoTitel: 'KI-E-Mail-Agent für Immobiliengutachter',
 		seoText: 'Unterlagen sortiert, Nachfragen geschrieben: Der KI-E-Mail-Agent für Immobiliengutachter ordnet Mails und Anhänge dem Auftrag zu.',
 		was: 'Ein KI-E-Mail-Agent für Immobiliengutachter ist ein KI-Agent, der Mails und Anhänge dem passenden Auftrag zuordnet. Er gleicht ab, welche Unterlagen für das Gutachten noch fehlen, und schreibt die Nachfrage als Entwurf. Sie prüfen ihn, senden ihn ab und arbeiten am Gutachten weiter.',
-		nicht: 'Er verschickt normalerweise nichts ohne Ihre Freigabe und schreibt keine Gutachten. Post von Gerichten legt er Ihnen vor, statt eine Antwort zu entwerfen.',
+		nicht: 'Er verschickt nichts ohne Ihre Freigabe und schreibt keine Gutachten. Post von Gerichten legt er Ihnen vor, statt eine Antwort zu entwerfen.',
 		fragen: [
 			{ f: 'Erkennt die KI, welche Unterlagen für ein Gutachten fehlen?', a: 'Sie gleicht die Anhänge mit der Liste ab, die Sie je Auftragsart festlegen. Fehlt etwas, liegt eine Nachfrage als Entwurf bereit. Ob ein Dokument inhaltlich ausreicht, prüfen Sie.' },
 			{ f: 'Was passiert mit vertraulichen Dokumenten?', a: 'Vor dem Start schließen wir einen Vertrag zur Auftragsverarbeitung. Darin steht, welche Daten verarbeitet werden und welche Dienste beteiligt sind. Welche Postfächer und Ordner der KI-Agent sehen darf, bestimmen Sie.' },

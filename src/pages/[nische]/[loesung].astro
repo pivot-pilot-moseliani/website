@@ -41,7 +41,7 @@ const alleFragen = [...l.fragen, ...fragen.filter((x) => /kostet|Datenschutz/.te
 	</section>
 
 	<section class="abschnitt wrap">
-		<h2 class="h2" data-auf>Was ist ein <b>{l.ein}?</b></h2>
+		<h2 class="h2" data-auf>Was ist ein <b class="inline-block">{l.ein}?</b></h2>
 		<p class="mt-8 max-w-[52ch] text-xl leading-normal md:text-2xl md:leading-snug" data-auf>{l.was}</p>
 	</section>
 
@@ -59,7 +59,7 @@ const alleFragen = [...l.fragen, ...fragen.filter((x) => /kostet|Datenschutz/.te
 
 	<section class="abschnitt wrap">
 		<div class="mx-auto max-w-[54rem]">
-			<h2 class="h2 mb-10 md:mb-14" data-auf>Fragen zum <b>{l.zum}</b></h2>
+			<h2 class="h2 mb-10 md:mb-14" data-auf>Fragen zum <b class="block">{l.zum}</b></h2>
 			<Fragen liste={alleFragen} />
 		</div>
 	</section>
