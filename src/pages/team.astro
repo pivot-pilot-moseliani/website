@@ -33,7 +33,7 @@ const staffel = [
 		<div class="mitte" aria-hidden="true" data-auf><Logo class="size-16 lg:size-32" /></div>
 		{personen.map((p) => (
 			<article data-auf>
-				<Bild id={p.id} alt={`${p.name}, ${p.rolle} von CoSystems`} mass="4:5" farbe={`var(--color-${p.farbe}-hell)`} class="relative aspect-[4/5] w-1/2 rounded-2xl md:w-full" sizes="(min-width: 768px) 22rem, 46vw" />
+				<Bild frei id={p.id} alt={`${p.name}, ${p.rolle} von CoSystems`} mass="4:5" farbe={`var(--color-${p.farbe}-hell)`} class="relative aspect-[4/5] w-1/2 rounded-2xl md:w-full" sizes="(min-width: 768px) 22rem, 46vw" />
 				<div class="pt-5">
 					<h2 class="text-3xl font-bold leading-tight tracking-[-0.03em]">{p.name}</h2>
 					<p class="mt-1 text-lg text-muted">{p.rolle}</p>

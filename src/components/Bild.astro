@@ -4,22 +4,29 @@ import { Image } from 'astro:assets';
 /**
  * Bild mit eingebautem Platzhalter. Liegt src/assets/bilder/<id>.(jpg|png|webp|avif) vor,
  * wird es automatisch optimiert eingesetzt. Sonst erscheint die beschriftete Fläche.
+ * `frei` = ausgeschnittene Person: keine Fläche, nur ein Schatten.
  * Prompts zu jeder id: website/BILDER.md
  */
-interface Props { id: string; alt: string; mass: string; farbe?: string; class?: string; sizes?: string }
-const { id, alt, mass, farbe = 'var(--color-surface-alt)', class: klasse = '', sizes = '(min-width: 1024px) 50vw, 100vw' } = Astro.props;
+interface Props { id: string; alt: string; mass: string; farbe?: string; frei?: boolean; class?: string; sizes?: string }
+const { id, alt, mass, farbe = 'var(--color-surface-alt)', frei = false, class: klasse = '', sizes = '(min-width: 1024px) 50vw, 100vw' } = Astro.props;
 const alle = import.meta.glob<{ default: ImageMetadata }>('/src/assets/bilder/*.{jpg,jpeg,png,webp,avif}', { eager: true });
 const treffer = Object.entries(alle).find(([p]) => p.split('/').pop()!.replace(/\.\w+$/, '') === id)?.[1].default;
+const solo = frei && treffer;
 ---
 
-<div class:list={['overflow-hidden', klasse]} style={`background:${farbe}`}>
-	{/* Ringe liegen immer dahinter: sichtbar beim Platzhalter und bei freigestellten Fotos */}
-	<svg class="absolute left-1/2 top-1/2 w-[130%] max-w-none -translate-x-1/2 -translate-y-1/2 text-ink/10" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="50" cy="50" r="46" /><circle cx="50" cy="50" r="22" /></svg>
+<div class:list={[solo ? 'solo' : 'overflow-hidden', klasse]} style={solo ? undefined : `background:${farbe}`}>
 	{treffer ? (
 		<Image src={treffer} alt={alt} widths={[480, 800, 1200, 1800]} sizes={sizes} class="absolute inset-0 size-full object-cover" />
 	) : (
 		<div class="absolute inset-0" role="img" aria-label={`Platzhalter: ${alt}`}>
+			<svg class="absolute left-1/2 top-1/2 w-[130%] max-w-none -translate-x-1/2 -translate-y-1/2 text-ink/10" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="50" cy="50" r="46" /><circle cx="50" cy="50" r="22" /></svg>
 			<p class="absolute left-5 top-4 text-sm font-medium leading-snug text-ink/75">Bild folgt: {id}<br />{mass}</p>
 		</div>
 	)}
 </div>
+
+<style>
+	/* Unten abgeschnitten, sonst läge auch unter der Schnittkante ein Schatten */
+	.solo { clip-path: inset(-3rem -3rem 0); }
+	.solo :global(img) { filter: drop-shadow(0 0.5rem 1rem rgb(30 30 30 / 0.35)); }
+</style>
