@@ -76,4 +76,6 @@
 /* Impressum und Datenschutz */
 .recht h2 { margin: 2.5rem 0 0.5rem; font-size: 1.35rem; font-weight: 700; }
 .recht p { max-width: 65ch; }
+.recht p + p, .recht p + ul, .recht ul + p { margin-top: 0.9rem; }
+.recht ul { max-width: 65ch; list-style: disc; padding-left: 1.25rem; }
 .recht mark { background: var(--color-gelb); padding: 0 0.25em; }
