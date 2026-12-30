@@ -33,7 +33,7 @@ export interface Vertiefung {
 	kannTitel: [string, string];
 	/** Immer sechs, damit das Raster aufgeht */
 	kann: [icon: typeof Haus, titel: string, text: string][];
-	regeln: { h2: [string, string]; text: string; /** Dritter Wert: Bild auf der Karte. Uhr = Text in der Mitte und die markierten halben Stunden (0 bis 47) */ punkte: [titel: string, text: string, bild?: [mitte: string, an: number[]] | 'kontakte' | 'versuche'][] };
+	regeln: { h2: [string, string]; text: string; /** Dritter Wert: Bild auf der Karte. Uhr = Text in der Mitte und die markierten halben Stunden (0 bis 47) */ punkte: [titel: string, text: string, bild?: [mitte: string, an: number[]] | 'kontakte' | 'versuche' | 'sortiert' | 'entwurf' | 'gesendet'][] };
 	passt: string[];
 	passtNicht: string[];
 	tipp: string;
@@ -160,13 +160,13 @@ export const vertiefungen: Record<string, Vertiefung> = {
 		wechsel: [
 			['Morgens', 'Sie lesen alles einmal durch, um zu sehen, was wichtig ist.', 'Wichtiges steht oben, der Rest ist einsortiert.'],
 			['Bei Standardfragen', 'Sie schreiben zum zehnten Mal dieselbe Antwort oder suchen die alte Mail zum Kopieren.', 'Der Entwurf liegt bereit. Sie passen ihn an, wenn nötig.'],
-			['Bei Irrläufern', 'Rechnungen und Mängelmeldungen bleiben liegen, weil sie eigentlich woanders hingehören.', 'Sie sind schon bei der richtigen Person, bevor Sie davon wissen müssen.'],
+			['Bei Mails für andere', 'Rechnungen und Mängelmeldungen bleiben liegen, weil sie eigentlich woanders hingehören.', 'Sie sind schon bei der richtigen Person, bevor Sie davon wissen müssen.'],
 		],
 		kannTitel: ['Was er im Postfach', 'übernimmt'],
 		kann: [
 			[Etikett, 'Postfach sortieren', 'Jede Mail bekommt das passende Label, sobald sie eintrifft.'],
 			[Stift, 'Antworten entwerfen', 'Der Entwurf liegt im Postfach. Sie lesen, ändern und senden.'],
-			[Weiche, 'Irrläufer weiterleiten', 'Rechnungen gehen an die Buchhaltung, Mängel an den Dienstleister.'],
+			[Weiche, 'Mails weiterleiten', 'Rechnungen gehen an die Buchhaltung, Mängel an den Dienstleister.'],
 			[Glocke, 'Team benachrichtigen', 'Wer zuständig ist, erfährt sofort, dass etwas ansteht.'],
 			[Haus, 'Objekt zuordnen', 'Er erkennt, zu welcher Immobilie eine Anfrage gehört, und nutzt die passenden Daten.'],
 			[Daten, 'Angaben ins CRM eintragen', 'Name, Nummer und Anliegen aus der Mail stehen danach beim Kontakt.'],
@@ -174,7 +174,11 @@ export const vertiefungen: Record<string, Vertiefung> = {
 		regeln: {
 			h2: ['Sie bestimmen,', 'wie weit er geht'],
 			text: 'Viele Büros fangen mit dem Sortieren an und geben dem KI-Agenten nach und nach mehr. Alle drei Stufen sind möglich.',
-			punkte: [['Nur sortieren', 'Er vergibt Labels und leitet weiter. Antworten schreiben Sie wie bisher selbst.'], ['Entwürfe schreiben', 'Zusätzlich bereitet er Antworten vor. Sie prüfen und senden jede einzelne.'], ['Einzelnes senden', 'Einfache Standardmails gehen auf Wunsch automatisch raus, zum Beispiel eine Eingangsbestätigung.']],
+			punkte: [
+				['Nur sortieren', 'Er vergibt Labels und leitet weiter. Antworten schreiben Sie wie bisher selbst.', 'sortiert'],
+				['Entwürfe schreiben', 'Zusätzlich bereitet er Antworten vor. Sie prüfen und senden jede einzelne.', 'entwurf'],
+				['Einzelnes senden', 'Einfache Standardmails gehen auf Wunsch automatisch raus, zum Beispiel eine Eingangsbestätigung.', 'gesendet'],
+			],
 		},
 		passt: ['täglich viele Mails mit ähnlichen Fragen kommen', 'mehrere Personen in ein Postfach schauen', 'oft unklar ist, wer sich um eine Mail kümmert', 'Antworten manchmal mehrere Tage brauchen'],
 		passtNicht: ['Sie Ihr Postfach ohne Mühe jeden Tag leer bekommen', 'fast jede Mail eine ganz eigene Antwort braucht', 'Anfragen bei Ihnen vor allem per Telefon kommen'],

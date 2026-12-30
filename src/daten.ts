@@ -77,8 +77,8 @@ export const loesungen = [
 		h1: ['KI-E-Mail-Agent', 'für Immobilienmakler'],
 		seoTitel: 'KI-E-Mail-Agent für Immobilienmakler',
 		seoText: 'Morgens ein aufgeräumtes Postfach: Der KI-E-Mail-Agent für Immobilienmakler sortiert Mails, leitet sie weiter und bereitet Antworten vor.',
-		was: 'Ein KI-E-Mail-Agent für Immobilienmakler ist ein KI-Agent, der neue Mails liest, sortiert und Antworten vorbereitet. Rechnungen und Mängelmeldungen gibt er an die zuständige Person weiter. Sie kümmern sich um die Mails, die wirklich Sie brauchen, und senden die übrigen Entwürfe nach einem kurzen Blick ab.',
-		nicht: 'Er verschickt normalerweise keine Antworten von allein. Entwürfe bleiben Entwürfe, bis ein Mensch sie freigibt.',
+		was: 'Ein KI-E-Mail-Agent für Immobilienmakler ist ein KI-Agent, mit dem Sie nicht mehr in Ihrem Postfach versinken. Er liest und sortiert neue Mails und bereitet Ihnen direkt Antworten vor. Rechnungen und Mängelmeldungen gibt er an die zuständige Person weiter.',
+		nicht: 'Er verschickt keine Antworten von allein. Entwürfe bleiben Entwürfe, bis ein Mensch sie freigibt.',
 		fragen: [
 			{ f: 'Verschickt die KI E-Mails in meinem Namen?', a: 'Nicht ohne Sie. Der KI-Agent legt Entwürfe in Ihr Postfach. Sie prüfen und senden. Einzelne Standardmails lassen sich auf Wunsch automatisieren.' },
 			{ f: 'Funktioniert das mit Outlook und Gmail?', a: 'Der KI-Agent arbeitet in Ihrem vorhandenen Postfach, zum Beispiel in Outlook oder Gmail. Sie brauchen kein neues Mailprogramm.' },

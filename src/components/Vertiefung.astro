@@ -1,5 +1,8 @@
 ---
 import Minus from '@phosphor-icons/core/bold/minus-bold.svg';
+import Brief from '@phosphor-icons/core/fill/envelope-simple-fill.svg';
+import Stift from '@phosphor-icons/core/fill/pencil-simple-fill.svg';
+import Flieger from '@phosphor-icons/core/fill/paper-plane-tilt-fill.svg';
 import Person from '@phosphor-icons/core/fill/user-fill.svg';
 import Haken from '@phosphor-icons/core/bold/check-bold.svg';
 import Kreuz from '@phosphor-icons/core/bold/x-bold.svg';
@@ -13,6 +16,8 @@ const { v, farbe, nicht } = Astro.props;
 const { kern, ergebnis, regeln } = v;
 const andere = ['gelb', 'gruen', 'rot', 'blau'].filter((f) => f !== farbe).map((f) => `${f}-hell`);
 const kacheln = [farbe, `${farbe}-hell`, ...andere, `${farbe}-hell`];
+/** Farbe der drei Regelkarten: hebt sich von der Seitenfarbe und der grünen Karte darunter ab */
+const karten = farbe === 'gelb' ? ['bg-rot', 'bg-rot-hell'] : ['bg-gelb', 'bg-gelb-hell'];
 const lauf = 'text-lg leading-normal md:text-xl md:leading-normal';
 ---
 
@@ -144,7 +149,7 @@ const lauf = 'text-lg leading-normal md:text-xl md:leading-normal';
 	{regeln.punkte[0][2] && (
 		<dl class="mt-10 grid gap-2 px-2 md:mt-14 md:gap-3 md:px-3 lg:grid-cols-3">
 			{regeln.punkte.map(([t, x, bild], i) => (
-				<div class:list={['flex flex-col gap-8 rounded-2xl p-6 max-lg:sm:flex-row max-lg:sm:items-center md:gap-10 md:p-10', [farbe === 'blau' ? 'bg-gelb' : 'bg-rot', farbe === 'blau' ? 'bg-gelb-hell' : 'bg-rot-hell', 'bg-surface-alt'][i]]} data-auf>
+				<div class:list={['flex flex-col gap-8 rounded-2xl p-6 max-lg:sm:flex-row max-lg:sm:items-center md:gap-10 md:p-10', [...karten, 'bg-surface-alt'][i]]} data-auf>
 					<dd class="bild" aria-hidden="true" data-uhr>
 						{bild === 'kontakte' ? (
 							<ul class="kontakte">{Array.from({ length: 9 }, (_, n) => <li class={[0, 2, 3, 4, 7].includes(n) ? 'an' : 'aus'}><Person width="34" height="34" fill="currentColor" /></li>)}</ul>
@@ -152,6 +157,17 @@ const lauf = 'text-lg leading-normal md:text-xl md:leading-normal';
 							<ol class="versuche">
 								{['Niemand da', 'Niemand da', 'Erreicht'].map((x, n) => <li class="an"><span class:list={[n === 2 && 'da']}>{n === 2 ? <Haken width="20" height="20" fill="currentColor" /> : <Kreuz width="20" height="20" fill="currentColor" />}</span><b>{n + 1}. Anruf</b><i>{x}</i></li>)}
 							</ol>
+						) : bild === 'sortiert' ? (
+							<ul class="versuche">
+								{[['Anfragen', 4, 'blau'], ['Rechnungen', 2, 'rot'], ['Mängel', 1, 'gruen']].map(([x, n, f]) => <li class="an"><span style={`background:var(--color-${f})`}><Brief width="20" height="20" fill="currentColor" /></span><b>{x}</b><i>{n}</i></li>)}
+							</ul>
+						) : bild === 'entwurf' || bild === 'gesendet' ? (
+							<div class="brief">
+								<b>{bild === 'entwurf' ? 'An: Lena Vogt' : 'An: Familie Brandt'}</b>
+								<p class="an"></p><p class="an"></p>{bild === 'entwurf' && <p class="an"></p>}<p class="an"></p>
+								<em class={bild}>{bild === 'entwurf' ? 'Entwurf' : 'Gesendet'}</em>
+								<span class={bild}>{bild === 'entwurf' ? <Stift width="26" height="26" fill="currentColor" /> : <Flieger width="26" height="26" fill="currentColor" />}</span>
+							</div>
 						) : bild && (
 							<div class="uhr">
 								<svg viewBox="0 0 200 200">
@@ -207,6 +223,15 @@ const lauf = 'text-lg leading-normal md:text-xl md:leading-normal';
 	.versuche span { display: grid; width: 2.5rem; height: 2.5rem; flex-shrink: 0; place-items: center; border-radius: 50%; background: var(--color-line); }
 	.versuche .da { background: var(--color-gruen); }
 	.versuche i { margin-left: auto; font-style: normal; color: var(--color-muted); }
+	.brief { position: relative; display: grid; gap: 0.8rem; border-radius: var(--radius-xl); background: var(--color-paper); padding: 1.35rem; }
+	.brief b { margin-bottom: 0.2rem; }
+	.brief p { height: 0.6rem; border-radius: 99px; background: var(--color-line); }
+	.brief p:nth-of-type(2) { width: 88%; }
+	.brief p:last-of-type { width: 55%; }
+	.brief em { width: fit-content; margin-top: 0.4rem; border-radius: 99px; padding: 0.3rem 0.85rem; font-style: normal; font-weight: 600; }
+	.brief span { position: absolute; right: -0.9rem; bottom: -0.9rem; display: grid; width: 3.75rem; height: 3.75rem; place-items: center; border-radius: 50%; }
+	.brief .entwurf { background: var(--color-blau); }
+	.brief .gesendet { background: var(--color-gruen); }
 	/* Zeitstrahl: Linie läuft von Punkt zu Punkt und endet beim letzten */
 	.station { position: relative; padding-left: 2.75rem; }
 	.station::before { content: ''; position: absolute; left: 0; top: 0.2rem; width: 1.5rem; height: 1.5rem; border-radius: 50%; background: var(--color-ink); }
