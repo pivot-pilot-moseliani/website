@@ -83,7 +83,7 @@ export const loesungenSv = [
 		h1: ['Individueller KI-Agent', 'für Immobiliengutachter'],
 		seoTitel: 'Individueller KI-Agent für Immobiliengutachter',
 		seoText: 'Weniger abtippen, mehr Zeit fürs Gutachten: Wir bauen individuelle KI-Agenten für Immobiliengutachter. Die Bewertung bleibt bei Ihnen.',
-		was: 'Ein individueller KI-Agent für Immobiliengutachter übernimmt Büroarbeit rund um das Gutachten. Er richtet sich nach den Vorlagen und Abläufen eines einzelnen Büros und überträgt zum Beispiel Objektdaten oder legt Akten an. Bewertung und Verantwortung bleiben beim Immobiliengutachter.',
+		was: 'Ein individueller KI-Agent für Immobiliengutachter übernimmt Büroarbeit rund um das Gutachten. Er überträgt zum Beispiel Objektdaten oder legt Akten an. Wie alle unsere KI-Agenten bauen wir ihn passend zu Ihren Vorlagen und Abläufen. Das Besondere: Hier bestimmen Sie auch die Aufgabe. Bewertung und Verantwortung bleiben bei Ihnen.',
 		check: [
 			['Was tun Sie vor jedem Ortstermin?', 'Adressen prüfen, Unterlagen zusammensuchen, Termin abstimmen: Was immer gleich abläuft, eignet sich am besten.'],
 			['Was tippen Sie ab?', 'Angaben aus Grundbuchauszug, Mietverträgen oder Bauakte, die in Ihre Vorlage wandern, kann ein KI-Agent übertragen.'],
