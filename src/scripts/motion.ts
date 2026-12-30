@@ -133,9 +133,22 @@ if (document.documentElement.classList.contains('motion')) {
 	});
 
 	/* Roboter kommen hinter ihrer Karte hervor */
-	alle('[data-guck]').forEach((r, i) =>
-		gsap.from(r, { xPercent: innerWidth < 1240 ? 0 : 60, yPercent: innerWidth < 1240 ? 38 : 10, duration: 0.9, delay: (i % 2) * 0.12, ease: 'back.out(1.4)', scrollTrigger: { trigger: r.closest('div'), start: 'top 75%' } })
-	);
+	/* Beim Drüberfahren oder Antippen: Drehung des Arms an der Schulter und des Gegenstands in der Hand, in Grad */
+	const gesten: Record<string, [arm: number[], ding: number[], dauer: number]> = {
+		anruf: [[-7, 5, -7, 5, -7, 5, 0], [14, -14, 14, -14, 14, -14, 0], 1],
+		rueckruf: [[13, 13, 9, 13, 13, 0], [-4, -4, -12, -4, -4, 0], 1.8],
+		post: [[-26, 6, -26, 6, 0], [-8, 8, -8, 8, 0], 1.7],
+		eigen: [[-10, -4, -10, -4, 0], [-55, -5, -55, -5, 0], 1.7],
+	};
+	alle('[data-guck]').forEach((r, i) => {
+		const karte = r.closest('div')!, schmal = innerWidth < 1240;
+		gsap.from(r, { xPercent: schmal ? 0 : 60, yPercent: schmal ? 38 : 10, duration: 0.9, delay: (i % 2) * 0.12, ease: 'back.out(1.4)', scrollTrigger: { trigger: karte, start: 'top 75%' } });
+		const [arm, ding, duration] = gesten[r.dataset.guck!];
+		const tl = gsap.timeline({ paused: true, onComplete: () => void (karte.matches(':hover') && tl.restart()) });
+		tl.to(alle('[data-arm]', r), { keyframes: { rotation: [0, ...arm], easeEach: 'sine.inOut' }, svgOrigin: '80 184', duration });
+		tl.to(alle('[data-ding]', r), { keyframes: { rotation: [0, ...ding], easeEach: 'sine.inOut' }, svgOrigin: '33 142', duration }, 0);
+		karte.addEventListener('pointerenter', () => tl.isActive() || tl.restart());
+	});
 
 	/* Kennzahlen zählen beim Reinscrollen hoch (oder runter, je nach data-von) */
 	alle('[data-zahl]').forEach((z) => {
