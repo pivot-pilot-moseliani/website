@@ -99,7 +99,7 @@ export const loesungen = [
 		h1: ['Individueller KI-Agent', 'für Ihr Maklerbüro'],
 		seoTitel: 'Individueller KI-Agent für Immobilienmakler',
 		seoText: 'Exposétexte, Unterlagen, Dateneingabe: Wir bauen einen individuellen KI-Agenten für Ihr Maklerbüro, der erledigt, was bei Ihnen ständig liegen bleibt.',
-		was: 'Ein individueller KI-Agent übernimmt eine Aufgabe, für die es keine fertige Lösung gibt. Er wird für ein einzelnes Maklerbüro gebaut und richtet sich nach dessen Abläufen. Den Anfang machen Sie: Sie sammeln, was im Alltag Zeit kostet. Danach prüfen wir gemeinsam, was sich lohnt.',
+		was: 'Ein individueller KI-Agent übernimmt eine Aufgabe, für die es keine fertige Lösung gibt. Wie alle unsere KI-Agenten bauen wir ihn passend zu Ihren Abläufen. Das Besondere: Hier bestimmen Sie auch die Aufgabe. Den Anfang machen Sie: Sie sammeln, was im Alltag Zeit kostet. Danach prüfen wir gemeinsam, was sich lohnt.',
 		check: [
 			['Was wiederholt sich jede Woche?', 'Aufgaben, die immer gleich ablaufen, eignen sich am besten.'],
 			['Was tippen Sie doppelt ab?', 'Daten, die von einem Programm ins nächste wandern, kann ein KI-Agent übertragen.'],
