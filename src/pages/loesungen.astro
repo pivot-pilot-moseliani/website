@@ -2,6 +2,7 @@
 import Unterseite from '../components/Unterseite.astro';
 import Zeichen from '@phosphor-icons/core/bold/squares-four-bold.svg';
 import Kapitel from '../components/Kapitel.astro';
+import Roboter from '../components/Roboter.astro';
 import Stapel from '../components/Stapel.astro';
 ---
 
@@ -9,7 +10,7 @@ import Stapel from '../components/Stapel.astro';
 	titel="KI-Agenten im Vergleich: Telefon, Rückruf, E-Mail"
 	text="Anrufe, Rückrufe, Mails oder eine eigene Aufgabe: Vergleichen Sie unsere KI-Agenten für Makler und Immobiliengutachter und finden Sie den passenden."
 	h1={['Welche Arbeit soll', 'ein KI-Agent erledigen?']}
-	lead="Suchen Sie sich aus, was zuerst weg soll: das Telefon, die Rückrufe, das Postfach oder eine Aufgabe, die es nur bei Ihnen gibt."
+	lead="Suchen Sie sich aus, was zuerst erledigt werden soll: das Telefon, die Rückrufe, das Postfach oder eine Aufgabe, die es nur bei Ihnen gibt."
 	farbe="blau"
 	icon={Zeichen}
 	fragen={[
@@ -32,16 +33,23 @@ import Stapel from '../components/Stapel.astro';
 	</section>
 	<div class="mt-20 md:mt-32">
 		<Kapitel titel="Welcher KI-Agent passt zu Ihrem Büro?">
-			<dl>
-				<div><dt>Anrufe gehen verloren</dt><dd>Wenn das Telefon klingelt, während Sie beim Termin sind oder das Büro geschlossen ist, hilft der KI-Telefonagent.</dd></div>
-				<div><dt>Anfragen kühlen ab</dt><dd>Wenn zwischen Anfrage und erstem Gespräch Stunden oder Tage liegen, hilft der KI-Rückrufagent.</dd></div>
-				<div><dt>Das Postfach quillt über</dt><dd>Wenn Anfragen, Unterlagen und Rechnungen durcheinander eintreffen, hilft der KI-E-Mail-Agent.</dd></div>
-				<div><dt>Etwas anderes kostet Zeit</dt><dd>Dann sammeln Sie die Aufgaben und wir sprechen darüber. Daraus entsteht ein individueller KI-Agent.</dd></div>
+			<dl class="robis">
+				<div><dt>Anrufe gehen verloren</dt><dd>Wenn das Telefon klingelt, während Sie beim Termin sind, hilft der KI-Telefonagent.<Roboter art="anruf" /></dd></div>
+				<div><dt>Anfragen kühlen ab</dt><dd>Wenn zwischen Anfrage und erstem Gespräch Stunden oder Tage liegen, hilft der KI-Rückrufagent, kalte Leads zu reaktivieren.<Roboter art="rueckruf" /></dd></div>
+				<div><dt>Das Postfach quillt über</dt><dd>Wenn Sie an einem Montagmorgen wieder in Ihrem Postfach untergehen, dann hilft der KI-E-Mail-Agent.<Roboter art="post" /></dd></div>
+				<div><dt>Etwas anderes kostet Zeit</dt><dd>Dann sammeln Sie die Aufgaben und wir sprechen darüber. Daraus bauen wir Ihren individuellen KI-Agenten.<Roboter art="eigen" /></dd></div>
 			</dl>
 		</Kapitel>
 		<Kapitel titel="Was alle gemeinsam haben">
-			<p>Jeder KI-Agent wird auf Ihr Büro zugeschnitten: auf Ihre Aufgaben, Ihre Zuständigkeiten und Ihre Art, mit Kunden zu sprechen. Er arbeitet mit der Software, die Sie schon nutzen.</p>
-			<p>Und er kennt seine Grenzen. Beratung, Verhandlung und verbindliche Zusagen bleiben bei Ihrem Team. Was der KI-Agent nicht sicher weiß, gibt er an einen Menschen weiter.</p>
+			<p>Jeder KI-Agent wird auf Ihr Büro zugeschnitten. Er kennt Ihre Aufgaben, Ihre Zuständigkeiten und Ihre Art, mit Kunden zu sprechen, und arbeitet mit der Software, die Sie schon nutzen.</p>
+			<p><b>Er kennt aber auch seine Grenzen.</b> Beratung, Verhandlung und verbindliche Zusagen bleiben bei Ihrem Team. Was der KI-Agent nicht sicher weiß, gibt er an einen Menschen weiter.</p>
 		</Kapitel>
 	</div>
 </Unterseite>
+
+<style>
+	/* Platz für die Roboter: schmal über jeder Karte, breit seitlich neben den Karten */
+	.robis { isolation: isolate; row-gap: 8.5rem !important; margin-top: 9.5rem !important; }
+	.robis > div { position: relative; }
+	@media (min-width: 1240px) { .robis { row-gap: 0.75rem !important; margin-top: 2rem !important; } .robis > div { min-height: 11.5rem; } }
+</style>

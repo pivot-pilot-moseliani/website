@@ -132,6 +132,11 @@ if (document.documentElement.classList.contains('motion')) {
 		});
 	});
 
+	/* Roboter kommen hinter ihrer Karte hervor */
+	alle('[data-guck]').forEach((r, i) =>
+		gsap.from(r, { xPercent: innerWidth < 1240 ? 0 : 60, yPercent: innerWidth < 1240 ? 38 : 10, duration: 0.9, delay: (i % 2) * 0.12, ease: 'back.out(1.4)', scrollTrigger: { trigger: r.closest('div'), start: 'top 75%' } })
+	);
+
 	/* Kennzahlen zählen beim Reinscrollen hoch (oder runter, je nach data-von) */
 	alle('[data-zahl]').forEach((z) => {
 		const ziel = Number(z.dataset.zahl), stand = { n: Number(z.dataset.von) };

@@ -81,7 +81,7 @@ const punkt = 'flex items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 p
 	.marke > span { min-width: 0; overflow: hidden; }
 	/* Beim Runterscrollen zieht sich die Pille auf das Zeichen zusammen (nur mobil, dort ist Platz knapp). */
 	@media (max-width: 1023px) { [data-nav].schmal:not(.offen) .marke { grid-template-columns: 0fr; opacity: 0; } }
-	@media (max-width: 386px) { .marke { display: none; } }
+	@media (max-width: 459px) { .marke { display: none; } }
 	.klappe { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.55s var(--ease-sanft); }
 	[data-nav].offen #menu { grid-template-rows: 1fr; }
 	/* Breite 0 + min 100%: Das Panel übernimmt die Breite der Leiste, statt sie aufzuziehen. */
