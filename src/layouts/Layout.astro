@@ -82,7 +82,7 @@ const graph = {
 		<script is:inline>
 			// „KI-Agent“ nie nach dem Bindestrich umbrechen. Erst im Browser, damit der Text im HTML sauber bleibt.
 			for (let n, w = document.createTreeWalker(document.body, 4); (n = w.nextNode()); )
-				if (n.data.includes('KI-') && n.parentNode.nodeName !== 'SCRIPT') n.data = n.data.replace(/KI-(?=[A-ZÄÖÜ])/g, 'KI-\u2060');
+				if (/KI-|E-Mail/.test(n.data) && n.parentNode.nodeName !== 'SCRIPT') n.data = n.data.replace(/(KI-(?=[A-ZÄÖÜ])|E-(?=Mail))/g, '$1\u2060');
 		</script>
 		<script>
 			import '../scripts/motion.ts';

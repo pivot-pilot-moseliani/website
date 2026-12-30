@@ -308,7 +308,7 @@ export const vertiefungen: Record<string, Vertiefung> = {
 		},
 		passt: ['Unterlagen regelmäßig zu spät oder unvollständig kommen', 'Sie viele Ortstermine im Monat haben', 'Ihre Auftraggeber meist Privatpersonen sind', 'Angebote oft ohne Antwort bleiben'],
 		passtNicht: ['Sie überwiegend für Gerichte arbeiten', 'Ihre Auftraggeber alles vollständig mitschicken', 'nur wenige Aufträge gleichzeitig laufen'],
-		tipp: 'Unsicher? Im Erstgespräch gehen wir einen typischen Auftrag durch und zählen die Telefonate.',
+		tipp: 'Unsicher? Im Audit gehen wir einen typischen Auftrag durch und zählen die Telefonate.',
 	},
 
 	'immobiliengutachter/ki-email-assistent': {
@@ -387,6 +387,5 @@ export const vertiefungen: Record<string, Vertiefung> = {
 		},
 		passt: ['Sie bei jedem Auftrag dieselben Daten abtippen', 'Unterlagen als PDF oder Mail vorliegen', 'Sie mit festen Vorlagen arbeiten', 'mehrere Fristen gleichzeitig laufen'],
 		passtNicht: ['es um die fachliche Bewertung selbst geht', 'jedes Gutachten völlig anders aufgebaut ist', 'Ihre Bewertungssoftware das schon kann'],
-		tipp: 'Kann Ihre Software es schon, sagen wir Ihnen das. Dann brauchen Sie uns dafür nicht.',
 	},
 };
