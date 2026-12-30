@@ -14,8 +14,8 @@ export const loesungenSv = [
 		h1: ['KI-Telefonagent', 'für Immobiliengutachter'],
 		seoTitel: 'KI-Telefonagent für Immobiliengutachter',
 		seoText: 'Ungestört beim Ortstermin: Der KI-Telefonagent für Immobiliengutachter nimmt Anfragen an und notiert Objekt, Anlass und Frist.',
-		was: 'Ein KI-Telefonagent für Immobiliengutachter, oft auch KI-Telefonassistent genannt, ist ein KI-Agent, der Anrufe im Gutachterbüro entgegennimmt. Er fragt bei der Immobilienbewertung nach Objekt, Lage, Anlass und Frist. Sie werden beim Ortstermin oder am Schreibtisch nicht unterbrochen und entscheiden danach, ob Sie den Auftrag annehmen.',
-		nicht: 'Er nennt keine Werte und gibt keine fachliche Einschätzung ab, auch nicht ungefähr. Ruft jemand zu einem laufenden Gerichtsverfahren an, notiert er nur Name, Nummer und Aktenzeichen. Alles Weitere entscheiden Sie.',
+		was: 'Ein KI-Telefonagent für Immobiliengutachter, oft auch KI-Telefonassistent genannt, ist ein KI-Agent, der Anrufe im Gutachterbüro entgegennimmt. Er fragt bei der Immobilienbewertung nach Objekt, Lage, Anlass und Frist. Sie können Ihren Ortstermin oder Ihre Büroarbeit in Ruhe erledigen und entscheiden danach, ob Sie den Auftrag annehmen.',
+		nicht: 'Er nennt keine Werte| und gibt keine fachliche Einschätzung ab, auch nicht ungefähr. Ruft jemand zu einem laufenden Gerichtsverfahren an, notiert er nur Name, Nummer und Aktenzeichen. Alles Weitere entscheiden Sie.',
 		fragen: [
 			{ f: 'Kann die KI am Telefon sagen, was meine Immobilie wert ist?', a: 'Nein, und das soll sie auch nicht. Fragt jemand nach einem Wert, erklärt der KI-Agent, dass dafür eine Bewertung durch die Immobiliengutachter nötig ist, und nimmt die Anfrage auf.' },
 			{ f: 'Wer geht ans Telefon, wenn alle beim Ortstermin sind?', a: 'Der KI-Agent. Er nimmt den Anruf in zwei bis drei Sekunden an, erfasst das Anliegen und legt einen Rückrufwunsch an. Dringende Anrufe kann er nach Ihren Regeln durchstellen.' },

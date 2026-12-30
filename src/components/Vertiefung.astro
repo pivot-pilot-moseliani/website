@@ -23,6 +23,8 @@ const andere = ['gelb', 'gruen', 'rot', 'blau'].filter((f) => f !== farbe).map((
 const kacheln = [farbe, `${farbe}-hell`, ...andere, `${farbe}-hell`];
 /** Farbe der drei Regelkarten: hebt sich von der Seitenfarbe und der grünen Karte darunter ab */
 const karten = farbe === 'gelb' ? ['bg-rot', 'bg-rot-hell'] : ['bg-gelb', 'bg-gelb-hell'];
+/** Fett ist der erste Satz oder, falls gesetzt, der Teil vor dem Strich */
+const [, fett, rest] = nicht.match(/^(.*?)(?:\||(?<=\.))(.*)$/)!;
 const lauf = 'text-lg leading-normal md:text-xl md:leading-normal';
 ---
 
@@ -139,7 +141,7 @@ const lauf = 'text-lg leading-normal md:text-xl md:leading-normal';
 			</dl>
 			<div class="grid gap-5 rounded-2xl bg-ink p-6 text-paper md:p-10 lg:grid-cols-2 lg:gap-16 lg:p-14" data-auf>
 				<h3 class="mittel">Was er nicht macht</h3>
-				<p class:list={['max-w-[52ch] text-line', lauf]}><b class="text-paper">{nicht.slice(0, nicht.indexOf('.') + 1)}</b>{nicht.slice(nicht.indexOf('.') + 1)}</p>
+				<p class:list={['max-w-[52ch] text-line', lauf]}><b class="text-paper">{fett}</b>{rest}</p>
 			</div>
 		</div>
 	</section>
