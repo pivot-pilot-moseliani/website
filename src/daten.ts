@@ -166,14 +166,13 @@ export const seiten = [
 	['fragen', 'Fragen', 'Antworten auf alle häufigen Fragen'],
 ] as const;
 
-/* Zitat auf der Startseite, bis eine Kundenstimme freigegeben ist. Aus dem Englischen übersetzt und mit […] gekürzt:
-   "men will set the goals, formulate the hypotheses, determine the criteria, and perform the evaluations. Computing machines will do
-   the routinizable work that must be done to prepare the way for insights and decisions" (IRE Transactions on Human Factors in Electronics, HFE-1, März 1960)
-   https://groups.csail.mit.edu/medg/people/psz/Licklider.html */
+/* Zitat auf der Startseite, bis eine Kundenstimme freigegeben ist. Übersetzt aus dem Aktionärsbrief 2016 (veröffentlicht im April 2017):
+   "Though less visible, much of the impact of machine learning will be of this type – quietly but meaningfully improving core operations." */
 export const zitat = {
-	text: 'Der Mensch wird die Ziele setzen […] und die Bewertung vornehmen. Rechenmaschinen werden die Routinearbeit erledigen, die nötig ist, um Einsichten und Entscheidungen vorzubereiten.',
-	name: 'J. C. R. Licklider',
-	quelle: 'Computerpionier, 1960 (aus dem Englischen übersetzt)',
+	text: 'Auch wenn man es weniger sieht: Ein großer Teil der Wirkung von maschinellem Lernen wird darin liegen, zentrale Abläufe leise, aber spürbar zu verbessern.',
+	name: 'Jeff Bezos',
+	quelle: 'Gründer von Amazon, Aktionärsbrief 2016 (aus dem Englischen übersetzt)',
+	link: 'https://www.aboutamazon.com/news/company-news/2016-letter-to-shareholders',
 };
 
 /* PLATZHALTER: durch echte Kundennamen ersetzen, sobald die Freigaben da sind.

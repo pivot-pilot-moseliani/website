@@ -6,8 +6,8 @@ import { zitat } from '../daten';
 <section class="pb-24 md:pb-36" aria-label="Zitat">
 	<div class="band-stimme bg-paper py-12 md:py-16">
 		<figure class="wrap text-center" data-auf>
-			<blockquote cite="https://groups.csail.mit.edu/medg/people/psz/Licklider.html"><p class="mx-auto max-w-[52ch] text-balance text-xl font-medium italic leading-snug tracking-[-0.01em] lg:text-2xl lg:leading-snug">„{zitat.text}“</p></blockquote>
-			<figcaption class="mt-6 text-lg leading-snug"><b class="block">{zitat.name}</b><span class="text-muted">{zitat.quelle}</span></figcaption>
+			<blockquote cite={zitat.link}><p class="mx-auto max-w-[52ch] text-balance text-xl font-medium italic leading-snug tracking-[-0.01em] lg:text-2xl lg:leading-snug">„{zitat.text}“</p></blockquote>
+			<figcaption class="mt-6 text-lg leading-snug"><b class="block">{zitat.name}</b><span class="mx-auto block max-w-[34ch] text-balance text-muted md:max-w-none">{zitat.quelle}</span></figcaption>
 		</figure>
 	</div>
 </section>
