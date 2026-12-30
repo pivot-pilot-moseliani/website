@@ -141,7 +141,7 @@ const lauf = 'text-lg leading-normal md:text-xl md:leading-normal';
 	{regeln.punkte[0][2] && (
 		<dl class="mt-10 grid gap-2 px-2 md:mt-14 md:gap-3 md:px-3 lg:grid-cols-3">
 			{regeln.punkte.map(([t, x, uhr], i) => (
-				<div class:list={['flex flex-col gap-8 rounded-2xl p-6 max-lg:sm:flex-row max-lg:sm:items-center md:gap-10 md:p-10', ['bg-(--farbe)', 'bg-(--hell)', 'bg-surface-alt'][i]]} data-auf>
+				<div class:list={['flex flex-col gap-8 rounded-2xl p-6 max-lg:sm:flex-row max-lg:sm:items-center md:gap-10 md:p-10', ['bg-gelb', 'bg-gelb-hell', 'bg-surface-alt'][i]]} data-auf>
 					<dd class="uhr" aria-hidden="true" data-uhr>
 						<svg viewBox="0 0 200 200">
 							{Array.from({ length: 48 }, (_, h) => <line x1="100" y1="22" x2="100" y2="42" class={uhr![1].includes(h) ? 'an' : 'aus'} transform={`rotate(${h * 7.5 + 3.75} 100 100)`} />)}
