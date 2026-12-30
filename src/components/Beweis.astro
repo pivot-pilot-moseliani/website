@@ -1,7 +1,8 @@
 ---
 import { kunden, zahlen } from '../daten';
 /** Kundenband und Kennzahlen. Inhalte stehen in daten.ts. */
-const reihe = [...kunden, ...kunden];
+// Mindestens zehn Einträge, damit das Band auch auf breiten Bildschirmen lückenlos läuft
+const reihe = Array.from({ length: Math.ceil(10 / kunden.length) }, () => kunden).flat();
 ---
 
 <section class="pb-12 pt-20 md:pb-20 md:pt-28" aria-label="Kunden und Kennzahlen">
@@ -16,7 +17,8 @@ const reihe = [...kunden, ...kunden];
 			</ul>
 		))}
 	</div>
-	<dl class="wrap mt-28 grid gap-14 text-center md:mt-44 md:grid-cols-3 md:gap-8">
+	<p class="wrap mt-8 text-balance text-center text-lg text-muted md:mt-10 md:text-xl">Nur zwei Kunden? Ja, und Sie können der dritte sein ;)</p>
+	<dl class="wrap mt-24 grid gap-14 text-center md:mt-36 md:grid-cols-3 md:gap-8">
 		{zahlen.map((z) => (
 			<div class="flex flex-col-reverse justify-end">
 				<dt class="mx-auto mt-3 max-w-[24ch] text-lg leading-snug text-muted">{z.text}</dt>

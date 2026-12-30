@@ -179,9 +179,6 @@ export const stimme = {
 export const kunden: { name: string; logo?: string }[] = [
 	{ name: 'Kunde Eins' },
 	{ name: 'Kunde Zwei' },
-	{ name: 'Kunde Drei' },
-	{ name: 'Kunde Vier' },
-	{ name: 'Kunde Fünf' },
 ];
 
 /** Kennzahlen auf der Startseite. `von` ist der Startwert der Zählanimation. */
