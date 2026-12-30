@@ -166,12 +166,14 @@ export const seiten = [
 	['fragen', 'Fragen', 'Antworten auf alle häufigen Fragen'],
 ] as const;
 
-/* PLATZHALTER: echtes Zitat, Name und Unternehmen eintragen, sobald der Kunde zugestimmt hat.
-   Etwa 20 bis 35 Wörter. Foto: src/assets/bilder/kundenstimme.jpg */
-export const stimme = {
-	text: 'Hier steht das Zitat des Kunden. Am besten zwei bis drei kurze Sätze: was vorher Zeit gekostet hat, was die KI jetzt übernimmt und was sich im Büro geändert hat.',
-	name: 'Vorname Nachname',
-	firma: 'Name des Unternehmens',
+/* Zitat auf der Startseite, bis eine Kundenstimme freigegeben ist. Aus dem Englischen übersetzt und mit […] gekürzt:
+   "men will set the goals, formulate the hypotheses, determine the criteria, and perform the evaluations. Computing machines will do
+   the routinizable work that must be done to prepare the way for insights and decisions" (IRE Transactions on Human Factors in Electronics, HFE-1, März 1960)
+   https://groups.csail.mit.edu/medg/people/psz/Licklider.html */
+export const zitat = {
+	text: 'Der Mensch wird die Ziele setzen […] und die Bewertung vornehmen. Rechenmaschinen werden die Routinearbeit erledigen, die nötig ist, um Einsichten und Entscheidungen vorzubereiten.',
+	name: 'J. C. R. Licklider',
+	quelle: 'Computerpionier, 1960 (aus dem Englischen übersetzt)',
 };
 
 /* PLATZHALTER: durch echte Kundennamen ersetzen, sobald die Freigaben da sind.

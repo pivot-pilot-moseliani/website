@@ -1,17 +1,13 @@
 ---
-import Bild from './Bild.astro';
-import { stimme } from '../daten';
-/** Referenz eines Kunden als weißes, abgehobenes Band über die ganze Breite: Foto, daneben Zitat und Name. Inhalt steht in daten.ts. */
+import { zitat } from '../daten';
+/** Zitat als weißes, abgehobenes Band über die ganze Breite. Inhalt steht in daten.ts. */
 ---
 
-<section class="pb-24 md:pb-36" aria-label="Das sagt ein Kunde">
-	<div class="band-stimme bg-paper py-8 md:py-10">
-		<figure class="wrap grid items-center gap-6 md:grid-cols-[13rem_1fr] md:gap-12 lg:gap-16" data-auf>
-			<Bild id="kundenstimme" alt={`${stimme.name}, ${stimme.firma}`} mass="Foto des Kunden, 1:1" farbe="var(--color-rot-hell)" class="relative aspect-[2/1] rounded-xl md:aspect-square" sizes="(min-width: 768px) 13rem, 92vw" />
-			<div>
-				<blockquote><p class="max-w-[62ch] text-xl font-medium italic leading-snug tracking-[-0.01em] lg:text-2xl lg:leading-snug">„{stimme.text}“</p></blockquote>
-				<figcaption class="mt-5 text-lg leading-snug"><b class="block">{stimme.name}</b><span class="text-muted">{stimme.firma}</span></figcaption>
-			</div>
+<section class="pb-24 md:pb-36" aria-label="Zitat">
+	<div class="band-stimme bg-paper py-12 md:py-16">
+		<figure class="wrap text-center" data-auf>
+			<blockquote cite="https://groups.csail.mit.edu/medg/people/psz/Licklider.html"><p class="mx-auto max-w-[52ch] text-balance text-xl font-medium italic leading-snug tracking-[-0.01em] lg:text-2xl lg:leading-snug">„{zitat.text}“</p></blockquote>
+			<figcaption class="mt-6 text-lg leading-snug"><b class="block">{zitat.name}</b><span class="text-muted">{zitat.quelle}</span></figcaption>
 		</figure>
 	</div>
 </section>
