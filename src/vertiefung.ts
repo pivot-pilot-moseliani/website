@@ -33,7 +33,7 @@ export interface Vertiefung {
 	kannTitel: [string, string];
 	/** Immer sechs, damit das Raster aufgeht */
 	kann: [icon: typeof Haus, titel: string, text: string][];
-	regeln: { h2: [string, string]; text: string; /** Dritter Wert: Bild auf der Karte. Uhr = Text in der Mitte und die markierten halben Stunden (0 bis 47) */ punkte: [titel: string, text: string, bild?: [mitte: string, an: number[]] | 'kontakte' | 'versuche' | 'sortiert' | 'entwurf' | 'gesendet' | 'auswahl' | 'test' | 'bausteine'][] };
+	regeln: { h2: [string, string]; text: string; /** Dritter Wert: Bild auf der Karte. Uhr = Text in der Mitte und die markierten halben Stunden (0 bis 47) */ punkte: [titel: string, text: string, bild: [mitte: string, an: number[]] | 'kontakte' | 'versuche' | 'sortiert' | 'entwurf' | 'gesendet' | 'auswahl' | 'test' | 'bausteine'][] };
 	passt: string[];
 	passtNicht: string[];
 	tipp?: string;
@@ -228,7 +228,8 @@ export const vertiefungen: Record<string, Vertiefung> = {
 		kern: {
 			art: 'gespraech',
 			h2: ['Eine Anfrage', 'von Anfang bis Ende'],
-			text: 'Sie messen gerade ein Haus aus, das Telefon liegt im Auto. Eine Frau hat geerbt und braucht ein Gutachten. So könnte das Gespräch laufen.',
+			text: 'Sie messen gerade ein Haus aus, das Telefon liegt im Auto. Eine Frau hat geerbt und braucht ein Gutachten.',
+			schluss: 'So könnte das Gespräch laufen:',
 			schritte: [
 				{ titel: 'Er meldet sich für Ihr Büro', text: 'Nach zwei bis drei Sekunden ist jemand dran. Der KI-Agent sagt gleich, dass er eine KI ist und dass das Gespräch transkribiert wird.', saetze: [['ki', 'Gutachterbüro Hoffmann, guten Tag. Sie sprechen mit dem KI-Agenten, das Gespräch wird transkribiert. Worum geht es?']] },
 				{ titel: 'Er klärt Objekt und Anlass', text: 'Erbschaft, Scheidung, Verkauf oder Finanzierung: Vom Anlass hängt ab, welches Gutachten gebraucht wird. Deshalb fragt er früh danach.', saetze: [['du', 'Ich brauche ein Gutachten für ein geerbtes Haus.'], ['ki', 'Gern. Wo liegt das Haus, und wofür wird der Wert gebraucht?'], ['du', 'In Halle. Meine Schwester und ich wollen das Erbe aufteilen.']] },
@@ -259,7 +260,7 @@ export const vertiefungen: Record<string, Vertiefung> = {
 		regeln: {
 			h2: ['Sie bestimmen,', 'wann er rangeht'],
 			text: 'Ihre Telefonnummer bleibt dieselbe. Wann der KI-Agent übernimmt, legen wir vor dem Start gemeinsam fest. Ändern lässt es sich auch später noch.',
-			punkte: [['Immer', 'Er nimmt jeden Anruf an und stellt durch, was nach Ihren Regeln dringend ist.'], ['Bei Ortsterminen', 'Sind Sie unterwegs, übernimmt er. Im Büro gehen Sie selbst ran.'], ['Nach Feierabend', 'Tagsüber bleibt alles wie gewohnt. Abends und am Wochenende übernimmt er.']],
+			punkte: [['Immer', 'Er nimmt jeden Anruf an und stellt durch, was nach Ihren Regeln dringend ist.', ['24 Stunden', stunden(0, 48)]], ['Bei Ortsterminen', 'Sind Sie unterwegs, übernimmt er. Im Büro gehen Sie selbst ran.', ['Unterwegs', [...stunden(18, 23), ...stunden(28, 33)]]], ['Nach Feierabend', 'Tagsüber bleibt alles wie gewohnt. Abends und am Wochenende übernimmt er.', ['18 bis 8 Uhr', [...stunden(36, 48), ...stunden(0, 16)]]]],
 		},
 		passt: ['Sie viel unterwegs sind und niemand im Büro sitzt', 'Anrufe Sie beim Schreiben unterbrechen', 'viele Anfragen von Privatpersonen kommen', 'oft dieselben Fragen zu Ablauf und Unterlagen gestellt werden'],
 		passtNicht: ['Ihre Aufträge fast nur schriftlich vom Gericht kommen', 'eine Bürokraft jeden Anruf annehmen kann', 'nur selten jemand bei Ihnen anruft'],
@@ -270,7 +271,8 @@ export const vertiefungen: Record<string, Vertiefung> = {
 		kern: {
 			art: 'zeitstrahl',
 			h2: ['Ein Auftrag', 'mit weniger Telefonaten'],
-			text: 'Zwischen Anfrage und Ortstermin stehen oft mehrere kurze Telefonate. So könnte der KI-Agent sie bei einem privaten Auftrag übernehmen.',
+			text: 'Zwischen Anfrage und Ortstermin stehen oft mehrere kurze Telefonate.',
+			schluss: 'So könnte der KI-Agent sie bei einem privaten Auftrag übernehmen:',
 			schritte: [
 				['Montag', 'Die Anfrage kommt an', 'Petra Lorenz füllt Ihr Webformular aus. Der KI-Agent ruft an, sagt, dass er eine KI ist, und klärt Objekt, Anlass und Frist.'],
 				['Dienstag', 'Sie nehmen den Auftrag an', 'Alle Angaben liegen vor. Sie entscheiden, ob es passt, und schicken Ihr Angebot. Das Honorar bespricht der KI-Agent nicht.'],
@@ -302,7 +304,7 @@ export const vertiefungen: Record<string, Vertiefung> = {
 		regeln: {
 			h2: ['Sie bestimmen,', 'wen er anruft'],
 			text: 'Gerade bei Gutachten ist wichtig, wer mit wem spricht. Diese drei Punkte legen wir vor dem Start gemeinsam fest.',
-			punkte: [['Wen', 'Nur Auftraggeber und Kontakte, die Sie freigeben. Gerichtsaufträge bleiben außen vor.'], ['Wann', 'Sie geben die Uhrzeiten vor. Außerhalb davon wartet er bis zum nächsten passenden Zeitpunkt.'], ['Wie oft', 'Geht niemand ran, versucht er es so oft erneut, wie Sie es möchten. Danach bekommen Sie Bescheid.']],
+			punkte: [['Wen', 'Nur Auftraggeber und Kontakte, die Sie freigeben. Gerichtsaufträge bleiben außen vor.', 'kontakte'], ['Wann', 'Sie geben die Uhrzeiten vor. Außerhalb davon wartet er bis zum nächsten passenden Zeitpunkt.', ['8 bis 20 Uhr', stunden(16, 40)]], ['Wie oft', 'Geht niemand ran, versucht er es so oft erneut, wie Sie es möchten. Danach bekommen Sie Bescheid.', 'versuche']],
 		},
 		passt: ['Unterlagen regelmäßig zu spät oder unvollständig kommen', 'Sie viele Ortstermine im Monat haben', 'Ihre Auftraggeber meist Privatpersonen sind', 'Angebote oft ohne Antwort bleiben'],
 		passtNicht: ['Sie überwiegend für Gerichte arbeiten', 'Ihre Auftraggeber alles vollständig mitschicken', 'nur wenige Aufträge gleichzeitig laufen'],
@@ -345,7 +347,7 @@ export const vertiefungen: Record<string, Vertiefung> = {
 		regeln: {
 			h2: ['Sie bestimmen,', 'wie weit er geht'],
 			text: 'Sie können mit dem Sortieren anfangen und dem KI-Agenten nach und nach mehr geben. Alle drei Stufen sind möglich.',
-			punkte: [['Nur zuordnen', 'Er sortiert Mails und Anhänge. Antworten schreiben Sie wie bisher selbst.'], ['Entwürfe schreiben', 'Zusätzlich bereitet er Antworten vor. Sie prüfen und senden jede einzelne.'], ['Einzelnes senden', 'Einfache Standardmails gehen auf Wunsch automatisch raus, zum Beispiel eine Eingangsbestätigung.']],
+			punkte: [['Nur zuordnen', 'Er sortiert Mails und Anhänge. Antworten schreiben Sie wie bisher selbst.', 'sortiert'], ['Entwürfe schreiben', 'Zusätzlich bereitet er Antworten vor. Sie prüfen und senden jede einzelne.', 'entwurf'], ['Einzelnes senden', 'Einfache Standardmails gehen auf Wunsch automatisch raus, zum Beispiel eine Eingangsbestätigung.', 'gesendet']],
 		},
 		passt: ['mehrere Aufträge gleichzeitig laufen', 'Unterlagen in vielen einzelnen Mails ankommen', 'Banken und Eigentümer oft nach dem Stand fragen', 'Sie für jede Auftragsart eine feste Unterlagenliste haben'],
 		passtNicht: ['Sie nur wenige Mails am Tag bekommen', 'Unterlagen fast immer per Post kommen', 'eine Bürokraft das Postfach schon gut im Griff hat'],
@@ -381,7 +383,7 @@ export const vertiefungen: Record<string, Vertiefung> = {
 		regeln: {
 			h2: ['Klein anfangen,', 'dann ausbauen'],
 			text: 'Ein KI-Agent, der eine Sache zuverlässig macht, hilft mehr als einer, der vieles halb kann. Deshalb beginnen wir mit einem Ablauf.',
-			punkte: [['Auswählen', 'Wir suchen die Aufgabe, die häufig vorkommt und klaren Regeln folgt.'], ['Vergleichen', 'Sie testen mit abgeschlossenen Aufträgen, bei denen Sie das richtige Ergebnis schon kennen.'], ['Erweitern', 'Läuft der erste Ablauf, kann der nächste dazukommen. Muss er aber nicht.']],
+			punkte: [['Auswählen', 'Wir suchen die Aufgabe, die häufig vorkommt und klaren Regeln folgt.', 'auswahl'], ['Vergleichen', 'Sie testen mit abgeschlossenen Aufträgen, bei denen Sie das richtige Ergebnis schon kennen.', 'test'], ['Erweitern', 'Läuft der erste Ablauf, kann der nächste dazukommen. Muss er aber nicht.', 'bausteine']],
 		},
 		passt: ['Sie bei jedem Auftrag dieselben Daten abtippen', 'Unterlagen als PDF oder Mail vorliegen', 'Sie mit festen Vorlagen arbeiten', 'mehrere Fristen gleichzeitig laufen'],
 		passtNicht: ['es um die fachliche Bewertung selbst geht', 'jedes Gutachten völlig anders aufgebaut ist', 'Ihre Bewertungssoftware das schon kann'],

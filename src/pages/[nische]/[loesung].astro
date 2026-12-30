@@ -55,7 +55,7 @@ const alleFragen = [...l.fragen, ...fragen.filter((x) => /kostet|Datenschutz/.te
 		</section>
 	)}
 
-	<Vertiefung v={vertiefungen[l.slug]} farbe={l.farbe} nicht={l.nicht} />
+	<Vertiefung v={vertiefungen[l.slug]} farbe={l.farbe} nicht={l.nicht} sv={i === 1} />
 
 	<section class="abschnitt wrap">
 		<div class="mx-auto max-w-[54rem]">
