@@ -132,6 +132,9 @@ if (document.documentElement.classList.contains('motion')) {
 		});
 	});
 
+	/* Tagesuhr füllt sich Strich für Strich */
+	alle('[data-uhr]').forEach((u) => gsap.from(alle('.an', u), { opacity: 0.12, duration: 0.3, stagger: { amount: 0.9 }, scrollTrigger: { trigger: u, start: 'top 80%' } }));
+
 	/* Roboter kommen hinter ihrer Karte hervor */
 	/* Einmal je Drüberfahren oder Antippen: Drehung des Arms an der Schulter und des Gegenstands in der Hand, in Grad */
 	const gesten: Record<string, [arm: number[], ding: number[], dauer: number]> = {

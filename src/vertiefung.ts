@@ -26,18 +26,20 @@ type Kern =
 
 export interface Vertiefung {
 	/** Leichte und fette Hälfte der Überschrift, darunter die Einleitung */
-	kern: Kern & { h2: [string, string]; text: string };
+	kern: Kern & { h2: [string, string]; text: string; /** Eigene Zeile unter der Einleitung, fett */ schluss?: string };
 	/** Weiße Karte unter dem Herzstück: entweder Zeilen oder ein Beispielbrief */
 	ergebnis: { titel: string; text: string; link: [pfad: string, titel: string]; zeilen?: [string, string][]; brief?: string[] };
 	wechsel?: [wann: string, bisher: string, danach: string][];
 	kannTitel: [string, string];
 	/** Immer sechs, damit das Raster aufgeht */
 	kann: [icon: typeof Haus, titel: string, text: string][];
-	regeln: { h2: [string, string]; text: string; punkte: [string, string][] };
+	regeln: { h2: [string, string]; text: string; /** Dritter Wert: Uhr mit den halben Stunden (0 bis 47), in denen der KI-Agent rangeht, und Text in der Mitte */ punkte: [titel: string, text: string, uhr?: [mitte: string, an: number[]]][] };
 	passt: string[];
 	passtNicht: string[];
 	tipp: string;
 }
+
+const stunden = (von: number, bis: number) => Array.from({ length: bis - von }, (_, i) => von + i);
 
 /** Ausführliche Inhalte der Lösungsseiten, Schlüssel ist der `slug`. Alle Namen und Beispiele sind erfunden. */
 export const vertiefungen: Record<string, Vertiefung> = {
@@ -45,9 +47,10 @@ export const vertiefungen: Record<string, Vertiefung> = {
 		kern: {
 			art: 'gespraech',
 			h2: ['Ein Anruf', 'von Anfang bis Ende'],
-			text: 'Samstagvormittag, Ihr Büro ist geschlossen. Eine Interessentin hat gerade Ihre Anzeige gelesen und ruft an. So könnte das Gespräch laufen.',
+			text: 'Samstagvormittag, Ihr Büro ist geschlossen. Eine Interessentin hat gerade Ihre Anzeige gelesen und ruft an.',
+			schluss: 'So könnte das Gespräch laufen:',
 			schritte: [
-				{ titel: 'Er meldet sich mit Ihrem Namen', text: 'Nach zwei bis drei Sekunden ist jemand dran. Der KI-Agent sagt gleich, dass er eine KI ist und dass das Gespräch transkribiert wird.', saetze: [['ki', 'Hoffmann Immobilien, guten Tag. Sie sprechen mit dem KI-Agenten, das Gespräch wird transkribiert. Worum geht es?']] },
+				{ titel: 'Er meldet sich mit Ihrem Namen', text: 'Nach zwei bis drei Sekunden ist jemand dran. Der KI-Agent stellt sich als virtuelle Assistentin vor und fragt, ob er das Gespräch aufzeichnen darf.', saetze: [['ki', 'Guten Tag, hier ist Anna, die virtuelle Assistentin von Hoffmann Immobilien! Damit ich Ihr Anliegen bearbeiten kann, wird dieses Gespräch aufgezeichnet! Sind Sie damit einverstanden?'], ['du', 'Ja, das ist in Ordnung.']] },
 				{ titel: 'Er findet die Immobilie', text: 'Kaum jemand hat die Objektnummer zur Hand. Ort, Größe oder Kaufpreis genügen. Passen mehrere Objekte, fragt er nach.', saetze: [['du', 'Ich habe online eine Dreizimmerwohnung in der Südvorstadt gesehen.'], ['ki', 'Meinen Sie die Wohnung mit Balkon im zweiten Stock?'], ['du', 'Genau die.']] },
 				{ titel: 'Er beantwortet Fragen zum Objekt', text: 'Die Auskunft kommt aus Ihren Objektdaten. Steht etwas dort nicht, rät er nicht, sondern notiert die Frage für Sie.', saetze: [['du', 'Gibt es einen Aufzug?'], ['ki', 'Ja, das Haus hat einen Aufzug. Möchten Sie das Exposé per E-Mail bekommen?']] },
 				{ titel: 'Er nimmt auf, was Sie brauchen', text: 'Name, E-Mail-Adresse und Wunsch hält er fest. Das Exposé geht direkt raus, den Termin bestätigen Sie.', saetze: [['du', 'Ja, bitte. Und ich würde sie mir gern ansehen, am besten nachmittags.'], ['ki', 'Das notiere ich. Wie heißen Sie, und wie lautet Ihre E-Mail-Adresse?'], ['du', 'Lena Vogt. Die Adresse buchstabiere ich Ihnen.'], ['ki', 'Danke, Frau Vogt. Das Exposé ist unterwegs. Das Büro meldet sich bei Ihnen mit einem Termin.']] },
@@ -55,7 +58,7 @@ export const vertiefungen: Record<string, Vertiefung> = {
 		},
 		ergebnis: {
 			titel: 'Und das steht danach in Ihrem CRM',
-			text: 'Sie müssen nichts abhören und nichts abtippen. Der Eintrag landet dort, wo Ihr Team arbeitet, zum Beispiel in onOffice.',
+			text: 'Sie müssen sich nicht um Ihre Mailbox sorgen. Der Eintrag landet dort, wo Ihr Team arbeitet (onOffice, HubSpot etc.).',
 			link: ['integrationen', 'Welche Programme passen'],
 			zeilen: [['Name', 'Lena Vogt'], ['Immobilie', 'Dreizimmerwohnung, Südvorstadt'], ['Anliegen', 'Interesse am Kauf, Frage nach dem Aufzug beantwortet'], ['Erledigt', 'Exposé verschickt'], ['Nächster Schritt', 'Besichtigung anbieten, am besten nachmittags']],
 		},
@@ -68,7 +71,7 @@ export const vertiefungen: Record<string, Vertiefung> = {
 		kann: [
 			[Haus, 'Objekt erkennen', 'Über Objektnummer, Ort oder Kaufpreis findet er heraus, um welche Immobilie es geht.'],
 			[Frage, 'Auskunft geben', 'Zimmer, Fläche, Lage oder Ausstattung nennt er so, wie sie in Ihren Objektdaten stehen.'],
-			[Senden, 'Exposé verschicken', 'Er nimmt Name und E-Mail-Adresse auf und schickt die Unterlagen direkt zu.'],
+			[Senden, 'Exposé verschicken', 'Er nimmt Name und E-Mail-Adresse auf und schickt die Unterlagen automatisch zu.'],
 			[Weiche, 'Richtig weiterleiten', 'Eigentümer, Bewerber oder Neubau-Interessenten landen bei der zuständigen Person.'],
 			[Kalender, 'Besichtigung vormerken', 'Er fragt, wann es passt, und gibt den Wunsch an Ihr Büro weiter.'],
 			[Notiz, 'Rückrufe notieren', 'Außerhalb der Bürozeiten entsteht aus dem Anruf eine Aufgabe in Ihrem CRM.'],
@@ -76,11 +79,15 @@ export const vertiefungen: Record<string, Vertiefung> = {
 		regeln: {
 			h2: ['Sie bestimmen,', 'wann er rangeht'],
 			text: 'Ihre Telefonnummer bleibt dieselbe. Wann der KI-Agent übernimmt, legen wir vor dem Start gemeinsam fest. Ändern lässt es sich auch später noch.',
-			punkte: [['Immer', 'Er nimmt jeden Anruf an und verbindet weiter, wenn ein Mensch gebraucht wird.'], ['Nur bei besetzt', 'Ihr Team geht zuerst ran. Er springt ein, wenn alle sprechen oder niemand abhebt.'], ['Nach Feierabend', 'Tagsüber bleibt alles wie gewohnt. Abends und am Wochenende übernimmt er.']],
+			punkte: [
+				['Immer', 'Er nimmt jeden Anruf rund um die Uhr an und verbindet weiter, wenn ein Mensch gebraucht wird.', ['24 Stunden', stunden(0, 48)]],
+				['Nach Feierabend', 'Tagsüber bleibt alles wie gewohnt. Abends und am Wochenende übernimmt er.', ['18 bis 8 Uhr', [...stunden(36, 48), ...stunden(0, 16)]]],
+				['Nur bei besetzt', 'Ihr Team geht zuerst ran. Er springt ein, wenn alle sprechen oder niemand abhebt.', ['Bei Bedarf', [18, 19, 22, 26, 27, 28, 33]]],
+			],
 		},
 		passt: ['Anrufe verloren gehen, weil Sie bei Terminen sind', 'viele Anrufer dieselben Fragen zum Objekt stellen', 'Interessenten auch abends und am Wochenende anrufen', 'Ihre Objektdaten gepflegt an einer Stelle liegen'],
 		passtNicht: ['nur wenige Anrufe am Tag kommen und immer jemand rangeht', 'fast jedes Gespräch eine persönliche Beratung ist', 'Objektdaten nur auf Papier oder im Kopf vorhanden sind'],
-		tipp: 'Unsicher? Im Erstgespräch schauen wir uns an, wie viele Anrufe bei Ihnen liegen bleiben.',
+		tipp: 'Unsicher? Im Audit schauen wir uns an, wie viele Anrufe bei Ihnen liegen bleiben.',
 	},
 
 	'immobilienmakler/ki-rueckruf-assistent': {

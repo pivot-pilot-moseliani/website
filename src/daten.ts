@@ -32,7 +32,7 @@ export const loesungen = [
 		h1: ['KI-Telefonagent', 'für Immobilienmakler'],
 		seoTitel: 'KI-Telefonagent für Immobilienmakler',
 		seoText: 'Auskunft auch während der Besichtigung: Der KI-Telefonagent für Immobilienmakler beantwortet Anrufe, schickt Exposés und notiert Rückrufe.',
-		was: 'Ein KI-Telefonagent für Immobilienmakler, oft auch KI-Telefonassistent genannt, ist ein KI-Agent, der Anrufe entgegennimmt, wenn im Büro niemand rangehen kann. Er beantwortet Fragen zur Immobilie, verschickt das Exposé und notiert den Rückruf im CRM. Interessenten bekommen so auch abends, am Wochenende und während einer Besichtigung eine Antwort.',
+		was: 'Ein KI-Telefonagent für Immobilienmakler, oft auch KI-Telefonassistent genannt, ist ein KI-Agent, der Anrufe entgegennimmt, wenn im Büro niemand rangehen kann. Er beantwortet Fragen zur Immobilie, verschickt das Exposé und notiert den Rückruf im CRM. Interessenten bekommen so auch abends, am Wochenende und während einer Besichtigung eine Antwort, ohne dass Sie am Telefon sitzen müssen.',
 		nicht: 'Er hält niemanden hin. Wer einen Menschen sprechen möchte, wird weitergeleitet oder bekommt einen Rückruf. Verhandlungen und verbindliche Zusagen bleiben bei Ihnen.',
 		fragen: [
 			{ f: 'Merken Anrufer, dass sie mit einer KI sprechen?', a: 'Ja, und das ist Absicht. Zu Beginn jedes Anrufs sagt der KI-Agent, dass eine KI das Gespräch führt und dass es transkribiert wird. Danach spricht er in natürlichem Ton weiter.' },
