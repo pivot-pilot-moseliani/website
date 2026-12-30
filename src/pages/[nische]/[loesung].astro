@@ -41,7 +41,7 @@ const alleFragen = [...l.fragen, ...fragen.filter((x) => /kostet|Datenschutz/.te
 	</section>
 
 	<section class="abschnitt wrap">
-		<h2 class="h2" data-auf>Was ist ein <b class="inline-block">{l.ein}?</b></h2>
+		<h2 class="h2" data-auf>Was ist ein {l.ein.split(/ (?=für )/).map((x, n, alle) => <><b class={n ? 'sm:block' : 'inline-block'}>{x}{n === alle.length - 1 && '?'}</b>{' '}</>)}</h2>
 		<p class="mt-8 max-w-[52ch] text-xl leading-normal md:text-2xl md:leading-snug" data-auf>{l.was}</p>
 	</section>
 
