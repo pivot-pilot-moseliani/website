@@ -2,7 +2,6 @@
 import Zusage from '../components/Zusage.astro';
 import Layout from '../layouts/Layout.astro';
 import Knopf from '../components/Knopf.astro';
-import Bild from '../components/Bild.astro';
 import Beweis from '../components/Beweis.astro';
 import Stapel from '../components/Stapel.astro';
 import Schritte from '../components/Schritte.astro';
@@ -16,7 +15,7 @@ import { faqSchema, fragen } from '../daten';
 const leitsatz = ['Tagsüber sind Sie bei Besichtigungen und Ortsterminen. Die Rückrufe, Mails und fehlenden Unterlagen holen Sie abends nach.', 'Unsere KI-Agenten kümmern sich schon darum, während Sie noch unterwegs sind. Wenn Sie zurückkommen, prüfen Sie kurz und machen Feierabend.'];
 const meldungen = ['Anfrage beantwortet', 'Unterlagen sortiert', 'Termin bestätigt'];
 
-// Hero-Video: Datei als src/assets/video/hero.mp4 ablegen, fertig. Standbild: src/assets/video/hero.jpg
+// Hero-Video: Datei als src/assets/video/hero.mp4 ablegen, dann erscheint der Bereich von selbst. Standbild: src/assets/video/hero.jpg
 const videos = import.meta.glob<string>('/src/assets/video/hero.{mp4,webm}', { eager: true, query: '?url', import: 'default' });
 const poster = import.meta.glob<string>('/src/assets/video/hero.{jpg,webp}', { eager: true, query: '?url', import: 'default' });
 const video = Object.values(videos)[0];
@@ -40,11 +39,9 @@ const video = Object.values(videos)[0];
 				<a href="/loesungen/" class="inline-flex h-14 shrink-0 items-center whitespace-nowrap rounded-full px-7 text-lg font-semibold text-ink transition duration-300 ease-sanft active:scale-[0.97] bg-surface-alt hover:bg-line">Lösungen ansehen</a>
 			</div>
 		</div>
-		<div class="mt-12 px-2 md:mt-16 md:px-3">
+		{video && <div class="mt-12 px-2 md:mt-16 md:px-3">
 			<div data-buehne class="relative aspect-[4/5] origin-top overflow-hidden rounded-2xl bg-blau-hell text-left md:aspect-video md:max-h-[92svh] md:w-full">
-				{video ? (
-					<video class="absolute inset-0 size-full object-cover" src={video} poster={Object.values(poster)[0]} autoplay muted loop playsinline aria-label="Ein Kunde im Alltag mit KI im Büro"></video>
-				) : <Bild id="hero-video" alt="Referenzvideo eines Kunden" mass="Referenzvideo, 16:9, ohne Ton" farbe="var(--color-blau-hell)" class="absolute inset-0" sizes="100vw" />}
+				<video class="absolute inset-0 size-full object-cover" src={video} poster={Object.values(poster)[0]} autoplay muted loop playsinline aria-label="Ein Kunde im Alltag mit KI im Büro"></video>
 				<div class="meldungen absolute inset-x-4 bottom-4 grid md:inset-x-auto md:bottom-8 md:left-8 md:w-80" aria-hidden="true">
 					{meldungen.map((m) => (
 						<p class="flex items-center gap-3 rounded-xl border border-line bg-paper p-3.5 font-semibold shadow-[0_14px_40px_rgb(30_30_30/0.16)]">
@@ -53,7 +50,7 @@ const video = Object.values(videos)[0];
 					))}
 				</div>
 			</div>
-		</div>
+		</div>}
 	</section>
 
 	<Beweis />
