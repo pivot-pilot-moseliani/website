@@ -38,7 +38,7 @@ export const loesungenSv = [
 		seoTitel: 'KI-Rückrufagent für Immobiliengutachter',
 		seoText: 'Weniger hinterhertelefonieren: Der KI-Rückrufagent für Immobiliengutachter fragt nach und bestätigt Ortstermine.',
 		was: 'Ein KI-Rückrufagent für Immobiliengutachter ist ein KI-Agent, der die kurzen Telefonate rund um ein Gutachten führt. Er meldet sich bei neuen Anfragen, erinnert Auftraggeber an fehlende Unterlagen und bestätigt Ortstermine. Was besprochen wurde, können Sie jederzeit nachlesen.',
-		nicht: 'Er macht keine Kaltakquise und verhandelt kein Honorar. In Gerichtsverfahren ruft er keine Beteiligten an, denn dieser Kontakt gehört in Ihre Hand.',
+		nicht: 'Er macht keine Kaltakquise| und verhandelt kein Honorar. In Gerichtsverfahren ruft er keine Beteiligten an, denn dieser Kontakt gehört in Ihre Hand.',
 		fragen: [
 			{ f: 'Welche Unterlagen kann der KI-Agent anfordern?', a: 'Alle, die Sie vorgeben. Bei der Immobilienbewertung sind das zum Beispiel Grundbuchauszug, Flurkarte, Baupläne, Wohnflächenberechnung, Energieausweis oder Mietverträge. Er sagt am Telefon, was fehlt und wohin es geschickt werden soll.' },
 			{ f: 'Darf der KI-Agent Auftraggeber automatisch anrufen?', a: 'Entscheidend ist, dass die Person angefragt oder dem Anruf zugestimmt hat. Welche Einwilligung Ihr Fall braucht, sollte Ihre Rechtsberatung prüfen. Wir bauen den Ablauf danach.' },
