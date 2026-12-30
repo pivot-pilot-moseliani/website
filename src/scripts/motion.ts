@@ -133,7 +133,7 @@ if (document.documentElement.classList.contains('motion')) {
 	});
 
 	/* Roboter kommen hinter ihrer Karte hervor */
-	/* Beim Drüberfahren oder Antippen: Drehung des Arms an der Schulter und des Gegenstands in der Hand, in Grad */
+	/* Einmal je Drüberfahren oder Antippen: Drehung des Arms an der Schulter und des Gegenstands in der Hand, in Grad */
 	const gesten: Record<string, [arm: number[], ding: number[], dauer: number]> = {
 		anruf: [[-7, 5, -7, 5, -7, 5, 0], [14, -14, 14, -14, 14, -14, 0], 1],
 		rueckruf: [[13, 13, 9, 13, 13, 0], [-4, -4, -12, -4, -4, 0], 1.8],
@@ -144,7 +144,7 @@ if (document.documentElement.classList.contains('motion')) {
 		const karte = r.closest('div')!, schmal = innerWidth < 1240;
 		gsap.from(r, { xPercent: schmal ? 0 : 60, yPercent: schmal ? 38 : 10, duration: 0.9, delay: (i % 2) * 0.12, ease: 'back.out(1.4)', scrollTrigger: { trigger: karte, start: 'top 75%' } });
 		const [arm, ding, duration] = gesten[r.dataset.guck!];
-		const tl = gsap.timeline({ paused: true, onComplete: () => void (karte.matches(':hover') && tl.restart()) });
+		const tl = gsap.timeline({ paused: true });
 		tl.to(alle('[data-arm]', r), { keyframes: { rotation: [0, ...arm], easeEach: 'sine.inOut' }, svgOrigin: '80 184', duration });
 		tl.to(alle('[data-ding]', r), { keyframes: { rotation: [0, ...ding], easeEach: 'sine.inOut' }, svgOrigin: '33 142', duration }, 0);
 		karte.addEventListener('pointerenter', () => tl.isActive() || tl.restart());
