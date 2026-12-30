@@ -168,8 +168,8 @@ export const seiten = [
 
 /* Zitat auf der Startseite, bis eine Kundenstimme freigegeben ist. Übersetzt aus dem Aktionärsbrief 2016 (veröffentlicht im April 2017):
    "Though less visible, much of the impact of machine learning will be of this type – quietly but meaningfully improving core operations."
-   Foto: src/assets/bilder/jeff-bezos.jpg, zugeschnitten, gemeinfrei (DoD, Senior Master Sgt. Adrian Cadiz, 5. Mai 2016)
-   https://commons.wikimedia.org/wiki/File:Secretary_of_Defense_Ash_Carter_meets_with_Jeff_Bezos,_May_5,_2016_(1)_(cropped).jpg */
+   Foto: src/assets/bilder/jeff-bezos.jpg, Ausschnitt, Len Edgerly, CC BY-SA 2.0. Der Bildnachweis im Impressum ist Pflicht.
+   https://www.flickr.com/photos/lenedgerly/28534659512/ */
 export const zitat = {
 	text: 'Auch wenn man es weniger sieht: Ein großer Teil der Wirkung von maschinellem Lernen wird darin liegen, zentrale Abläufe leise, aber spürbar zu verbessern.',
 	name: 'Jeff Bezos',
